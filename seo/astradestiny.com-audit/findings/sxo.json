@@ -1,0 +1,204 @@
+{
+  "audit_date": "2026-12-02",
+  "domain": "astradestiny.com",
+  "primary_market": "IN",
+  "sxo_gap_score_blended": 48,
+  "label": "SXO Gap Score",
+  "data_sources": {
+    "pages": [
+      "raw/homepage.html",
+      "raw/sample-kundli.html",
+      "raw/sample-compatibility.html",
+      "raw/sample-panchang.html"
+    ],
+    "serp": "websearch_proxy",
+    "paa_fallback": true
+  },
+  "top_page_type_mismatches": [
+    {
+      "rank": 1,
+      "url": "https://astradestiny.com/vedic/compatibility/",
+      "keywords": ["kundli matching", "gun milan", "kundli milan"],
+      "serp_dominant_type": "Tool / Hybrid",
+      "serp_confidence_pct": 85,
+      "astra_type": "Tool (thin shell)",
+      "severity": "CRITICAL",
+      "summary": "SERP shows dual-DOB forms plus 8-koota education; page body ~35 parse words, no H1, FAQs mainly in JSON-LD."
+    },
+    {
+      "rank": 2,
+      "url": "https://astradestiny.com/vedic/panchang/",
+      "keywords": ["panchang today", "today tithi", "aaj ka panchang"],
+      "serp_dominant_type": "Tool / Interactive",
+      "serp_confidence_pct": 70,
+      "astra_type": "Hybrid (evergreen)",
+      "severity": "HIGH",
+      "summary": "Competitors SSR date-stamped tithi/nakshatra and city tables; Astra HTML lacks live day limbs (e.g. no Ashtami/Magha strings)."
+    },
+    {
+      "rank": 3,
+      "url": "https://astradestiny.com/vedic/kundli/",
+      "keywords": ["kundli", "kundali", "free kundli online"],
+      "serp_dominant_type": "Tool / Interactive",
+      "serp_confidence_pct": 75,
+      "astra_type": "Tool / Hybrid (partial)",
+      "severity": "HIGH",
+      "summary": "SERP expects above-fold DOB form and chart; missing document H1, no input in HTML, profile-gated JS flow."
+    },
+    {
+      "rank": 4,
+      "url": "https://astradestiny.com/",
+      "keywords": ["vedic astrology calculator", "free kundli"],
+      "serp_dominant_type": "Tool / Interactive",
+      "serp_confidence_pct": 60,
+      "astra_type": "Landing / Hybrid hub",
+      "severity": "MEDIUM",
+      "summary": "Hub competes with dedicated tool landers; weak direct answer for head transactional intent."
+    }
+  ],
+  "page_scores": {
+    "https://astradestiny.com/": {
+      "sxo_gap_score": 62,
+      "page_type": "Landing / Hybrid",
+      "word_count_parse": 232,
+      "h1": ["Free Vedic Astrology Calculator & Kundli"]
+    },
+    "https://astradestiny.com/vedic/kundli/": {
+      "sxo_gap_score": 58,
+      "page_type": "Tool / Hybrid (partial)",
+      "word_count_parse": 312,
+      "h1": [],
+      "mismatch_severity": "HIGH"
+    },
+    "https://astradestiny.com/vedic/compatibility/": {
+      "sxo_gap_score": 41,
+      "page_type": "Tool (thin)",
+      "word_count_parse": 35,
+      "h1": [],
+      "mismatch_severity": "CRITICAL"
+    },
+    "https://astradestiny.com/vedic/panchang/": {
+      "sxo_gap_score": 55,
+      "page_type": "Hybrid",
+      "word_count_parse": 642,
+      "h1": ["Daily Panchang"],
+      "mismatch_severity": "HIGH",
+      "ssr_daily_data": false
+    }
+  },
+  "serp_features": {
+    "kundli": {
+      "ai_overview": "likely",
+      "featured_snippet": "paragraph_list",
+      "paa": "question_mining_fallback",
+      "dominant_page_type": "Tool / Interactive",
+      "consensus_confidence_pct": 75
+    },
+    "gun_milan": {
+      "ai_overview": "likely",
+      "featured_snippet": "table_list",
+      "paa": "question_mining_fallback",
+      "dominant_page_type": "Tool / Hybrid",
+      "consensus_confidence_pct": 85
+    },
+    "panchang_today": {
+      "ai_overview": "likely",
+      "featured_snippet": "table",
+      "paa": "question_mining_fallback",
+      "dominant_page_type": "Tool / Interactive",
+      "consensus_confidence_pct": 70
+    }
+  },
+  "question_signals": [
+    {
+      "cluster": "kundli",
+      "source": "question_mining_fallback",
+      "questions": [
+        "What is Janam Kundli?",
+        "What information do I need to create my Kundli?",
+        "How accurate is online Kundli?",
+        "What is the difference between Kundli and horoscope?"
+      ]
+    },
+    {
+      "cluster": "gun_milan",
+      "source": "question_mining_fallback",
+      "questions": [
+        "How many points are needed for a good Kundli match?",
+        "What is Nadi Koota and why is it important?",
+        "What is Manglik Dosha in marriage matching?",
+        "Can Kundli Milan predict a successful marriage?"
+      ]
+    },
+    {
+      "cluster": "panchang",
+      "source": "question_mining_fallback",
+      "questions": [
+        "What are the 5 elements of Panchang?",
+        "What is Rahu Kalam and when should I avoid it?",
+        "How is Tithi calculated?",
+        "Does panchang change by city?"
+      ]
+    }
+  ],
+  "user_stories": [
+    {
+      "persona": "India Vedic Seeker",
+      "stage": "decision",
+      "story": "Enter DOB/time/city and see chart instantly",
+      "barrier": "No SSR form; profile gate",
+      "serp_signal": "AstroSage/swarnsiddhi tool-first SERP"
+    },
+    {
+      "persona": "Marriage Matcher",
+      "stage": "consideration",
+      "story": "36-gun breakdown with Nadi/Manglik",
+      "barrier": "Thin compatibility page body",
+      "serp_signal": "Wishastro/Vedichart hybrid depth"
+    },
+    {
+      "persona": "Daily Timing User",
+      "stage": "awareness",
+      "story": "Today tithi and Rahu Kaal for my city",
+      "barrier": "No date-stamped limbs in HTML",
+      "serp_signal": "HeyKundli/DrikPanchang city tables"
+    }
+  ],
+  "persona_scores": [
+    {
+      "persona": "Marriage Matcher",
+      "total": 34,
+      "url": "/vedic/compatibility/",
+      "weakest_dimension": "clarity"
+    },
+    {
+      "persona": "Daily Timing User",
+      "total": 52,
+      "url": "/vedic/panchang/",
+      "weakest_dimension": "relevance"
+    },
+    {
+      "persona": "India Vedic Seeker",
+      "total": 56,
+      "url": "/vedic/kundli/",
+      "weakest_dimension": "clarity"
+    },
+    {
+      "persona": "Hindi-first Mobile User",
+      "total": 58,
+      "url": "site-wide",
+      "weakest_dimension": "relevance"
+    }
+  ],
+  "limitations": [
+    "WebSearch proxy SERP, not live rank tracking",
+    "Raw HTML may under-represent post-hydration UI",
+    "No GSC query landing data",
+    "Hindi tool routes not re-crawled"
+  ],
+  "cross_skill": [
+    "seo-content: compatibility + kundli depth",
+    "seo-schema: panchang city table / daily Dataset",
+    "seo-page: H1 and JS shell on tool routes"
+  ]
+}

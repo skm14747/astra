@@ -47,10 +47,10 @@ I came across your list of recommended birth chart and Kundli calculators ([Targ
 
 Noticed that the link pointing to [Dead or Outdated Competitor Tool] in section 3 is currently returning an error / outdated page.
 
-If you’re doing maintenance on that article, we’ve built **Astra Destiny** (https://astradestiny.com/vedic/kundli). It runs 294 Vedic algorithms directly in the browser with NASA JPL ephemeris accuracy, completely free and ad-free.
+If you’re doing maintenance on that article, we’ve built **Astra Destiny** (https://astradestiny.com/vedic/kundli). It runs 294 Vedic algorithms directly in the browser with astronomy-engine (VSOP87), completely free and ad-free.
 
 Could make a solid modern replacement for your readers:
-> *"Astra Destiny — Free browser-based Kundli calculator with NASA JPL accuracy and zero server data storage."*
+> *"Astra Destiny — Free browser-based Kundli calculator with astronomy-engine (VSOP87) and zero server data storage."*
 
 Thanks either way for putting together such a helpful resource!
 
@@ -66,7 +66,7 @@ Hi [Name],
 
 Saw your directory of web utilities / awesome Next.js projects ([Target URL]).
 
-We recently launched **Astra Destiny** (https://astradestiny.com), an astronomical and Vedic calculation suite that runs 290+ calculation algorithms 100% client-side in Next.js using NASA JPL DE-series ephemeris.
+We recently launched **Astra Destiny** (https://astradestiny.com), an astronomical and Vedic calculation suite that runs 290+ calculation algorithms 100% client-side in Next.js using astronomy-engine (VSOP87).
 
 Unlike typical calculator apps that make heavy round-trips to backend servers, every chart (D1–D60, Sripati Bhava Chalit, Vimshottari Dasha) renders instantaneously in the user's browser, keeping personal birth coordinates private.
 

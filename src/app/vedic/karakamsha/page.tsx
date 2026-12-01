@@ -56,7 +56,7 @@ export default function KarakamshaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🕉" title="Karakamsha Calculator" description="Enter your birth details to discover your soul purpose through the Karakamsha." />
+      <EmptyState icon="🕉" title="Karakamsha Calculator" description="Enter your birth details to discover your soul purpose through the Karakamsha."  titleAs="h2" />
       <SeoIntro headingKey="seo.karakamsha.heading" textKey="seo.karakamsha.text" />
       {VEDIC_SEO.karakamsha.relatedTools && <RelatedTools tools={VEDIC_SEO.karakamsha.relatedTools} />}
     </div>
@@ -68,7 +68,7 @@ export default function KarakamshaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-amber-400/40">🕉 Jaimini · Karakamsha</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('karakamsha.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('karakamsha.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('karakamsha.subtitle')}</p>
       </div>
 

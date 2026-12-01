@@ -32,7 +32,7 @@ export default function MatrixCompatibilityPage() {
 
   if (profiles.length < 2) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="❤️" title={t('matrixCompat.title')} description={t('empty.matrixCompat')} />
+      <EmptyState icon="❤️" title={t('matrixCompat.title')} description={t('empty.matrixCompat')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixCompat.heading" textKey="seo.matrixCompat.text" />
       {MATRIX_SEO.compatibility.relatedTools && <RelatedTools tools={MATRIX_SEO.compatibility.relatedTools} />}
     </div>
@@ -44,7 +44,7 @@ export default function MatrixCompatibilityPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-pink-400/40">❤️ ✦ ◇</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixCompat.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixCompat.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('matrixCompat.subtitle')}</p>
       </div>
 

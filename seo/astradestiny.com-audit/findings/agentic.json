@@ -1,0 +1,112 @@
+{
+  "category": "AI Search Readiness",
+  "subcategory": "Agentic Browsing",
+  "url": "https://astradestiny.com/",
+  "audited_at": "2026-12-02",
+  "facts_checked_on": "2026-09-23",
+  "lighthouse": {
+    "psi_measured": false,
+    "psi_error": "HTTP 429 quota exceeded",
+    "local_measured": true,
+    "lighthouse_version": "13.5.0",
+    "mobile": {
+      "fraction_display": "1/3",
+      "passed": 1,
+      "counted": 3,
+      "cls": 0.054
+    },
+    "desktop": {
+      "fraction_display": "2/3",
+      "passed": 2,
+      "counted": 3,
+      "cls": 0.04
+    }
+  },
+  "agent_ux": {
+    "score": 100,
+    "score_status": "complete",
+    "unnamed_interactive": 0,
+    "tree_nodes": 708,
+    "source": "raw/agent-ux-check.json",
+    "homepage_json_tree_reused": false,
+    "homepage_json_note": "raw/homepage.json accessibility_tree is null"
+  },
+  "p0_failure_count": 1,
+  "access_policy": {
+    "training": "Default allow via User-agent: *; no named train crawlers blocked; no Content-Signal declared",
+    "search": "Default allow; AI search bots use * group with root allowed",
+    "user_triggered": "Content paths not disallowed; do not rely on robots for /api/ protection (use auth)"
+  },
+  "discovery": {
+    "llms_txt": { "status": 200, "lighthouse_pass": false },
+    "llms_full_txt": { "status": 200 },
+    "markdown_negotiation": false,
+    "ai_catalog_json": { "status": 404 },
+    "webmcp_tools": 0
+  },
+  "findings": [
+    {
+      "title": "Mobile nav button fails agent accessibility tree",
+      "severity": "Critical",
+      "description": "Lighthouse 13.5.0 mobile agent-accessibility-tree failed axe rule 'Buttons must have discernible text' on button.lg:hidden (icon-only hamburger). Desktop viewport passed the same audit.",
+      "recommendation": "Add aria-label (and aria-expanded when open) or visible text to the mobile menu button in the site header component.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "lighthouse_agentic.py https://astradestiny.com/ --strategy mobile --local --json → agent-accessibility-tree pass"
+    },
+    {
+      "title": "llms.txt missing Lighthouse-valid Markdown links",
+      "severity": "High",
+      "description": "GET /llms.txt returns 200 but Lighthouse llms-txt and agentic_check fail: no [title](url) links; 26 malformed 'Label: https://...' lines in Pages section.",
+      "recommendation": "Convert tool and page entries to Markdown link lists under H2 sections; align with fixes/03-llms.txt after link rewrite.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "agentic_check.py → llms-txt pass; lighthouse_agentic.py → llms-txt pass on both strategies"
+    },
+    {
+      "title": "Strong server-rendered primary content",
+      "severity": "Info",
+      "description": "No-JS fetch contains 854 words of indexable tool and marketing content; not a JS-only shell.",
+      "recommendation": "Maintain SSR/SSG for tool hubs and calculator intros when adding new routes.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "agentic_check.py → server-rendered pass"
+    },
+    {
+      "title": "No Content-Signal in robots.txt",
+      "severity": "Low",
+      "description": "robots.txt has a single * group with no Content-Signal preference lines for search, ai-input, or ai-train.",
+      "recommendation": "After choosing training policy, add Content-Signal per group using agentic_fix.py robots draft.",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "agentic_check.py → content-signal documents declared preferences"
+    },
+    {
+      "title": "No Markdown alternate delivery",
+      "severity": "Low",
+      "description": "Accept: text/markdown returns HTML without Vary: Accept; index.md 404; no rel=alternate markdown link.",
+      "recommendation": "Optional: negotiate text/markdown for key tool pages or publish .md siblings.",
+      "effort": "Medium",
+      "surface": "Hosting/DNS",
+      "verify_check": "agentic_check.py → markdown-delivery pass or info with negotiation headers present"
+    },
+    {
+      "title": "No WebMCP or ai-catalog discovery",
+      "severity": "Info",
+      "description": "No registerTool sites, no document.modelContext; /.well-known/ai-catalog.json 404 (ard-schema N/A). Appropriate unless exposing agent APIs.",
+      "recommendation": "Defer WebMCP and ai-catalog unless product requires agent-submitted calculator flows.",
+      "effort": "High",
+      "surface": "Codebase/CMS",
+      "verify_check": "lighthouse_agentic.py webmcp-registered-tools; HEAD /.well-known/ai-catalog.json"
+    },
+    {
+      "title": "PSI Agentic fraction unmeasured",
+      "severity": "Info",
+      "description": "PageSpeed Insights returned HTTP 429 for mobile and desktop AGENTIC_BROWSING category.",
+      "recommendation": "Configure a Google API key for PSI or monitor via scheduled local lighthouse_agentic.py runs.",
+      "effort": "Low",
+      "surface": "Off-Site Accounts",
+      "verify_check": "lighthouse_agentic.py --strategy both without --local when API key configured"
+    }
+  ]
+}

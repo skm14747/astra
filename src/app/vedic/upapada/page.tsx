@@ -44,7 +44,7 @@ export default function UpapadaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="💍" title="Upapada Lagna Calculator" description="Enter your birth details to find your Jaimini marriage indicator." />
+      <EmptyState icon="💍" title="Upapada Lagna Calculator" description="Enter your birth details to find your Jaimini marriage indicator."  titleAs="h2" />
       <SeoIntro headingKey="seo.upapada.heading" textKey="seo.upapada.text" />
       {VEDIC_SEO.upapada.relatedTools && <RelatedTools tools={VEDIC_SEO.upapada.relatedTools} />}
     </div>
@@ -56,7 +56,7 @@ export default function UpapadaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-rose-400/40">💍 Jaimini · Upapada</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('upapada.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('upapada.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('upapada.subtitle')}</p>
       </div>
 

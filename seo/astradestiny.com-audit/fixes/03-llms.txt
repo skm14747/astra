@@ -1,0 +1,61 @@
+# Astra — Free Vedic Astrology Calculator
+
+> Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators. Kundli, Dasha timelines, Yogas, Nakshatra analysis, Kundli Milan, Panchang, Muhurta, and Matrix of Destiny. Built on BPHS rules and astronomy-engine (VSOP87).
+
+## About
+
+Astra is a comprehensive Vedic astrology (Jyotish) web application that runs entirely in the browser. Planetary positions come from the astronomy-engine library (VSOP87 planetary theory and modern lunar models), converted to sidereal with the Lahiri Ayanamsa (Chitrapaksha) by default. Astra does not use Swiss Ephemeris or NASA JPL DE-series binary ephemeris files.
+
+All calculations happen client-side — no data is sent to any server.
+
+## Key Features
+
+- **Birth Chart (Kundli):** Complete Vedic birth chart with planetary positions, houses, nakshatras, dignities, and combustion analysis
+- **Dasha Timeline:** Vimshottari (120-year), Yogini (36-year), and Ashtottari (108-year) Dasha systems with Mahadasha, Antardasha, and Pratyantardasha
+- **Yogas & Doshas:** 20+ Yogas (Raja, Gajakesari, Pancha Mahapurusha, Dhana, Lakshmi) and 12+ Doshas (Kaal Sarp, Manglik, Pitra, Kemadruma)
+- **Kundli Milan:** 36-point Ashtakoota marriage compatibility matching with Mangal Dosha check
+- **Daily Panchang:** Tithi, Nakshatra, Yoga, Karana, Vara plus Rahu Kalam, Gulika Kalam, Abhijit Muhurta
+- **Muhurta Finder:** Auspicious timing for 20+ activities based on Tithi, Nakshatra, Yoga, and planetary transits
+- **Transits:** Sade Sati detection, transit scores, double transit, and Ashtakavarga transit strength
+- **Shadbala:** Six-fold planetary strength (Sthana, Dig, Kala, Cheshta, Naisargika, Drig) with Ishta/Kashta Phala
+- **Jaimini:** Chara Karakas, Karakamsha, Rashi Drishti, Chara Dasha
+- **Nadi:** Bhrigu Bindu, Pranapada Lagna, Gulika, Mandi, Nadi Amsha (D150)
+- **Divisional Charts:** All 20 Varga charts from D1 to D60
+- **Ashtakavarga:** Bhinna (BAV) and Sarva (SAV) Ashtakavarga Bindu tables
+- **KP System:** Krishnamurti Paddhati sub-lord calculator
+- **Applied Analysis:** Career, Wealth, and Health analysis
+- **Vedic Remedies:** Gemstones, Mantras, Rudraksha, Charity, Fasting, Stotra recommendations
+- **Matrix of Destiny:** Personal octagram with 22 Major Arcana energies, health card, life timeline, and compatibility
+
+## Pages
+
+- Homepage: https://astradestiny.com
+- Kundli: https://astradestiny.com/vedic/kundli
+- Dasha Timeline: https://astradestiny.com/vedic/dashas
+- Yogas & Doshas: https://astradestiny.com/vedic/yogas
+- Kundli Milan: https://astradestiny.com/vedic/compatibility
+- Daily Panchang: https://astradestiny.com/vedic/panchang
+- Muhurta Finder: https://astradestiny.com/vedic/muhurta
+- Transits: https://astradestiny.com/vedic/transits
+- Shadbala: https://astradestiny.com/vedic/shadbala
+- Jaimini: https://astradestiny.com/vedic/jaimini
+- Nadi: https://astradestiny.com/vedic/nadi
+- Divisional Charts: https://astradestiny.com/vedic/divisional
+- Ashtakavarga: https://astradestiny.com/vedic/ashtakavarga
+- KP System: https://astradestiny.com/vedic/kp
+- Nakshatra: https://astradestiny.com/vedic/nakshatra
+- Career: https://astradestiny.com/vedic/career
+- Wealth: https://astradestiny.com/vedic/wealth
+- Health: https://astradestiny.com/vedic/health
+- Predictions: https://astradestiny.com/vedic/predictions
+- Remedies: https://astradestiny.com/vedic/remedies
+- Full Report: https://astradestiny.com/vedic/report
+- Matrix of Destiny: https://astradestiny.com/matrix/chart
+- Matrix Health: https://astradestiny.com/matrix/health
+- Matrix Timeline: https://astradestiny.com/matrix/timeline
+- Matrix Compatibility: https://astradestiny.com/matrix/compatibility
+- How It Works: https://astradestiny.com/how-it-works
+
+## Full Documentation
+
+For the complete tool inventory with all 294 algorithms: https://astradestiny.com/llms-full.txt

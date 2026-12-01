@@ -128,7 +128,7 @@ export default function HoraPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <div className="glass-card rounded-2xl p-8 text-center">
         <span className="text-4xl block mb-3">🕐</span>
-        <h1 className="font-display text-2xl font-bold text-white mb-2">{t('hora.title')}</h1>
+        <h2 className="font-display text-2xl font-bold text-white mb-2">{t('hora.title')}</h2>
         <p className="text-zinc-400">{t('hora.subtitle')}</p>
       </div>
       <SeoIntro headingKey="seo.hora.heading" textKey="seo.hora.text" />
@@ -146,7 +146,7 @@ export default function HoraPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-amber-400/40">☉ ☽ ♂ ☿ ♃ ♀ ♄</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('hora.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('hora.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('hora.subtitle')}</p>
         <p className="text-xs text-zinc-600 mt-2">
           📍 {locationSource} &nbsp;·&nbsp; ☀ {formatTime(data.sunrise)} — {formatTime(data.sunset)} &nbsp;·&nbsp; {data.vara.name}

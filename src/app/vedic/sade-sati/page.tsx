@@ -48,7 +48,7 @@ export default function SadeSatiPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🪐" title={t('sadeSati.title')} description={t('empty.sadeSati')} />
+      <EmptyState icon="🪐" title={t('sadeSati.title')} description={t('empty.sadeSati')}  titleAs="h2" />
       <SeoIntro headingKey="seo.sadeSati.heading" textKey="seo.sadeSati.text" />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
       {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
@@ -64,7 +64,7 @@ export default function SadeSatiPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-amber-400/40">{PLANET_GLYPH.Saturn} ♄</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('sadeSati.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('sadeSati.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('sadeSati.subtitle')}</p>
       </div>
 

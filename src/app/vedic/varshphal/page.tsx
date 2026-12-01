@@ -53,7 +53,7 @@ export default function VarshphalPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="📅" title={t('varshphal.title')} description={t('varshphal.subtitle')} />
+      <EmptyState icon="📅" title={t('varshphal.title')} description={t('varshphal.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.varshphal.heading" textKey="seo.varshphal.text" />
       {VEDIC_SEO.varshphal.faqs && <ToolFaqs faqs={VEDIC_SEO.varshphal.faqs} />}
       {VEDIC_SEO.varshphal.relatedTools && <RelatedTools tools={VEDIC_SEO.varshphal.relatedTools} />}
@@ -68,7 +68,7 @@ export default function VarshphalPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-amber-400/40">📅 Varshphal</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('varshphal.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('varshphal.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('varshphal.subtitle')}</p>
       </div>
 

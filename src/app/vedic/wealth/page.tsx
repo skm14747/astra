@@ -21,7 +21,7 @@ export default function WealthPage() {
   const lang = language as Lang;
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="💰" title={t('wealth.title')} description={t('empty.wealth')} />
+      <EmptyState icon="💰" title={t('wealth.title')} description={t('empty.wealth')}  titleAs="h2" />
       <SeoIntro headingKey="seo.wealth.heading" textKey="seo.wealth.text" />
       {VEDIC_SEO.wealth.faqs && <ToolFaqs faqs={VEDIC_SEO.wealth.faqs} />}
       {VEDIC_SEO.wealth.relatedTools && <RelatedTools tools={VEDIC_SEO.wealth.relatedTools} />}
@@ -34,7 +34,7 @@ export default function WealthPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3"><span className="text-xs text-violet-400/40">💰 Wealth</span></div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('wealth.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('wealth.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('wealth.subtitle')}</p>
       </div>
 

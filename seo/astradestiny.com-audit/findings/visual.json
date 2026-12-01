@@ -1,0 +1,156 @@
+{
+  "url": "https://astradestiny.com/",
+  "audited_at": "2026-12-02",
+  "capture": {
+    "engine": "playwright-chromium",
+    "sandbox": true,
+    "screenshots": {
+      "desktop": "screenshots/astradestiny_com_desktop.png",
+      "laptop": "screenshots/astradestiny_com_laptop.png",
+      "tablet": "screenshots/astradestiny_com_tablet.png",
+      "mobile": "screenshots/astradestiny_com_mobile.png"
+    }
+  },
+  "supplementary": {
+    "visual_mobile": {
+      "viewport": { "width": 375, "height": 812 },
+      "horizontal_overflow": false,
+      "h1_visible": true,
+      "h1_top_px": 231,
+      "hero_primary_cta_visible": true,
+      "hero_primary_cta_top_px": 739,
+      "hero_secondary_cta_visible": false,
+      "hero_secondary_cta_top_px": 815,
+      "consent_visible": true,
+      "consent_obscures_hero_cta": true,
+      "ads_visible_at_load": false
+    }
+  },
+  "above_the_fold": {
+    "desktop": {
+      "viewport": { "width": 1920, "height": 1080 },
+      "h1": {
+        "text": "Free Vedic Astrology Calculator & Kundli",
+        "visible": true,
+        "top_px": 243,
+        "bottom_px": 412
+      },
+      "hero_ctas": [
+        { "label": "✦ Create Your Birth Chart", "width": 283, "height": 60, "top_px": 654, "in_viewport": true },
+        { "label": "View Today's Panchang →", "width": 243, "height": 53, "top_px": 657, "in_viewport": true }
+      ],
+      "consent_obscures_hero_cta": false,
+      "clarity_score": "strong"
+    },
+    "mobile": {
+      "viewport": { "width": 375, "height": 812 },
+      "h1": {
+        "text": "Free Vedic Astrology Calculator & Kundli",
+        "visible": true,
+        "top_px": 231
+      },
+      "hero_ctas": [
+        { "label": "+ ✦ Create Birth Profile", "width": 156, "height": 57, "top_px": 5, "in_viewport": true, "location": "header" },
+        { "label": "✦ Create Your Birth Chart", "width": 283, "height": 60, "top_px": 739, "in_viewport": true, "location": "hero" },
+        { "label": "View Today's Panchang →", "width": 243, "height": 53, "top_px": 815, "in_viewport": false, "location": "hero" }
+      ],
+      "consent_obscures_hero_cta": true,
+      "clarity_score": "moderate"
+    }
+  },
+  "overlays": {
+    "consent_banner": {
+      "present": true,
+      "mentions_adsense": true,
+      "controls": ["Allow", "Decline", "Privacy Policy"],
+      "desktop_position": "bottom_footer",
+      "mobile_position": "bottom_sheet",
+      "blocks_primary_cta_mobile": true
+    },
+    "display_ads": {
+      "visible_at_first_paint": false,
+      "iframe_count": 0,
+      "adsbygoogle_count": 0
+    }
+  },
+  "touch_targets_wcag_2_2_aa": {
+    "criterion": "SC 2.5.8 Target Size (Minimum) 24x24 CSS px",
+    "failures": [
+      {
+        "label": "Privacy Policy",
+        "viewport": "desktop_and_mobile",
+        "width_px": 85,
+        "height_px": 15,
+        "area": "consent_banner"
+      }
+    ],
+    "warnings_under_48px_mobile_guideline": [
+      { "label": "Decrease font size", "width_px": 30, "height_px": 30, "viewport": "desktop" },
+      { "label": "Increase font size", "width_px": 30, "height_px": 30, "viewport": "desktop" },
+      { "label": "Change language", "width_px": 30, "height_px": 30, "viewport": "desktop" },
+      { "label": "Switch to light mode", "width_px": 30, "height_px": 30, "viewport": "desktop" },
+      { "label": "Settings", "width_px": 35, "height_px": 35, "viewport": "desktop" },
+      { "label": "Allow", "width_px": 69, "height_px": 44, "viewport": "mobile" }
+    ],
+    "mobile_header_passes_44px": ["Settings", "Menu (hamburger)", "Skip to main content"]
+  },
+  "layout": {
+    "horizontal_overflow_desktop": false,
+    "horizontal_overflow_mobile": false,
+    "visual_issues": [
+      {
+        "severity": "high",
+        "viewport": "mobile",
+        "issue": "Cookie consent bar overlaps primary hero CTA",
+        "element": "✦ Create Your Birth Chart"
+      },
+      {
+        "severity": "medium",
+        "viewport": "mobile",
+        "issue": "Secondary hero CTA below fold",
+        "element": "View Today's Panchang →"
+      },
+      {
+        "severity": "medium",
+        "viewport": "all",
+        "issue": "Privacy Policy link height 15px in consent bar",
+        "element": "Privacy Policy"
+      },
+      {
+        "severity": "low",
+        "viewport": "desktop",
+        "issue": "Header utility controls 30x30px with tight spacing",
+        "element": "font/language/theme cluster"
+      }
+    ]
+  },
+  "issues_summary": [
+    {
+      "id": "visual-consent-mobile-cta",
+      "priority": "P0",
+      "title": "Mobile consent banner obscures primary CTA"
+    },
+    {
+      "id": "visual-touch-privacy-link",
+      "priority": "P1",
+      "title": "Consent Privacy Policy link below 24px target height"
+    },
+    {
+      "id": "visual-mobile-panchang-below-fold",
+      "priority": "P1",
+      "title": "Panchang secondary CTA not visible on mobile ATF"
+    },
+    {
+      "id": "visual-desktop-utility-targets",
+      "priority": "P2",
+      "title": "Desktop header utility icons undersized for touch"
+    }
+  ],
+  "render_notes": {
+    "h1_dom": "Free Vedic Astrology Calculator & Kundli",
+    "accessibility_tree_h1": true,
+    "console_errors": [
+      "GTM blocked by Content-Security-Policy script-src"
+    ]
+  }
+}

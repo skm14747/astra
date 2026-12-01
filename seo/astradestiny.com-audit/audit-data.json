@@ -1,0 +1,967 @@
+{
+  "meta": {
+    "domain": "astradestiny.com",
+    "url": "https://astradestiny.com/",
+    "audit_date": "2026-12-02",
+    "pages_crawled": 100,
+    "html_pages": 100,
+    "sitemap_urls": 932,
+    "data_sources": [
+      "render_page",
+      "crawl_site",
+      "page_checks",
+      "transport_check",
+      "keyword_discover",
+      "WebSearch",
+      "Lighthouse lab",
+      "Common Crawl"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "PSI API",
+      "DataForSEO",
+      "Moz",
+      "Bing Webmaster",
+      "Matomo",
+      "PostHog"
+    ],
+    "notes": "Crawl truncated at max_pages=100 of 932 sitemap URLs (audit snapshot). Live sitemap recheck ~535. Sitewide counts are lower bounds."
+  },
+  "summary": {
+    "health_score": 57,
+    "business_type": "Publisher / free web calculators (Vedic astrology tools)",
+    "top_findings": [
+      "Live SoftwareApplication AggregateRating 4.8/150 with no review system (Critical)",
+      "Indexable HTML still affirms NASA JPL / Swiss-grade ephemeris vs astronomy-engine/VSOP87 (Critical)",
+      "/settings canonicalizes to homepage while remaining indexable (Critical)",
+      "37/100 crawled URLs missing H1; /vedic/compatibility ~35 words SSR (High)",
+      "Category SERPs do not cite astradestiny.com (High / GEO)"
+    ],
+    "quick_wins": [
+      "Deploy AggregateRating-free JsonLd + honest ephemeris copy",
+      "noindex or fix /settings canonical",
+      "SSR H1 + education on /vedic/compatibility",
+      "Mobile hamburger aria-label; Markdown links in llms.txt",
+      "Compact mobile consent so hero CTA stays tappable"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 74,
+      "weight": 22,
+      "what_works": [
+        "robots+sitemap OK",
+        "HTTPS",
+        "hreflang on tools"
+      ],
+      "findings": [
+        {
+          "title": "/settings wrong canonical",
+          "severity": "Critical",
+          "description": "Indexable Settings uses homepage canonical and duplicate meta.",
+          "recommendation": "noindex /settings or self-canonical + unique meta.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "robots noindex or unique self-canonical"
+        },
+        {
+          "title": "37/100 pages missing H1",
+          "severity": "High",
+          "description": "Mostly /vedic/* tools.",
+          "recommendation": "SSR one H1 per tool.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "h1_count==1 on flagship tools"
+        },
+        {
+          "title": "www TLS mismatch",
+          "severity": "High",
+          "description": "Cert does not cover www.",
+          "recommendation": "Fix SAN + www\u2192apex redirect.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "www valid cert + 301"
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 48,
+      "weight": 23,
+      "what_works": [
+        "Strong kundli/panchang intros",
+        "disclaimer"
+      ],
+      "findings": [
+        {
+          "title": "False NASA/Swiss claims",
+          "severity": "Critical",
+          "description": "Hero/schema/SeoIntro contradict astronomy-engine.",
+          "recommendation": "Sitewide honest VSOP87 wording + deploy.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "No affirmative NASA JPL on live HTML"
+        },
+        {
+          "title": "Tool-count drift",
+          "severity": "High",
+          "description": "294 vs 200+ vs ItemList 29.",
+          "recommendation": "Standardize algorithm/calculator counts.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Consistent counts in meta+schema"
+        },
+        {
+          "title": "Thin money tools",
+          "severity": "High",
+          "description": "80/100 <300 words; compatibility ~35.",
+          "recommendation": "SSR SeoIntro on thin tools.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "compatibility >=400 words SSR"
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 58,
+      "weight": 20,
+      "what_works": [
+        "Clean URLs",
+        "relatedTools"
+      ],
+      "findings": [
+        {
+          "title": "Compatibility SXO mismatch",
+          "severity": "Critical",
+          "description": "Thin shell vs hybrid SERP expectation.",
+          "recommendation": "SSR Ashtakoota education + dual DOB.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "H1 + koota table in view-source"
+        },
+        {
+          "title": "Panchang no SSR daily limbs",
+          "severity": "High",
+          "description": "Competitors show dated tithi.",
+          "recommendation": "SSR today's panchang for default city.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "HTML contains today's tithi"
+        },
+        {
+          "title": "Gun milan / rashifal gaps",
+          "severity": "Medium",
+          "description": "Cluster gaps vs AstroSage/media.",
+          "recommendation": "Alias + rashifal hub.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "/vedic/gun-milan 200"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 38,
+      "weight": 10,
+      "what_works": [
+        "Core types present",
+        "valid JSON-LD"
+      ],
+      "findings": [
+        {
+          "title": "Fabricated AggregateRating",
+          "severity": "Critical",
+          "description": "4.8/150 on live SoftwareApplication.",
+          "recommendation": "Deploy rating-free JsonLd.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "No aggregateRating in / JSON-LD"
+        },
+        {
+          "title": "Org NASA-precision description",
+          "severity": "High",
+          "description": "Live Organization description false.",
+          "recommendation": "Deploy fixes/01 wording.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Org desc has astronomy-engine"
+        },
+        {
+          "title": "FAQPage Info",
+          "severity": "Info",
+          "description": "FAQ rich results retired May 2026.",
+          "recommendation": "Keep visible FAQs; no new FAQPage for SERP.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Policy documented"
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 58,
+      "weight": 10,
+      "what_works": [
+        "Lab CLS 0",
+        "SSR home"
+      ],
+      "findings": [
+        {
+          "title": "Lab LCP 4.6s",
+          "severity": "High",
+          "description": "Mobile Lighthouse LCP poor on hero H1 fonts.",
+          "recommendation": "Font subset + defer ads/JS.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Lab LCP <2.5s"
+        },
+        {
+          "title": "Field CWV unmeasured",
+          "severity": "Medium",
+          "description": "No PSI/CrUX credentials.",
+          "recommendation": "Add Google API key.",
+          "effort": "Low",
+          "surface": "Off-Site Accounts",
+          "verify_check": "google_auth --check PSI available"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 58,
+      "weight": 10,
+      "what_works": [
+        "AI bots allowed",
+        "SSR definitions"
+      ],
+      "findings": [
+        {
+          "title": "Brand snippets cite NASA",
+          "severity": "Critical",
+          "description": "WebSearch Proxy brand queries show NASA JPL.",
+          "recommendation": "Deploy honesty stack; recheck 2027-01-01.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Brand snippets clean"
+        },
+        {
+          "title": "Absent category SERPs",
+          "severity": "High",
+          "description": "kundli/gun milan/mangal/dasha SERPs omit domain.",
+          "recommendation": "Deepen flagships + Hindi.",
+          "effort": "High",
+          "surface": "Codebase/CMS",
+          "verify_check": "domain_cited on \u22651 category query"
+        },
+        {
+          "title": "Agentic mobile 1/3",
+          "severity": "Medium",
+          "description": "Unnamed menu; llms no MD links.",
+          "recommendation": "aria-label + [title](url).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Agentic mobile \u22652/3"
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 62,
+      "weight": 5,
+      "what_works": [
+        "OG image",
+        "desktop ATF"
+      ],
+      "findings": [
+        {
+          "title": "Mobile consent covers CTA",
+          "severity": "High",
+          "description": "Consent sheet overlaps primary CTA.",
+          "recommendation": "Compact/delay consent.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Mobile ATF CTA fully tappable"
+        },
+        {
+          "title": "Privacy link touch target",
+          "severity": "Medium",
+          "description": "85\u00d715px fails 24\u00d724.",
+          "recommendation": "Enlarge hit area.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "\u226524px height"
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume is unmeasured without a paid keyword tool or GSC.",
+    "items": [
+      {
+        "keyword": "janam kundli / free online kundali",
+        "cluster": "kundli-birth-chart",
+        "intent": "transactional",
+        "est_difficulty": "very_high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "tool_widgets",
+          "hindi_variants",
+          "pdf_cta",
+          "faq"
+        ],
+        "recommended_action": "Hindi-forward titles, thicken SSR, PDF/share CTA",
+        "target_url": "https://astradestiny.com/vedic/kundli"
+      },
+      {
+        "keyword": "kundali matching / gun milan",
+        "cluster": "kundli-matching",
+        "intent": "transactional",
+        "est_difficulty": "very_high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "36_guna_table",
+          "dosha_flags",
+          "faq"
+        ],
+        "recommended_action": "Add /vedic/gun-milan alias; cancellation + mangal cross-check",
+        "target_url": "https://astradestiny.com/vedic/compatibility"
+      },
+      {
+        "keyword": "panchang today / today tithi",
+        "cluster": "panchang-today",
+        "intent": "transactional",
+        "est_difficulty": "very_high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "dated_titles",
+          "city_localization",
+          "faq"
+        ],
+        "recommended_action": "SSR date in title/H1; city programmatic; FAQ schema",
+        "target_url": "https://astradestiny.com/vedic/panchang"
+      },
+      {
+        "keyword": "choghadiya today",
+        "cluster": "choghadiya-muhurta",
+        "intent": "transactional",
+        "est_difficulty": "very_high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "multi_city_tables",
+          "rahu_kaal",
+          "hindi_ui"
+        ],
+        "recommended_action": "Multi-city choghadiya index; Hindi meta",
+        "target_url": "https://astradestiny.com/vedic/choghadiya"
+      },
+      {
+        "keyword": "rashifal / aaj ka rashifal",
+        "cluster": "rashifal-horoscope",
+        "intent": "informational",
+        "est_difficulty": "high",
+        "opportunity": "very_high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "news_publishers",
+          "daily_refresh"
+        ],
+        "recommended_action": "12-sign daily hub + /hi/rashifal with calculator CTAs",
+        "target_url": "https://astradestiny.com/rashifal"
+      },
+      {
+        "keyword": "hora today",
+        "cluster": "hora-today",
+        "intent": "transactional",
+        "est_difficulty": "high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "current_hora_widget",
+          "planet_color_table"
+        ],
+        "recommended_action": "Deepen /vedic/hora SSR; current-hora + city",
+        "target_url": "https://astradestiny.com/vedic/hora"
+      },
+      {
+        "keyword": "career prediction by date of birth",
+        "cluster": "career-astrology",
+        "intent": "commercial",
+        "est_difficulty": "medium_high",
+        "opportunity": "very_high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "long_form_guide",
+          "calculator",
+          "faq"
+        ],
+        "recommended_action": "D10 + 10th lord + dasha windows; Hindi job-kab-milegi",
+        "target_url": "https://astradestiny.com/vedic/career"
+      },
+      {
+        "keyword": "mangal dosha calculator",
+        "cluster": "mangal-dosha",
+        "intent": "transactional",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "tri_chart_check",
+          "cancellation_rules"
+        ],
+        "recommended_action": "Surface 12 cancellations above fold",
+        "target_url": "https://astradestiny.com/vedic/mangal-dosha"
+      },
+      {
+        "keyword": "sade sati calculator",
+        "cluster": "sade-sati",
+        "intent": "transactional",
+        "est_difficulty": "medium",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "phase_timeline",
+          "dhaiya"
+        ],
+        "recommended_action": "Canonical strategy vs /transits; phase dates",
+        "target_url": "https://astradestiny.com/vedic/sade-sati"
+      },
+      {
+        "keyword": "vedic astrology calculator",
+        "cluster": "vedic-astrology",
+        "intent": "commercial",
+        "est_difficulty": "high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "software_app",
+          "multi_tool_hub"
+        ],
+        "recommended_action": "Homepage/tools hub; fix settings duplicate title",
+        "target_url": "https://astradestiny.com/"
+      },
+      {
+        "keyword": "nakshatra",
+        "cluster": "nakshatra",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "hub_pages"
+        ],
+        "recommended_action": "Link /nakshatras hub to /vedic/nakshatra",
+        "target_url": "https://astradestiny.com/vedic/nakshatra"
+      },
+      {
+        "keyword": "navamsa chart marriage",
+        "cluster": "navamsa-d9",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "blog_tool_pair"
+        ],
+        "recommended_action": "Blog-tool cluster wiring",
+        "target_url": "https://astradestiny.com/vedic/navamsa"
+      },
+      {
+        "keyword": "vimshottari dasha",
+        "cluster": "dasha",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "guide",
+          "timeline_tool"
+        ],
+        "recommended_action": "Blog \u2194 /vedic/dasha bidirectional",
+        "target_url": "https://astradestiny.com/vedic/dasha"
+      },
+      {
+        "keyword": "kaal sarp dosha",
+        "cluster": "kaal-sarp-dosha",
+        "intent": "transactional",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "12_types"
+        ],
+        "recommended_action": "Thicken type explainers",
+        "target_url": "https://astradestiny.com/vedic/kaal-sarp-dosha"
+      },
+      {
+        "keyword": "shubh muhurat / vivah muhurat",
+        "cluster": "choghadiya-muhurta",
+        "intent": "commercial",
+        "est_difficulty": "high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "seasonal_spikes"
+        ],
+        "recommended_action": "Wedding season landing",
+        "target_url": "https://astradestiny.com/vedic/muhurta"
+      },
+      {
+        "keyword": "rahu kaal today",
+        "cluster": "panchang-today",
+        "intent": "transactional",
+        "est_difficulty": "high",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "bundled_panchang"
+        ],
+        "recommended_action": "Prominent Rahu Kaal on daily pages",
+        "target_url": "https://astradestiny.com/vedic/panchang"
+      },
+      {
+        "keyword": "free kundli in hindi",
+        "cluster": "kundli-birth-chart",
+        "intent": "transactional",
+        "est_difficulty": "very_high",
+        "opportunity": "high",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "dedicated_hi_urls"
+        ],
+        "recommended_action": "Full Hindi SSR on /hi/vedic/kundli",
+        "target_url": "https://astradestiny.com/hi/vedic/kundli"
+      },
+      {
+        "keyword": "jupiter in 7th house",
+        "cluster": "house-placements",
+        "intent": "informational",
+        "est_difficulty": "low_medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "long_tail"
+        ],
+        "recommended_action": "Raise /astrology/* above 1.2k words; planet hub",
+        "target_url": "https://astradestiny.com/astrology"
+      },
+      {
+        "keyword": "astrology report pdf free",
+        "cluster": "vedic-report",
+        "intent": "commercial",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "pdf_download"
+        ],
+        "recommended_action": "Promote /vedic/report depth vs 50-page PDF",
+        "target_url": "https://astradestiny.com/vedic/report"
+      },
+      {
+        "keyword": "planetary transit today",
+        "cluster": "transits",
+        "intent": "informational",
+        "est_difficulty": "medium",
+        "opportunity": "medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": null,
+        "serp_features": [
+          "daily_refresh"
+        ],
+        "recommended_action": "Daily SSR summary on /vedic/transits",
+        "target_url": "https://astradestiny.com/vedic/transits"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "What is Janam Kundli / how to read kundli?",
+        "source_type": "inferred_question",
+        "intent": "informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": "partial",
+        "target_url": "https://astradestiny.com/blog/what-is-kundli-vedic-birth-chart-guide",
+        "serp_format": "faq_paragraph"
+      },
+      {
+        "question": "What is today's tithi in my city?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "transactional",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://astradestiny.com/vedic/panchang",
+        "serp_format": "featured_table"
+      },
+      {
+        "question": "How many gunas are good for marriage?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": "partial",
+        "target_url": "https://astradestiny.com/vedic/compatibility",
+        "serp_format": "faq"
+      },
+      {
+        "question": "Am I Manglik?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "transactional",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://astradestiny.com/vedic/mangal-dosha",
+        "serp_format": "tool_faq"
+      },
+      {
+        "question": "What is Sade Sati and is it running for me?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "commercial",
+        "funnel_stage": "MOFU",
+        "answered_on_site": "partial",
+        "target_url": "https://astradestiny.com/vedic/sade-sati",
+        "serp_format": "tool_guide"
+      },
+      {
+        "question": "When will I get a job according to kundli?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "commercial",
+        "funnel_stage": "BOFU",
+        "answered_on_site": "partial",
+        "target_url": "https://astradestiny.com/vedic/career",
+        "serp_format": "long_form_tool"
+      },
+      {
+        "question": "What is choghadiya and which is shubh today?",
+        "source_type": "inferred_question",
+        "intent": "transactional",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://astradestiny.com/vedic/choghadiya",
+        "serp_format": "table"
+      },
+      {
+        "question": "What is Hora / which planet rules this hour?",
+        "source_type": "autocomplete_or_forum",
+        "intent": "transactional",
+        "funnel_stage": "MOFU",
+        "answered_on_site": "unknown",
+        "target_url": "https://astradestiny.com/vedic/hora",
+        "serp_format": "table"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "recurring_organic_domains_across_10_queries",
+    "competitors": [
+      {
+        "domain": "astrosage.com",
+        "seen_on_queries": [
+          "janam kundli",
+          "kundali matching",
+          "hindi kundli"
+        ],
+        "strengths": [
+          "hindi_url_split",
+          "pdf_kundli",
+          "brand_trust",
+          "matching"
+        ],
+        "astra_gaps": [
+          "thin_tool_copy",
+          "weak_hindi_canonical",
+          "no_gun_milan_alias"
+        ]
+      },
+      {
+        "domain": "drikpanchang.com",
+        "seen_on_queries": [
+          "panchang today",
+          "choghadiya today",
+          "tithi"
+        ],
+        "strengths": [
+          "city_panchang",
+          "festival_corpus",
+          "drik_reference_standard"
+        ],
+        "astra_gaps": [
+          "city_programmatic",
+          "daily_title_patterns",
+          "festival_content_volume"
+        ]
+      },
+      {
+        "domain": "prokerala.com",
+        "seen_on_queries": [
+          "choghadiya",
+          "hora today",
+          "mangal dosha"
+        ],
+        "strengths": [
+          "daily_table_ux",
+          "regional_languages",
+          "consistent_serp_presence"
+        ],
+        "astra_gaps": [
+          "hora_rashifal_not_in_crawl",
+          "backlinks",
+          "ssr_educational_depth"
+        ]
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Daily rashifal (EN + HI)",
+      "gap_type": "keyword_freshness",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Largest India horoscope demand; SERP is media-heavy",
+      "recommended_format": "daily_hub_12_signs",
+      "priority": "P0",
+      "effort": "M"
+    },
+    {
+      "topic": "Hora today page depth",
+      "gap_type": "thin_page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "ProKerala/Drik own hora SERPs",
+      "recommended_format": "daily_tool_faq",
+      "priority": "P0",
+      "effort": "S"
+    },
+    {
+      "topic": "Gun milan URL",
+      "gap_type": "architecture",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "India queries use gun milan more than compatibility",
+      "recommended_format": "alias_landing",
+      "priority": "P0",
+      "effort": "S"
+    },
+    {
+      "topic": "City panchang/choghadiya",
+      "gap_type": "programmatic",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Competitors rank per-city almanac pages",
+      "recommended_format": "city_x_date_urls",
+      "priority": "P0",
+      "effort": "L"
+    },
+    {
+      "topic": "Career + Hindi job timing",
+      "gap_type": "content_depth",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Highest converting India astrology intent",
+      "recommended_format": "tool_plus_guide",
+      "priority": "P0",
+      "effort": "M"
+    },
+    {
+      "topic": "Tool SSR intros sitewide",
+      "gap_type": "thin_content",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "70+ sampled URLs under 300 words",
+      "recommended_format": "seo_intro_expansion",
+      "priority": "P0",
+      "effort": "L"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "Open crawlers and SSR citability undermined by false NASA claims and category SERP absence.",
+    "score": 58,
+    "citability_score": {
+      "weight": 0.25,
+      "score": 50
+    },
+    "agentic_fraction": "mobile 1/3; desktop 2/3 (Lighthouse 13.5.0 local)",
+    "llms_txt": "Present",
+    "crawlers": {
+      "OAI-SearchBot": "allowed",
+      "GPTBot": "allowed",
+      "Claude-SearchBot": "allowed",
+      "PerplexityBot": "allowed",
+      "Googlebot": "allowed",
+      "Google-Extended": "allowed"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-02",
+    "recheck_date": "2027-01-01",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "queries": [
+      {
+        "query": "Astra Destiny Vedic astrology calculator",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "astradestiny.com"
+        ],
+        "factual_errors": "Snippets cite NASA JPL ephemeris; product uses astronomy-engine"
+      },
+      {
+        "query": "Astra Destiny review",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "astradestiny.com"
+        ],
+        "factual_errors": "No third-party reviews; NASA claims in first-party pages"
+      },
+      {
+        "query": "free kundli calculator online",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "panchang.live",
+          "openkundali.com",
+          "almamesh.com",
+          "astrosage.com",
+          "astroha.com"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "kundli milan ashtakoota matching free",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "pyastro.com",
+          "vedicchart.net",
+          "joshiastro.com",
+          "astrosiddhant.com",
+          "drrpsharma.com"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "how to check mangal dosha online free",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "bhaktiras.net",
+          "veadicastro.in",
+          "kundlinaksha.com",
+          "astrolium.com",
+          "drrpsharma.com"
+        ],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "vimshottari dasha calculator free browser",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "tantricastro.com",
+          "almamesh.com",
+          "navagraha.app",
+          "desiutils.in",
+          "whenstar.com"
+        ],
+        "factual_errors": "None observed"
+      }
+    ]
+  },
+  "backlinks": {
+    "tier": 0,
+    "summary": "Common Crawl: domain not in rankings; insufficient data for numeric health score. No Moz/Bing.",
+    "score": null
+  },
+  "fix_kit": {
+    "files": [
+      "fixes/01-organization-schema.jsonld",
+      "fixes/02-software-schema.jsonld",
+      "fixes/03-llms.txt",
+      "fixes/04-titles-and-descriptions.csv",
+      "fixes/05-copy-and-offsite.md",
+      "fixes/README.md"
+    ]
+  },
+  "limitations": {
+    "crawl_truncated": true,
+    "pages_crawled": 100,
+    "sitemap_urls_snapshot": 932,
+    "field_cwv": "unmeasured",
+    "keyword_volumes": "unmeasured",
+    "backlinks": "Common Crawl Tier 0 only; numeric health score not assessed",
+    "assistant_visibility": "WebSearch Proxy only \u2014 not Live Assistant Visibility Snapshot",
+    "notes": [
+      "Partial crawl \u2014 sitewide thin-content and missing-H1 counts are lower bounds.",
+      "Live production may lag repo remediations (consent ads, AggregateRating removal).",
+      "PSI API returned HTTP 429; lab Lighthouse used instead of field CrUX."
+    ]
+  }
+}

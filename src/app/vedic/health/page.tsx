@@ -14,7 +14,7 @@ export default function HealthPage() {
   const t = useT();
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🏥" title={t('health.title')} description={t('empty.health')} />
+      <EmptyState icon="🏥" title={t('health.title')} description={t('empty.health')}  titleAs="h2" />
       <SeoIntro headingKey="seo.health.heading" textKey="seo.health.text" />
       {VEDIC_SEO.health.faqs && <ToolFaqs faqs={VEDIC_SEO.health.faqs} />}
       {VEDIC_SEO.health.relatedTools && <RelatedTools tools={VEDIC_SEO.health.relatedTools} />}
@@ -28,7 +28,7 @@ export default function HealthPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3"><span className="text-xs text-violet-400/40">🏥 Health</span></div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('health.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('health.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('health.subtitle')}</p>
       </div>
 

@@ -38,11 +38,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Astra Destiny — Free Vedic Astrology Calculator & Kundli Generator',
+    default: 'Astra Destiny — Free Vedic Astrology & Kundli',
     template: '%s | Astra Destiny',
   },
   description:
-    'Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. Try free now!',
+    'Free Vedic astrology with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra & Milan. astronomy-engine (VSOP87), free.',
   keywords: [
     'vedic astrology', 'kundli', 'birth chart', 'jyotish', 'horoscope',
     'free kundli online', 'janam kundali', 'vedic birth chart calculator',
@@ -87,9 +87,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Astra Destiny',
-    title: 'Astra Destiny — Free Vedic Astrology Calculator & Kundli Generator',
+    title: 'Astra Destiny — Free Vedic Astrology & Kundli',
     description:
-      'Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. BPHS-based, astronomy-engine (VSOP87).',
+      'Free Vedic astrology with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra & Milan. BPHS-based, astronomy-engine (VSOP87).',
     url: BASE_URL,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Astra Vedic Astrology' }],
   },

@@ -20,7 +20,7 @@ export default function CareerPage() {
   const lang = language as Lang;
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="💼" title={t('career.title')} description={t('empty.career')} />
+      <EmptyState icon="💼" title={t('career.title')} description={t('empty.career')}  titleAs="h2" />
       <SeoIntro headingKey="seo.career.heading" textKey="seo.career.text" />
       {VEDIC_SEO.career.faqs && <ToolFaqs faqs={VEDIC_SEO.career.faqs} />}
       {VEDIC_SEO.career.relatedTools && <RelatedTools tools={VEDIC_SEO.career.relatedTools} />}
@@ -33,7 +33,7 @@ export default function CareerPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3"><span className="text-xs text-violet-400/40">💼 Career</span></div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('career.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('career.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('career.subtitle')}</p>
       </div>
 

@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "target": "https://astradestiny.com",
+    "mode": "audit",
+    "data_sources": [
+      "raw/crawl-summary.json",
+      "raw/keyword-discovery.json",
+      "seo/keyword-clusters.json",
+      "bounded_serp_websearch_n10"
+    ],
+    "autocomplete_status": "disabled",
+    "metrics_measured": false,
+    "measured_tool": null,
+    "websearch_count": 10,
+    "paa_data_source": "question-mining_fallback",
+    "generated_at": "2026-12-02"
+  },
+  "keyword_opportunities": [
+    {
+      "keyword": "janam kundli / free online kundali",
+      "cluster": "kundli-birth-chart",
+      "intent": "transactional",
+      "est_difficulty": "very_high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["tool_widgets", "hindi_variants", "pdf_cta", "faq"],
+      "recommended_action": "Hindi-forward titles, thicken SSR, PDF/share CTA",
+      "target_url": "https://astradestiny.com/vedic/kundli"
+    },
+    {
+      "keyword": "kundali matching / gun milan",
+      "cluster": "kundli-matching",
+      "intent": "transactional",
+      "est_difficulty": "very_high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["36_guna_table", "dosha_flags", "faq"],
+      "recommended_action": "Add /vedic/gun-milan alias; cancellation + mangal cross-check",
+      "target_url": "https://astradestiny.com/vedic/compatibility"
+    },
+    {
+      "keyword": "panchang today / today tithi",
+      "cluster": "panchang-today",
+      "intent": "transactional",
+      "est_difficulty": "very_high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["dated_titles", "city_localization", "faq"],
+      "recommended_action": "SSR date in title/H1; city programmatic; FAQ schema",
+      "target_url": "https://astradestiny.com/vedic/panchang"
+    },
+    {
+      "keyword": "choghadiya today",
+      "cluster": "choghadiya-muhurta",
+      "intent": "transactional",
+      "est_difficulty": "very_high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["multi_city_tables", "rahu_kaal", "hindi_ui"],
+      "recommended_action": "Multi-city choghadiya index; Hindi meta",
+      "target_url": "https://astradestiny.com/vedic/choghadiya"
+    },
+    {
+      "keyword": "rashifal / aaj ka rashifal",
+      "cluster": "rashifal-horoscope",
+      "intent": "informational",
+      "est_difficulty": "high",
+      "opportunity": "very_high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["news_publishers", "daily_refresh"],
+      "recommended_action": "12-sign daily hub + /hi/rashifal with calculator CTAs",
+      "target_url": "https://astradestiny.com/rashifal"
+    },
+    {
+      "keyword": "hora today",
+      "cluster": "hora-today",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["current_hora_widget", "planet_color_table"],
+      "recommended_action": "Deepen /vedic/hora SSR; current-hora + city",
+      "target_url": "https://astradestiny.com/vedic/hora"
+    },
+    {
+      "keyword": "career prediction by date of birth",
+      "cluster": "career-astrology",
+      "intent": "commercial",
+      "est_difficulty": "medium_high",
+      "opportunity": "very_high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["long_form_guide", "calculator", "faq"],
+      "recommended_action": "D10 + 10th lord + dasha windows; Hindi job-kab-milegi",
+      "target_url": "https://astradestiny.com/vedic/career"
+    },
+    {
+      "keyword": "mangal dosha calculator",
+      "cluster": "mangal-dosha",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["tri_chart_check", "cancellation_rules"],
+      "recommended_action": "Surface 12 cancellations above fold",
+      "target_url": "https://astradestiny.com/vedic/mangal-dosha"
+    },
+    {
+      "keyword": "sade sati calculator",
+      "cluster": "sade-sati",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["phase_timeline", "dhaiya"],
+      "recommended_action": "Canonical strategy vs /transits; phase dates",
+      "target_url": "https://astradestiny.com/vedic/sade-sati"
+    },
+    {
+      "keyword": "vedic astrology calculator",
+      "cluster": "vedic-astrology",
+      "intent": "commercial",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["software_app", "multi_tool_hub"],
+      "recommended_action": "Homepage/tools hub; fix settings duplicate title",
+      "target_url": "https://astradestiny.com/"
+    },
+    {
+      "keyword": "nakshatra",
+      "cluster": "nakshatra",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["hub_pages"],
+      "recommended_action": "Link /nakshatras hub to /vedic/nakshatra",
+      "target_url": "https://astradestiny.com/vedic/nakshatra"
+    },
+    {
+      "keyword": "navamsa chart marriage",
+      "cluster": "navamsa-d9",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["blog_tool_pair"],
+      "recommended_action": "Blog-tool cluster wiring",
+      "target_url": "https://astradestiny.com/vedic/navamsa"
+    },
+    {
+      "keyword": "vimshottari dasha",
+      "cluster": "dasha",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["guide", "timeline_tool"],
+      "recommended_action": "Blog ↔ /vedic/dasha bidirectional",
+      "target_url": "https://astradestiny.com/vedic/dasha"
+    },
+    {
+      "keyword": "kaal sarp dosha",
+      "cluster": "kaal-sarp-dosha",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["12_types"],
+      "recommended_action": "Thicken type explainers",
+      "target_url": "https://astradestiny.com/vedic/kaal-sarp-dosha"
+    },
+    {
+      "keyword": "shubh muhurat / vivah muhurat",
+      "cluster": "choghadiya-muhurta",
+      "intent": "commercial",
+      "est_difficulty": "high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["seasonal_spikes"],
+      "recommended_action": "Wedding season landing",
+      "target_url": "https://astradestiny.com/vedic/muhurta"
+    },
+    {
+      "keyword": "rahu kaal today",
+      "cluster": "panchang-today",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["bundled_panchang"],
+      "recommended_action": "Prominent Rahu Kaal on daily pages",
+      "target_url": "https://astradestiny.com/vedic/panchang"
+    },
+    {
+      "keyword": "free kundli in hindi",
+      "cluster": "kundli-birth-chart",
+      "intent": "transactional",
+      "est_difficulty": "very_high",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["dedicated_hi_urls"],
+      "recommended_action": "Full Hindi SSR on /hi/vedic/kundli",
+      "target_url": "https://astradestiny.com/hi/vedic/kundli"
+    },
+    {
+      "keyword": "jupiter in 7th house",
+      "cluster": "house-placements",
+      "intent": "informational",
+      "est_difficulty": "low_medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["long_tail"],
+      "recommended_action": "Raise /astrology/* above 1.2k words; planet hub",
+      "target_url": "https://astradestiny.com/astrology"
+    },
+    {
+      "keyword": "astrology report pdf free",
+      "cluster": "vedic-report",
+      "intent": "commercial",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["pdf_download"],
+      "recommended_action": "Promote /vedic/report depth vs 50-page PDF",
+      "target_url": "https://astradestiny.com/vedic/report"
+    },
+    {
+      "keyword": "planetary transit today",
+      "cluster": "transits",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_features": ["daily_refresh"],
+      "recommended_action": "Daily SSR summary on /vedic/transits",
+      "target_url": "https://astradestiny.com/vedic/transits"
+    }
+  ],
+  "paa_and_questions": [
+    {
+      "question": "What is Janam Kundli / how to read kundli?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "partial",
+      "target_url": "https://astradestiny.com/blog/what-is-kundli-vedic-birth-chart-guide",
+      "serp_format": "faq_paragraph"
+    },
+    {
+      "question": "What is today's tithi in my city?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "transactional",
+      "funnel_stage": "MOFU",
+      "answered_on_site": true,
+      "target_url": "https://astradestiny.com/vedic/panchang",
+      "serp_format": "featured_table"
+    },
+    {
+      "question": "How many gunas are good for marriage?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partial",
+      "target_url": "https://astradestiny.com/vedic/compatibility",
+      "serp_format": "faq"
+    },
+    {
+      "question": "Am I Manglik?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "transactional",
+      "funnel_stage": "MOFU",
+      "answered_on_site": true,
+      "target_url": "https://astradestiny.com/vedic/mangal-dosha",
+      "serp_format": "tool_faq"
+    },
+    {
+      "question": "What is Sade Sati and is it running for me?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "commercial",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partial",
+      "target_url": "https://astradestiny.com/vedic/sade-sati",
+      "serp_format": "tool_guide"
+    },
+    {
+      "question": "When will I get a job according to kundli?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "partial",
+      "target_url": "https://astradestiny.com/vedic/career",
+      "serp_format": "long_form_tool"
+    },
+    {
+      "question": "What is choghadiya and which is shubh today?",
+      "source_type": "live_serp_paa",
+      "intent": "transactional",
+      "funnel_stage": "MOFU",
+      "answered_on_site": true,
+      "target_url": "https://astradestiny.com/vedic/choghadiya",
+      "serp_format": "table"
+    },
+    {
+      "question": "What is Hora / which planet rules this hour?",
+      "source_type": "autocomplete_or_forum",
+      "intent": "transactional",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "unknown",
+      "target_url": "https://astradestiny.com/vedic/hora",
+      "serp_format": "table"
+    }
+  ],
+  "competitor_comparison": {
+    "selection_method": "recurring_organic_domains_across_10_queries",
+    "competitors": [
+      {
+        "domain": "astrosage.com",
+        "seen_on_queries": ["janam kundli", "kundali matching", "hindi kundli"],
+        "strengths": ["hindi_url_split", "pdf_kundli", "brand_trust", "matching"],
+        "astra_gaps": ["thin_tool_copy", "weak_hindi_canonical", "no_gun_milan_alias"]
+      },
+      {
+        "domain": "drikpanchang.com",
+        "seen_on_queries": ["panchang today", "choghadiya today", "tithi"],
+        "strengths": ["city_panchang", "festival_corpus", "drik_reference_standard"],
+        "astra_gaps": ["city_programmatic", "daily_title_patterns", "festival_content_volume"]
+      },
+      {
+        "domain": "prokerala.com",
+        "seen_on_queries": ["choghadiya", "hora today", "mangal dosha"],
+        "strengths": ["daily_table_ux", "regional_languages", "consistent_serp_presence"],
+        "astra_gaps": ["hora_rashifal_not_in_crawl", "backlinks", "ssr_educational_depth"]
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Daily rashifal (EN + HI)",
+      "gap_type": "keyword_freshness",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Largest India horoscope demand; SERP is media-heavy",
+      "recommended_format": "daily_hub_12_signs",
+      "priority": "P0",
+      "effort": "M"
+    },
+    {
+      "topic": "Hora today page depth",
+      "gap_type": "thin_page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "ProKerala/Drik own hora SERPs",
+      "recommended_format": "daily_tool_faq",
+      "priority": "P0",
+      "effort": "S"
+    },
+    {
+      "topic": "Gun milan URL",
+      "gap_type": "architecture",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "India queries use gun milan more than compatibility",
+      "recommended_format": "alias_landing",
+      "priority": "P0",
+      "effort": "S"
+    },
+    {
+      "topic": "City panchang/choghadiya",
+      "gap_type": "programmatic",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Competitors rank per-city almanac pages",
+      "recommended_format": "city_x_date_urls",
+      "priority": "P0",
+      "effort": "L"
+    },
+    {
+      "topic": "Career + Hindi job timing",
+      "gap_type": "content_depth",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Highest converting India astrology intent",
+      "recommended_format": "tool_plus_guide",
+      "priority": "P0",
+      "effort": "M"
+    },
+    {
+      "topic": "Tool SSR intros sitewide",
+      "gap_type": "thin_content",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "70+ sampled URLs under 300 words",
+      "recommended_format": "seo_intro_expansion",
+      "priority": "P0",
+      "effort": "L"
+    }
+  ],
+  "hub_spoke": {
+    "hubs": [
+      {
+        "pillar_keyword": "free online kundali",
+        "pillar_url": "https://astradestiny.com/vedic/kundli",
+        "spokes": [
+          "https://astradestiny.com/vedic/report",
+          "https://astradestiny.com/vedic/divisional",
+          "https://astradestiny.com/vedic/navamsa",
+          "https://astradestiny.com/vedic/dasha",
+          "https://astradestiny.com/blog/what-is-kundli-vedic-birth-chart-guide"
+        ]
+      },
+      {
+        "pillar_keyword": "panchang today",
+        "pillar_url": "https://astradestiny.com/vedic/panchang",
+        "spokes": [
+          "https://astradestiny.com/vedic/choghadiya",
+          "https://astradestiny.com/vedic/muhurta",
+          "https://astradestiny.com/vedic/hora",
+          "https://astradestiny.com/rashifal",
+          "https://astradestiny.com/hi/rashifal"
+        ]
+      },
+      {
+        "pillar_keyword": "kundali matching",
+        "pillar_url": "https://astradestiny.com/vedic/compatibility",
+        "spokes": [
+          "https://astradestiny.com/vedic/mangal-dosha",
+          "https://astradestiny.com/vedic/navamsa",
+          "https://astradestiny.com/blog/mangal-dosha-complete-guide"
+        ]
+      },
+      {
+        "pillar_keyword": "career prediction by date of birth",
+        "pillar_url": "https://astradestiny.com/vedic/career",
+        "spokes": [
+          "https://astradestiny.com/vedic/wealth",
+          "https://astradestiny.com/vedic/predictions",
+          "https://astradestiny.com/vedic/transits"
+        ]
+      }
+    ],
+    "cannibalization_flags": [
+      {
+        "urls": [
+          "https://astradestiny.com/vedic/sade-sati",
+          "https://astradestiny.com/vedic/transits"
+        ],
+        "shared_intent": "sade sati calculator",
+        "action": "assign_primary_canonical"
+      },
+      {
+        "urls": [
+          "https://astradestiny.com/vedic/choghadiya",
+          "https://astradestiny.com/vedic/muhurta",
+          "https://astradestiny.com/vedic/hora"
+        ],
+        "shared_intent": "auspicious timing today",
+        "action": "distinct_primary_keywords_crosslink"
+      }
+    ]
+  },
+  "top_gaps_vs_competitors": [
+    "Daily almanac packaging (date + city in titles/SSR) vs DrikPanchang/ProKerala",
+    "Head kundli/milan branded URLs and Hindi parity vs AstroSage",
+    "Tool-backed daily rashifal vs news publishers",
+    "Career long-form + E-E-A-T vs niche career calculators",
+    "Thin money pages (<300w) despite superior tool breadth"
+  ]
+}

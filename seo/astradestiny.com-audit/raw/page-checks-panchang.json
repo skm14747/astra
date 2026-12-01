@@ -1,0 +1,126 @@
+{
+  "url": "https://astradestiny.com/vedic/panchang/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Panchang Today \u2014 Tithi, Nakshatra, Yoga & Hindu Calendar | Astra Destiny",
+    "title_length": 72,
+    "title_count": 1,
+    "meta_description": "Today's Panchang with Tithi, Nakshatra, Yoga, Karana & Vara. Includes sunrise/sunset, Rahu Kalam, Gulika Kalam, and auspicious periods. Daily Hindu calendar for any location.",
+    "meta_description_length": 174,
+    "h1": [
+      "Daily Panchang"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://astradestiny.com/vedic/panchang/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow; googlebot: index, follow, max-image-preview:large, max-snippet:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 9,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 39,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 40,
+      "query_params": []
+    },
+    "html_bytes": 91136,
+    "dom": {
+      "nodes": 307,
+      "max_depth": 9,
+      "max_children": 84,
+      "widest_element": "body"
+    },
+    "open_graph": {
+      "og:title": "Panchang Today \u2014 Tithi, Nakshatra, Yoga & Hindu Calendar",
+      "og:description": "Today's Panchang with Tithi, Nakshatra, Yoga, Karana & Vara. Includes sunrise/sunset, Rahu Kalam, Gulika Kalam, and auspicious periods. Daily Hindu calendar for any location.",
+      "og:url": "https://astradestiny.com/vedic/panchang/",
+      "og:locale": "en_US",
+      "og:image": "https://astradestiny.com/api/og?tool=panchang&title=Panchang%20Today%20%E2%80%94%20Tithi%2C%20Nakshatra%2C%20Yoga%20%26%20Hindu%20Calendar",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Panchang Today \u2014 Tithi, Nakshatra, Yoga & Hindu Calendar",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 6,
+    "jsonld_invalid": 0,
+    "word_count": 633,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 0.89
+  },
+  "findings": [
+    {
+      "id": "title-too-long",
+      "severity": "Medium",
+      "message": "The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "72 characters: Panchang Today \u2014 Tithi, Nakshatra, Yoga & Hindu Calendar | Astra Destiny"
+    },
+    {
+      "id": "meta-description-too-long",
+      "severity": "Medium",
+      "message": "The meta description is longer than 160 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "174 characters: Today's Panchang with Tithi, Nakshatra, Yoga, Karana & Vara. Includes sunrise/sunset, Rahu Kalam, Gulika Kalam, and auspicious periods. Daily Hindu calendar for any location."
+    },
+    {
+      "id": "wide-dom-node",
+      "severity": "Low",
+      "message": "One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).",
+      "evidence": "<body> has 84 direct children"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 2,
+    "Low": 1,
+    "total": 3,
+    "checks_run": 45
+  }
+}

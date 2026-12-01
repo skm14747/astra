@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { multilingualAlternates } from '@/lib/seo/locale-alternates';
+import ToolsCompareSsrContent from '@/components/seo/ToolsCompareSsrContent';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
@@ -25,6 +26,7 @@ export default function ToolsLayout({ children }: { children: React.ReactNode })
     <>
       <BreadcrumbJsonLd items={[{ name: 'Home', href: '/' }, { name: 'Tools', href: '/tools' }]} />
       {children}
+      <ToolsCompareSsrContent />
     </>
   );
 }

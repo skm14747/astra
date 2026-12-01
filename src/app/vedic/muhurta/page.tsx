@@ -100,7 +100,7 @@ export default function MuhurtaPage() {
         <div className="zodiac-divider mb-4">
           <span className="text-xs text-violet-400/40">⏰ ☉ ☽</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('muhurta.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('muhurta.title')}</h2>
         <p className="text-zinc-400 mt-2">{t('common.loading')}</p>
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-2" aria-label="Loading muhurta slots">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -124,7 +124,7 @@ export default function MuhurtaPage() {
         </div>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 id="muhurta-heading" className="font-display text-3xl sm:text-4xl font-bold text-white">{t('muhurta.title')}</h1>
+            <h2 id="muhurta-heading" className="font-display text-3xl sm:text-4xl font-bold text-white">{t('muhurta.title')}</h2>
             <p className="text-zinc-400 mt-1">{dateStr}</p>
             <p className="text-xs text-zinc-500 mt-1">
               {locationSource} · {locationLabel}

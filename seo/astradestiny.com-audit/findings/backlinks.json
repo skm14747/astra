@@ -1,0 +1,127 @@
+{
+  "target": "https://astradestiny.com/",
+  "domain": "astradestiny.com",
+  "analyzed_at": "2026-12-01T20:02:34Z",
+  "tier": {
+    "level": 0,
+    "label": "Tier 0 — Common Crawl + verification crawler only",
+    "moz": false,
+    "bing": false,
+    "dataforseo": false,
+    "common_crawl": true,
+    "verify_crawler": true
+  },
+  "backlink_health_score": {
+    "status": "INSUFFICIENT DATA",
+    "score": null,
+    "note": "Fewer than 4 scoring factors have data at Tier 0; no numeric health score emitted."
+  },
+  "scoring_factors": {
+    "total_factors": 7,
+    "factors_with_data": 0,
+    "score": null,
+    "skipped": [
+      "referring_domain_count",
+      "domain_quality_distribution",
+      "anchor_text_naturalness",
+      "toxic_link_ratio",
+      "link_velocity_trend",
+      "follow_nofollow_ratio",
+      "geographic_relevance"
+    ],
+    "partial": [
+      {
+        "factor": "common_crawl_presence",
+        "value": "not_in_graph",
+        "source": "Common Crawl",
+        "confidence": 0.5
+      }
+    ]
+  },
+  "sources": {
+    "common_crawl": {
+      "status": "success",
+      "confidence": 0.5,
+      "release": "cc-main-2026-sep-oct-nov",
+      "in_crawl": false,
+      "in_rankings": false,
+      "pagerank": null,
+      "pagerank_rank": null,
+      "harmonic_centrality": null,
+      "harmonic_centrality_rank": null,
+      "n_hosts": null
+    },
+    "moz": { "status": "not_configured" },
+    "bing": { "status": "not_configured" },
+    "verify": { "status": "not_run", "reason": "No known inbound URLs supplied for verification" }
+  },
+  "common_crawl_interpretation": {
+    "rating": "info",
+    "summary": "astradestiny.com is absent from the cc-main-2026-sep-oct-nov hyperlink graph rankings.",
+    "caution": "Absence does NOT prove low authority—it may reflect site age, crawl coverage, or niche scale. Do not equate with zero backlinks."
+  },
+  "homepage_signals": {
+    "source": "Parsed raw HTML (confidence: 0.95)",
+    "platform": "Next.js on Vercel (Server header, Parsed 0.95)",
+    "outbound_external_anchors": 0,
+    "outbound_external_resources": [
+      "pagead2.googlesyndication.com",
+      "www.googletagmanager.com",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com"
+    ],
+    "organization_sameAs": []
+  },
+  "findings": [
+    {
+      "priority": "High",
+      "title": "No commercial backlink inventory at Tier 0",
+      "source": "not-assessed",
+      "detail": "Without Moz, Bing Webmaster, or DataForSEO, referring domains, anchors, and toxicity cannot be measured."
+    },
+    {
+      "priority": "Medium",
+      "title": "Common Crawl graph absence",
+      "source": "Common Crawl (confidence: 0.50)",
+      "detail": "Domain not in crawl rankings for release cc-main-2026-sep-oct-nov; typical for newer or low-in-degree sites in CC coverage (~25–40% of domains)."
+    },
+    {
+      "priority": "Medium",
+      "title": "Empty Organization sameAs",
+      "source": "Parsed JSON-LD (confidence: 0.95)",
+      "detail": "Organization schema lists sameAs: []. No corroborating social/profile URLs for entity-level link equity."
+    },
+    {
+      "priority": "Low",
+      "title": "Homepage lacks editorial outbound links",
+      "source": "Parsed (confidence: 0.95)",
+      "detail": "No external <a href> on homepage besides third-party scripts (ads, GTM, fonts); limited reciprocal-link surface but also no citation-style outbound links."
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "High",
+      "action": "Add Moz API key (Tier 1) or DataForSEO to quantify referring domains and anchor distribution."
+    },
+    {
+      "priority": "High",
+      "action": "Pursue editorial links from Vedic astrology publishers, tool directories, and India-first content hubs (see honest-link-outreach / directory skills)."
+    },
+    {
+      "priority": "Medium",
+      "action": "Register site in Bing Webmaster Tools and enable inbound-link reporting once verified (Tier 2)."
+    },
+    {
+      "priority": "Medium",
+      "action": "Populate verified sameAs URLs in Organization JSON-LD when official profiles exist."
+    }
+  ],
+  "validator": {
+    "status": "PASS",
+    "report_file": "findings/backlinks-report-validate.json",
+    "validated_at": "2026-12-01T20:03:00Z",
+    "infos": [
+      "Domain not in Common Crawl — do not interpret as low authority"
+    ]
+  }
+}

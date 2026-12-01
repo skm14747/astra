@@ -59,7 +59,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       setLanguageState(routeLocale);
       try {
         localStorage.setItem('astra-language', JSON.stringify(routeLocale));
-        document.cookie = `astra-locale=${routeLocale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+        document.cookie = `astra-locale=${routeLocale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax${typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : ''}`;
       } catch { /* ignore */ }
     } else if (!routeLocale) {
       // Non-prefixed route is English default
@@ -73,7 +73,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     setLanguageState(l);
     try {
       localStorage.setItem('astra-language', JSON.stringify(l));
-      document.cookie = `astra-locale=${l}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+      document.cookie = `astra-locale=${l}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax${typeof location !== 'undefined' && location.protocol === 'https:' ? '; Secure' : ''}`;
     } catch { /* ignore */ }
   }, []);
 

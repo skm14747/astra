@@ -18,9 +18,9 @@ export type VedicPageSeo = {
 
 export const VEDIC_SEO: Record<string, VedicPageSeo> = {
   kundli: {
-    title: 'Free Birth Chart & Kundali (कुंडली) Calculator Online',
+    title: 'Free Kundali (कुंडली) Birth Chart Calculator',
     description:
-      'Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) Vedic chart with Lahiri Ayanamsa.',
+      'Free Kundali with sidereal positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) + Lahiri ayanamsa; runs privately in your browser.',
     canonical: '/vedic/kundli',
     keywords: ['free birth chart', 'birth chart calculator', 'free online kundali', 'janam kundli', 'kundli online', 'free kundali', 'vedic birth chart calculator', 'janam kundali', 'kundali by date of birth', 'birth chart astrology', 'lagna chart', 'free birth chart analysis', 'free astrology chart'],
     seoIntro: {
@@ -225,9 +225,9 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     ],
   },
   panchang: {
-    title: 'Panchang Today — Tithi, Nakshatra, Yoga & Hindu Calendar',
+    title: 'Panchang Today (पंचांग) — Tithi & Nakshatra',
     description:
-      "Today's Panchang with Tithi, Nakshatra, Yoga, Karana & Vara. Includes sunrise/sunset, Rahu Kalam, Gulika Kalam, and auspicious periods. Daily Hindu calendar for any location.",
+      "Today's Panchang: Tithi, Nakshatra, Yoga, Karana, Vara, Rahu Kalam & Muhurta. Daily Hindu calendar for any location.",
     canonical: '/vedic/panchang',
     keywords: ['panchang today', 'today panchang', 'today tithi', 'tithi today', 'daily panchang', 'hindu calendar', 'hindu panchang', 'rahu kalam today', 'aaj ka panchang'],
     seoIntro: {
@@ -292,9 +292,9 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     ],
   },
   compatibility: {
-    title: 'Free Kundli Matching — Ashtakoota Gun Milan (36 Points)',
+    title: 'Kundli Milan (कुंडली मिलान) — Gun Milan',
     description:
-      'Free Kundli matching calculator with Ashtakoota (8-factor) Gun Milan. Check Nadi, Bhakoot, Gana, Maitri, Yoni, Tara, Vashya & Varna scores out of 36 points.',
+      'Free Ashtakoota Gun Milan out of 36. Check Nadi, Bhakoot, Gana, Maitri, Yoni, Tara, Vashya & Varna plus Manglik flags.',
     canonical: '/vedic/compatibility',
     keywords: ['free kundli matching', 'kundli matching online free', 'kundli milan', 'gun milan', 'ashtakoota matching', '36 guna milan calculator', 'marriage compatibility', 'horoscope matching for marriage', 'nadi dosha', 'mangal dosha matching', 'free kundli matching for marriage'],
     seoIntro: {
@@ -446,6 +446,12 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'What is Varshaphal?',
       text: 'Varshaphal (Tajaka annual chart) is a Solar Return chart cast for the exact moment the Sun returns to its natal position each year. Derived from Tajaka Shastra (Indo-Persian tradition), it provides detailed predictions for the year ahead. Key components include the Muntha (a progressed point advancing one sign per year), the Year Lord (Varsha Pati — the planet ruling the year), and Tajaka Yogas (annual combination patterns like Ithasala, Ishrafa, and Kamboola). This system complements Vimshottari Dasha for fine-grained annual predictions.',
     },
+    faqs: [
+      { question: 'What is Prashna Kundli (horary astrology)?', answer: 'Prashna Kundli is a chart cast for the moment a sincere question is asked. Unlike a birth chart, it uses the query time and place. Classical rules then judge the Lagna, Moon, and significators to answer that specific question.' },
+      { question: 'What is Varshaphal?', answer: 'Varshaphal is the Tajaka annual (solar return) chart cast when the Sun returns to its natal longitude each year. It is used for year-ahead themes alongside Vimshottari Dasha, not as a replacement for the birth chart.' },
+      { question: 'What is Muntha in Varshaphal?', answer: 'Muntha is a progressed point that advances one sign per year from the natal Lagna (common Parashari/Tajaka practice). Its sign, house, and aspects are read as a focus of the year\'s results.' },
+      { question: 'Do Prashna and Varshaphal need an exact birth time?', answer: 'Prashna needs an accurate question time and place, not birth data. Varshaphal needs a reliable natal Sun position, so birth date (and preferably time/place) should be as accurate as possible for the solar return.' },
+    ],
     relatedTools: [
       { href: '/vedic/dashas', label: 'Dasha Timeline' },
       { href: '/vedic/transits', label: 'Planetary Transits' },

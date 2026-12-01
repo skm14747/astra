@@ -24,7 +24,7 @@ export default function NakshatraPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="⭐" title={t('nakshatra.title')} description={t('empty.nakshatra')} />
+      <EmptyState icon="⭐" title={t('nakshatra.title')} description={t('empty.nakshatra')}  titleAs="h2" />
       <SeoIntro headingKey="seo.nakshatra.heading" textKey="seo.nakshatra.text" />
       {VEDIC_SEO.nakshatra.faqs && <ToolFaqs faqs={VEDIC_SEO.nakshatra.faqs} />}
       {VEDIC_SEO.nakshatra.relatedTools && <RelatedTools tools={VEDIC_SEO.nakshatra.relatedTools} />}
@@ -49,7 +49,7 @@ export default function NakshatraPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-cyan-400/40">⭐ ☽ ✧</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('nakshatra.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('nakshatra.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('nakshatra.subtitle')}</p>
       </div>
 

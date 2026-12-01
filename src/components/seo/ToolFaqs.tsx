@@ -2,7 +2,7 @@
 
 import LocaleLink from '../shared/LocaleLink';
 
-/** Visible FAQ block for tool pages (pairs with layout FAQJsonLd). */
+/** Visible FAQ block for tool pages (FAQPage JSON-LD gated off — seo/faqpage-policy.md). */
 export default function ToolFaqs({
   faqs,
 }: {

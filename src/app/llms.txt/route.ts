@@ -31,36 +31,37 @@ All calculations happen client-side — no data is sent to any server.
 
 ## Pages
 
-- Homepage: ${BASE_URL}
-- Kundli: ${BASE_URL}/vedic/kundli
-- Dasha Timeline: ${BASE_URL}/vedic/dashas
-- Yogas & Doshas: ${BASE_URL}/vedic/yogas
-- Kundli Milan: ${BASE_URL}/vedic/compatibility
-- Daily Panchang: ${BASE_URL}/vedic/panchang
-- Muhurta Finder: ${BASE_URL}/vedic/muhurta
-- Transits: ${BASE_URL}/vedic/transits
-- Shadbala: ${BASE_URL}/vedic/shadbala
-- Jaimini: ${BASE_URL}/vedic/jaimini
-- Nadi: ${BASE_URL}/vedic/nadi
-- Divisional Charts: ${BASE_URL}/vedic/divisional
-- Ashtakavarga: ${BASE_URL}/vedic/ashtakavarga
-- KP System: ${BASE_URL}/vedic/kp
-- Nakshatra: ${BASE_URL}/vedic/nakshatra
-- Career: ${BASE_URL}/vedic/career
-- Wealth: ${BASE_URL}/vedic/wealth
-- Health: ${BASE_URL}/vedic/health
-- Predictions: ${BASE_URL}/vedic/predictions
-- Remedies: ${BASE_URL}/vedic/remedies
-- Full Report: ${BASE_URL}/vedic/report
-- Matrix of Destiny: ${BASE_URL}/matrix/chart
-- Matrix Health: ${BASE_URL}/matrix/health
-- Matrix Timeline: ${BASE_URL}/matrix/timeline
-- Matrix Compatibility: ${BASE_URL}/matrix/compatibility
-- How It Works: ${BASE_URL}/how-it-works
+- [Homepage](${BASE_URL}/)
+- [Kundli](${BASE_URL}/vedic/kundli/)
+- [Dasha Timeline](${BASE_URL}/vedic/dashas/)
+- [Yogas & Doshas](${BASE_URL}/vedic/yogas/)
+- [Kundli Milan](${BASE_URL}/vedic/compatibility/)
+- [Daily Panchang](${BASE_URL}/vedic/panchang/)
+- [Muhurta Finder](${BASE_URL}/vedic/muhurta/)
+- [Transits](${BASE_URL}/vedic/transits/)
+- [Shadbala](${BASE_URL}/vedic/shadbala/)
+- [Jaimini](${BASE_URL}/vedic/jaimini/)
+- [Nadi](${BASE_URL}/vedic/nadi/)
+- [Divisional Charts](${BASE_URL}/vedic/divisional/)
+- [Ashtakavarga](${BASE_URL}/vedic/ashtakavarga/)
+- [KP System](${BASE_URL}/vedic/kp/)
+- [Nakshatra](${BASE_URL}/vedic/nakshatra/)
+- [Career](${BASE_URL}/vedic/career/)
+- [Wealth](${BASE_URL}/vedic/wealth/)
+- [Health](${BASE_URL}/vedic/health/)
+- [Predictions](${BASE_URL}/vedic/predictions/)
+- [Remedies](${BASE_URL}/vedic/remedies/)
+- [Full Report](${BASE_URL}/vedic/report/)
+- [Matrix of Destiny](${BASE_URL}/matrix/chart/)
+- [Matrix Health](${BASE_URL}/matrix/health/)
+- [Matrix Timeline](${BASE_URL}/matrix/timeline/)
+- [Matrix Compatibility](${BASE_URL}/matrix/compatibility/)
+- [How It Works](${BASE_URL}/how-it-works/)
+- [Methodology](${BASE_URL}/methodology/)
 
 ## Full Documentation
 
-For the complete tool inventory with all 294 algorithms: ${BASE_URL}/llms-full.txt
+For the complete tool inventory with all 294 algorithms: [${BASE_URL}/llms-full.txt](${BASE_URL}/llms-full.txt)
 `;
 
 export function GET() {

@@ -36,7 +36,7 @@ export default function MangalDoshaPage() {
   if (!chart) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="♂" title={t('mangalDosha.title')} description={t('mangalDosha.subtitle')} />
+        <EmptyState icon="♂" title={t('mangalDosha.title')} description={t('mangalDosha.subtitle')}  titleAs="h2" />
         <SeoIntro headingKey={'seo.yogas.heading'} textKey={'seo.yogas.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
         {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
         {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
@@ -51,7 +51,7 @@ export default function MangalDoshaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-red-400/40">♂ ✦ ♂</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('mangalDosha.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('mangalDosha.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('mangalDosha.subtitle')}</p>
       </div>
 

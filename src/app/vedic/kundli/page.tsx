@@ -27,7 +27,7 @@ export default function KundliPage() {
   if (!chart) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="☉" title={t('kundli.title')} description={t('empty.kundli')} />
+        <EmptyState icon="☉" title={t('kundli.title')} description={t('empty.kundli')} titleAs="h2" />
         <SeoIntro headingKey="seo.kundli.heading" textKey="seo.kundli.text" />
         {VEDIC_SEO.kundli.faqs && <ToolFaqs faqs={VEDIC_SEO.kundli.faqs} />}
         {VEDIC_SEO.kundli.relatedTools && <RelatedTools tools={VEDIC_SEO.kundli.relatedTools} />}
@@ -42,7 +42,7 @@ export default function KundliPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">☉ ☽ ♂ ☿ ♃ ♀ ♄</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('kundli.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('kundli.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('kundli.subtitle')}</p>
       </div>
 

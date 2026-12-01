@@ -28,7 +28,7 @@ export default function AshtakavargaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="☉" title={t('ashtakavarga.title')} description={t('empty.ashtakavarga')} />
+      <EmptyState icon="☉" title={t('ashtakavarga.title')} description={t('empty.ashtakavarga')}  titleAs="h2" />
       <SeoIntro headingKey="seo.ashtakavarga.heading" textKey="seo.ashtakavarga.text" />
       {VEDIC_SEO.ashtakavarga.faqs && <ToolFaqs faqs={VEDIC_SEO.ashtakavarga.faqs} />}
       {VEDIC_SEO.ashtakavarga.relatedTools && <RelatedTools tools={VEDIC_SEO.ashtakavarga.relatedTools} />}
@@ -43,7 +43,7 @@ export default function AshtakavargaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">☉ ☽ ♂ ☿ ♃ ♀ ♄</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('ashtakavarga.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('ashtakavarga.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('ashtakavarga.subtitle')}</p>
       </div>
 

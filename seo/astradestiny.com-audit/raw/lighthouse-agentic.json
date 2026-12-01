@@ -1,0 +1,267 @@
+{
+  "results": [
+    {
+      "source": "local-mobile",
+      "requested_url": "https://astradestiny.com/",
+      "final_url": "https://astradestiny.com/",
+      "lighthouse_version": "13.5.0",
+      "fetch_time": "2026-12-01T20:00:32.643Z",
+      "form_factor": "mobile",
+      "host_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "fraction": {
+        "available": true,
+        "passed": 1,
+        "counted": 3,
+        "informative": 0,
+        "display": "1/3",
+        "category_score": 0.33
+      },
+      "error": null,
+      "audits": [
+        {
+          "id": "agent-accessibility-tree",
+          "group": "agent-accessibility",
+          "title": "Accessibility tree is not well-formed",
+          "mode": "binary",
+          "score": 0,
+          "status": "fail",
+          "counted": true,
+          "display_value": null,
+          "explanation": null,
+          "note": "Binary. Fails when any of 33 axe rules fails (names and labels, ARIA validity, tree structure, tabindex, autocomplete). Fix the listed rules.",
+          "failed_rules": [
+            {
+              "rule": "Buttons must have discernible text",
+              "selector": "header.sticky > div.mx-auto > div.flex > button.lg:hidden",
+              "snippet": "<button class=\"lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.\u2026\">"
+            }
+          ]
+        },
+        {
+          "id": "webmcp-form-coverage",
+          "group": "webmcp",
+          "title": "WebMCP form coverage",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Informative while any form lacks both toolname and tooldescription; counts as a binary pass once every form has one. N/A with no forms or no WebMCP support in the testing browser.",
+          "forms_missing_annotations": []
+        },
+        {
+          "id": "webmcp-registered-tools",
+          "group": "webmcp",
+          "title": "WebMCP tools registered",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Always informative. Lists declarative and imperative tools seen during the page load. Never changes the fraction.",
+          "tools": []
+        },
+        {
+          "id": "webmcp-schema-validity",
+          "group": "webmcp",
+          "title": "WebMCP schemas are valid",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Scores 0 on errors (missing tool name or description, a required parameter without a name) and 0.5 on warnings, so both count as a failure. N/A when no tools and no issues exist.",
+          "issues": []
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "group": null,
+          "title": "Cumulative Layout Shift",
+          "mode": "numeric",
+          "score": 0.98,
+          "status": "pass",
+          "counted": true,
+          "display_value": "0.054",
+          "explanation": null,
+          "note": "Numeric lab CLS. Passes at score 0.9 or higher (about CLS 0.1 or less)."
+        },
+        {
+          "id": "llms-txt",
+          "group": "agent-discoverability",
+          "title": "llms.txt does not follow recommendations",
+          "mode": "binary",
+          "score": 0,
+          "status": "fail",
+          "counted": true,
+          "display_value": null,
+          "explanation": null,
+          "note": "Binary. /llms.txt needs an H1, one Markdown link, and 50+ characters. A 4xx makes it N/A; a 5xx or fetch error fails it.",
+          "issues": [
+            {
+              "message": "File does not appear to contain any links."
+            }
+          ]
+        },
+        {
+          "id": "ard-schema",
+          "group": "agent-discoverability",
+          "title": "`ai-catalog.json` schema is valid",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Validates ai-catalog.json (Agentic Resource Discovery). N/A unless a catalog is signalled or /.well-known/ai-catalog.json returns 200.",
+          "issues": []
+        }
+      ],
+      "paths": [
+        {
+          "audit": "agent-accessibility-tree",
+          "change": "fail -> pass",
+          "how": "Binary. Fails when any of 33 axe rules fails (names and labels, ARIA validity, tree structure, tabindex, autocomplete). Fix the listed rules."
+        },
+        {
+          "audit": "llms-txt",
+          "change": "fail -> pass",
+          "how": "Binary. /llms.txt needs an H1, one Markdown link, and 50+ characters. A 4xx makes it N/A; a 5xx or fetch error fails it."
+        },
+        {
+          "audit": "ard-schema",
+          "change": "adds one counted audit",
+          "how": "Publish a valid /.well-known/ai-catalog.json only if you have agent resources to list (MCP server, A2A agent, skills). An invalid catalog adds a counted failure instead."
+        }
+      ]
+    },
+    {
+      "source": "local-desktop",
+      "requested_url": "https://astradestiny.com/",
+      "final_url": "https://astradestiny.com/",
+      "lighthouse_version": "13.5.0",
+      "fetch_time": "2026-12-01T20:00:48.537Z",
+      "form_factor": "desktop",
+      "host_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "fraction": {
+        "available": true,
+        "passed": 2,
+        "counted": 3,
+        "informative": 0,
+        "display": "2/3",
+        "category_score": 0.66
+      },
+      "error": null,
+      "audits": [
+        {
+          "id": "agent-accessibility-tree",
+          "group": "agent-accessibility",
+          "title": "Accessibility tree is well-formed",
+          "mode": "binary",
+          "score": 1,
+          "status": "pass",
+          "counted": true,
+          "display_value": "All audits passed",
+          "explanation": null,
+          "note": "Binary. Fails when any of 33 axe rules fails (names and labels, ARIA validity, tree structure, tabindex, autocomplete). Fix the listed rules.",
+          "failed_rules": []
+        },
+        {
+          "id": "webmcp-form-coverage",
+          "group": "webmcp",
+          "title": "WebMCP form coverage",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Informative while any form lacks both toolname and tooldescription; counts as a binary pass once every form has one. N/A with no forms or no WebMCP support in the testing browser.",
+          "forms_missing_annotations": []
+        },
+        {
+          "id": "webmcp-registered-tools",
+          "group": "webmcp",
+          "title": "WebMCP tools registered",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Always informative. Lists declarative and imperative tools seen during the page load. Never changes the fraction.",
+          "tools": []
+        },
+        {
+          "id": "webmcp-schema-validity",
+          "group": "webmcp",
+          "title": "WebMCP schemas are valid",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Scores 0 on errors (missing tool name or description, a required parameter without a name) and 0.5 on warnings, so both count as a failure. N/A when no tools and no issues exist.",
+          "issues": []
+        },
+        {
+          "id": "cumulative-layout-shift",
+          "group": null,
+          "title": "Cumulative Layout Shift",
+          "mode": "numeric",
+          "score": 0.99,
+          "status": "pass",
+          "counted": true,
+          "display_value": "0.04",
+          "explanation": null,
+          "note": "Numeric lab CLS. Passes at score 0.9 or higher (about CLS 0.1 or less)."
+        },
+        {
+          "id": "llms-txt",
+          "group": "agent-discoverability",
+          "title": "llms.txt does not follow recommendations",
+          "mode": "binary",
+          "score": 0,
+          "status": "fail",
+          "counted": true,
+          "display_value": null,
+          "explanation": null,
+          "note": "Binary. /llms.txt needs an H1, one Markdown link, and 50+ characters. A 4xx makes it N/A; a 5xx or fetch error fails it.",
+          "issues": [
+            {
+              "message": "File does not appear to contain any links."
+            }
+          ]
+        },
+        {
+          "id": "ard-schema",
+          "group": "agent-discoverability",
+          "title": "`ai-catalog.json` schema is valid",
+          "mode": "notApplicable",
+          "score": null,
+          "status": "not-applicable",
+          "counted": false,
+          "display_value": null,
+          "explanation": null,
+          "note": "Validates ai-catalog.json (Agentic Resource Discovery). N/A unless a catalog is signalled or /.well-known/ai-catalog.json returns 200.",
+          "issues": []
+        }
+      ],
+      "paths": [
+        {
+          "audit": "llms-txt",
+          "change": "fail -> pass",
+          "how": "Binary. /llms.txt needs an H1, one Markdown link, and 50+ characters. A 4xx makes it N/A; a 5xx or fetch error fails it."
+        },
+        {
+          "audit": "ard-schema",
+          "change": "adds one counted audit",
+          "how": "Publish a valid /.well-known/ai-catalog.json only if you have agent resources to list (MCP server, A2A agent, skills). An invalid catalog adds a counted failure instead."
+        }
+      ]
+    }
+  ]
+}

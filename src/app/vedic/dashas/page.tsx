@@ -78,7 +78,7 @@ export default function DashasPage() {
   if (!chart || !birthData) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="⏳" title={t('dashas.title')} description={t('empty.dashas')} />
+        <EmptyState icon="⏳" title={t('dashas.title')} description={t('empty.dashas')}  titleAs="h2" />
         <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
         {VEDIC_SEO.dashas.faqs && <ToolFaqs faqs={VEDIC_SEO.dashas.faqs} />}
         {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
@@ -96,7 +96,7 @@ export default function DashasPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">⏳ ☽ ☉</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('dashas.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('dashas.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('dashas.subtitle')}</p>
       </div>
 

@@ -1,0 +1,173 @@
+{
+  "url": "https://astradestiny.com/",
+  "tested_date": "2026-12-02",
+  "recheck_date": "2027-01-01",
+  "geo_readiness_score": 61,
+  "score_disclaimer": "Heuristic checklist only; not a predicted citation rate.",
+  "dimensions": {
+    "citability": { "weight": 0.25, "score": 50 },
+    "structural_readability": { "weight": 0.2, "score": 71 },
+    "multimodal_content": { "weight": 0.15, "score": 68 },
+    "authority_brand_signals": { "weight": 0.2, "score": 38 },
+    "technical_accessibility": { "weight": 0.2, "score": 82 }
+  },
+  "ai_crawler_access": {
+    "robots_source": "raw/robots.txt",
+    "default_policy": "allow",
+    "bots": [
+      { "bot": "OAI-SearchBot", "capability": "chatgpt_search", "status": "allowed" },
+      { "bot": "GPTBot", "capability": "openai_training", "status": "allowed" },
+      { "bot": "Claude-SearchBot", "capability": "claude_search", "status": "allowed" },
+      { "bot": "ClaudeBot", "capability": "anthropic_training", "status": "allowed" },
+      { "bot": "PerplexityBot", "capability": "perplexity_search", "status": "allowed" },
+      { "bot": "Googlebot", "capability": "google_search_aio", "status": "allowed" },
+      { "bot": "Google-Extended", "capability": "gemini_training_grounding", "status": "allowed" },
+      { "bot": "Applebot-Extended", "capability": "apple_intelligence_training", "status": "allowed" },
+      { "bot": "Applebot", "capability": "apple_search", "status": "allowed" }
+    ]
+  },
+  "llms_txt": {
+    "path": "/llms.txt",
+    "present": true,
+    "well_formed": true,
+    "live_honest_astronomy_engine": true,
+    "google_search_weight": "none",
+    "llms_full_present": true,
+    "split_brain_html_still_nasa": true,
+    "prompt_spam": false
+  },
+  "ssr_check": {
+    "homepage_is_spa": false,
+    "homepage_h1_in_raw_html": true,
+    "kundli_h1_count_crawl": 0,
+    "kundli_h1_live_confirmed": false,
+    "kundli_seo_intro_in_html": true,
+    "kundli_word_count_crawl": 312
+  },
+  "citability": {
+    "strong_passages": [
+      {
+        "url": "https://astradestiny.com/vedic/kundli/",
+        "heading": "What is a Kundli?",
+        "approx_words": 270,
+        "issue": "NASA JPL claim in same paragraph"
+      }
+    ],
+    "harmful_claims": ["NASA JPL DE-series", "Swiss Ephemeris-grade", "DE440"],
+    "competitor_advantage": "VSOP87/Swiss Ephemeris stated accurately on category SERPs"
+  },
+  "assistant_visibility": {
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "live_assistant_scraper": false,
+    "queries": [
+      {
+        "query": "Astra Destiny Vedic astrology calculator",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["astradestiny.com"],
+        "factual_errors": "Snippets cite NASA JPL ephemeris; product uses astronomy-engine"
+      },
+      {
+        "query": "Astra Destiny review",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": ["astradestiny.com"],
+        "factual_errors": "No third-party reviews; NASA claims in first-party pages"
+      },
+      {
+        "query": "free kundli calculator online",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["panchang.live", "openkundali.com", "almamesh.com", "astrosage.com", "astroha.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "kundli milan ashtakoota matching free",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["pyastro.com", "vedicchart.net", "joshiastro.com", "astrosiddhant.com", "drrpsharma.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "how to check mangal dosha online free",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["bhaktiras.net", "veadicastro.in", "kundlinaksha.com", "astrolium.com", "drrpsharma.com"],
+        "factual_errors": "None observed"
+      },
+      {
+        "query": "vimshottari dasha calculator free browser",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": ["tantricastro.com", "almamesh.com", "navagraha.app", "desiutils.in", "whenstar.com"],
+        "factual_errors": "None observed"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "same_as_live": [],
+    "matrix": [
+      {
+        "platform": "Organization JSON-LD sameAs",
+        "url": "[]",
+        "links_to_site": null,
+        "name_match": null,
+        "facts_status": "empty",
+        "notes": "Populate when GitHub/X live"
+      },
+      {
+        "platform": "Wikipedia/Wikidata",
+        "url": null,
+        "links_to_site": false,
+        "name_match": null,
+        "facts_status": "missing",
+        "notes": "Expected for new brand"
+      },
+      {
+        "platform": "GitHub",
+        "url": null,
+        "links_to_site": false,
+        "name_match": null,
+        "facts_status": "missing",
+        "notes": "Not in brand SERP"
+      },
+      {
+        "platform": "Review directories",
+        "url": null,
+        "links_to_site": false,
+        "name_match": null,
+        "facts_status": "missing",
+        "notes": "Brand review query is first-party only"
+      }
+    ],
+    "fact_contradictions": [
+      "llms.txt astronomy-engine vs HTML NASA JPL",
+      "Tool count 294 vs schema 200+",
+      "Fabricated AggregateRating 4.8/150",
+      "Homepage footer astronomy-engine vs hero NASA-precision"
+    ]
+  },
+  "platform_readiness_qualitative": {
+    "google_aio": "conditional",
+    "chatgpt_search": "not_measured_bots_allowed",
+    "perplexity": "not_measured_bots_allowed",
+    "bing_copilot": "not_measured"
+  },
+  "top_fixes": [
+    { "priority": 1, "title": "HTML/meta/schema ephemeris honesty + drop AggregateRating", "surface": "Codebase/CMS", "effort": "medium" },
+    { "priority": 2, "title": "SSR h1 on kundli and h1_count=0 tool pages", "surface": "Codebase/CMS", "effort": "low" },
+    { "priority": 3, "title": "Align 294 tool count in JSON-LD", "surface": "Codebase/CMS", "effort": "low" },
+    { "priority": 4, "title": "GitHub + X with matching bios", "surface": "Off-Site Accounts", "effort": "medium" },
+    { "priority": 5, "title": "Category SERP depth on kundli/compatibility", "surface": "Codebase/CMS", "effort": "high" }
+  ],
+  "fix_files": {
+    "llms_txt": "fixes/03-llms.txt",
+    "copy_offsite": "fixes/05-copy-and-offsite.md"
+  }
+}

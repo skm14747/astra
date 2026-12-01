@@ -1,0 +1,182 @@
+{
+  "category": "Sitemap",
+  "url": "https://astradestiny.com/",
+  "audited_at": "2026-12-02",
+  "sources": [
+    "raw/sitemap-discovery.json",
+    "raw/crawl-summary.json",
+    "raw/robots.txt",
+    "live_recheck/sitemap_discovery_expand_2026-12-02"
+  ],
+  "score": 71,
+  "weight": 8,
+  "summary": "Single valid sitemap.xml declared in robots.txt; audit crawl snapshot listed 932 URLs but only 100 were fetched (all HTTP 200). Live re-check shows 535 unique locs after removing ~397 locale panchang URLs. lastmod is near-uniform boilerplate; programmatic PIH/i18n scale needs depth/unique-content vigilance.",
+  "structure": {
+    "declared_in_robots": true,
+    "sitemap_url": "https://astradestiny.com/sitemap.xml",
+    "kind": "urlset",
+    "sitemap_index": false,
+    "gzip": false,
+    "valid_xml_audit": true,
+    "http_status_audit": 200,
+    "alternate_paths_checked_404": [
+      "https://astradestiny.com/sitemap_index.xml",
+      "https://astradestiny.com/sitemap-index.xml",
+      "https://astradestiny.com/wp-sitemap.xml"
+    ],
+    "audit_snapshot": {
+      "url_count": 932,
+      "unique_urls": 932,
+      "bytes_uncompressed_live_recheck": 346036,
+      "under_50000_url_limit": true,
+      "under_50mib_limit": true,
+      "duplicate_locs_in_file": 0,
+      "invalid_locs": 0,
+      "cross_host_urls": 0,
+      "session_tokens_in_urls": 0
+    },
+    "live_recheck_2026-12-02": {
+      "url_count": 535,
+      "delta_vs_audit_snapshot": -397,
+      "xhtml_hreflang_alternate_blocks": 328,
+      "note": "Shrink aligns with repo policy: panchang date/month URLs are en-only in sitemap.ts"
+    }
+  },
+  "lastmod": {
+    "present_on_all_live": true,
+    "invalid_w3c_count_live": 0,
+    "unique_values_live": 9,
+    "identical_share_live": 0.985,
+    "most_common_live": "2026-12-01T20:00:23.392Z",
+    "oldest_live": "2026-02-16T00:00:00.000Z",
+    "newest_live": "2026-12-01T20:00:23.392Z",
+    "severity": "Low",
+    "recommendation": "Set lastmod per template only when content or hreflang/alternate set meaningfully changes (blog post dates already differ)."
+  },
+  "deprecated_tags_live": {
+    "changefreq_count": 535,
+    "priority_count": 535,
+    "severity": "Info",
+    "recommendation": "Optional cleanup; Google ignores these fields in sitemap.xml."
+  },
+  "coverage_vs_crawl": {
+    "crawl_max_pages": 100,
+    "crawl_truncated": true,
+    "pages_crawled": 100,
+    "sitemap_urls_at_crawl": 932,
+    "uncrawled_sitemap_urls": 833,
+    "crawl_http_errors": 0,
+    "status_counts_crawl": { "200": 100 },
+    "sitemap_coverage_pct_crawled": 10.7,
+    "crawled_not_in_live_sitemap": [
+      "https://astradestiny.com/llms-full.txt",
+      "https://astradestiny.com/settings"
+    ],
+    "notes": [
+      "llms-full.txt discovered via internal links, not a sitemap loc (acceptable).",
+      "/settings was in audit sitemap union but omitted from live 535-loc file — confirm intentional exclusion or deploy drift."
+    ]
+  },
+  "url_health_checks": {
+    "audit_crawl_sample": { "checked": 100, "non_200": 0 },
+    "live_sitemap_head_sample": { "checked": 50, "non_200": 0 },
+    "redirect_chains_in_crawl": 0,
+    "broken_internal_links_in_crawl": 0
+  },
+  "url_composition_live_recheck": {
+    "i18n_locale_urls": 287,
+    "planet_in_house": 108,
+    "vedic_tools_en": 32,
+    "panchang_daily_en": 31,
+    "panchang_month_en": 7,
+    "nakshatras": 28,
+    "blog": 9,
+    "tools_numerology_western": 11,
+    "other_hubs_legal": 22
+  },
+  "quality_gates": {
+    "location_pages": { "count": 0, "status": "N/A" },
+    "programmatic_scale": {
+      "status": "Warning",
+      "detail": "108 planet-in-house + 287 i18n tool mirrors + date panchang; not geo doorways but similar thin-duplicate risk if bodies stay English-only on locale URLs.",
+      "crawl_thin_under_300w": 80,
+      "crawl_thin_pct_of_sample": 80
+    }
+  },
+  "orphan_and_internal_link_risks": {
+    "orphans_verified": false,
+    "confirmed_orphan_urls": 0,
+    "unverified_orphan_candidates": 736,
+    "interpretation": "Candidates are sitemap URLs not reached within 100-page link crawl — expected for 89% of audit sitemap, not evidence of true orphans.",
+    "top_uncrawled_prefixes_audit": [
+      "es/vedic",
+      "fr/vedic",
+      "hi/vedic",
+      "ja/vedic",
+      "ko/vedic",
+      "ne/vedic",
+      "pt/vedic",
+      "astrology"
+    ]
+  },
+  "audit_time_bloat_resolved_live": {
+    "uncrawled_urls_removed_from_live_sitemap": 399,
+    "removed_breakdown": {
+      "locale_panchang_daily": 217,
+      "locale_panchang_month": 49,
+      "other_i18n_programmatic": 133
+    },
+    "severity": "Medium",
+    "title": "Audit snapshot included locale panchang URLs no longer in live sitemap",
+    "recommendation": "Keep en-only panchang in sitemap; ensure CDN matches repo sitemap.ts policy."
+  },
+  "validation_matrix": [
+    { "check": "Valid XML / reachable", "result": "pass", "severity": null },
+    { "check": "≤50,000 URLs per file", "result": "pass", "severity": null },
+    { "check": "≤50 MiB uncompressed", "result": "pass", "severity": null },
+    { "check": "Duplicate locs", "result": "pass", "severity": null },
+    { "check": "Non-200 in crawl sample", "result": "pass", "severity": null },
+    { "check": "lastmod reflects real changes", "result": "fail", "severity": "Low" },
+    { "check": "Full sitemap URL verification", "result": "fail", "severity": "High", "reason": "833/932 uncrawled in audit pass" },
+    { "check": "Orphan verification", "result": "fail", "severity": "Medium", "reason": "orphans_verified=false" },
+    { "check": "Thin programmatic pages", "result": "warn", "severity": "Medium" }
+  ],
+  "top_issues": [
+    {
+      "id": "crawl-limited-verification",
+      "severity": "High",
+      "title": "89% of audit sitemap never status-checked in crawl",
+      "detail": "832–833 sitemap URLs uncrawled at max_pages=100; noindex/redirect/404 risk unmeasured for most locs."
+    },
+    {
+      "id": "sitemap-count-drift",
+      "severity": "Medium",
+      "title": "Sitemap shrank 932 → 535 between audit crawl and live re-check",
+      "detail": "~397 URLs (mostly locale panchang) dropped — positive hygiene if intentional; reconcile deploy/CDN with audit corpus."
+    },
+    {
+      "id": "lastmod-boilerplate",
+      "severity": "Low",
+      "title": "98.5% of live lastmod values identical",
+      "detail": "Signals rebuild timestamp, not per-URL change; weak crawl-budget hint for Google."
+    },
+    {
+      "id": "thin-programmatic-in-sample",
+      "severity": "Medium",
+      "title": "80% of crawled HTML URLs under 300 words",
+      "detail": "PIH, numerology, matrix, and tool shells in sample — monitor unique SSR copy per URL."
+    },
+    {
+      "id": "settings-in-sitemap-risk",
+      "severity": "Medium",
+      "title": "/settings listed in audit sitemap union with homepage canonical",
+      "detail": "Utility page with duplicate title/meta vs /; consider noindex or correct canonical before keeping in sitemap."
+    }
+  ],
+  "quick_wins": [
+    "Confirm production sitemap matches repo (535 en-only panchang policy).",
+    "Exclude /settings (and locale settings) from sitemap or fix canonical/title.",
+    "Vary lastmod for blog posts and daily panchang only; omit bulk 'now' on static tools.",
+    "Run extended crawl or sitemap URL batch HEAD check on uncrawled PIH and i18n /vedic/* URLs."
+  ]
+}

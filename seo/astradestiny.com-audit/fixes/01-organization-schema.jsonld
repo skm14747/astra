@@ -1,0 +1,8 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Astra Destiny",
+  "url": "https://astradestiny.com/",
+  "logo": "https://astradestiny.com/og-image.png",
+  "description": "Free Vedic astrology calculator platform using client-side astronomy-engine (VSOP87) planetary positions with ayanamsa-corrected sidereal longitudes and BPHS-based Jyotish algorithms."
+}

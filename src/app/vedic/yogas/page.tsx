@@ -27,7 +27,7 @@ export default function YogasPage() {
   if (!chart) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="✦" title={t('yogas.title')} description={t('empty.yogas')} />
+        <EmptyState icon="✦" title={t('yogas.title')} description={t('empty.yogas')}  titleAs="h2" />
         <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
         {VEDIC_SEO.yogas.faqs && <ToolFaqs faqs={VEDIC_SEO.yogas.faqs} />}
         {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
@@ -41,7 +41,7 @@ export default function YogasPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-emerald-400/40">✦ ♃ ♀ ☉</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('yogas.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('yogas.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('yogas.subtitle')}</p>
       </div>
 

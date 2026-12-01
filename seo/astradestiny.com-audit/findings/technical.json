@@ -1,0 +1,129 @@
+{
+  "category": "technical",
+  "url": "https://astradestiny.com/",
+  "audit_date": "2026-12-02",
+  "business_type": "Publisher / free web calculators (Vedic astrology tools)",
+  "score": 78,
+  "max_score": 100,
+  "prior_score_same_day": 74,
+  "score_delta_note": "Live refresh: AggregateRating gone, NASA home claims gone, adsbygoogle absent in samples, settings noindex added — raises indexability/schema-tech; www TLS + missing H1 remain.",
+  "data_sources": [
+    "transport_check.py",
+    "sitemap_discovery.py",
+    "page_checks.py",
+    "crawl-summary.json (truncated 100)",
+    "live HTML curl 2026-12-02 refresh"
+  ],
+  "crawl_scope": {
+    "pages_crawled": 100,
+    "truncated": true,
+    "sitemap_urls_snapshot_at_crawl": 932,
+    "sitemap_urls_live": 535,
+    "note": "Sitewide counts from crawl are lower bounds"
+  },
+  "scores": {
+    "overall": 78,
+    "crawlability": 90,
+    "indexability": 72,
+    "security": 74,
+    "url_structure": 84,
+    "mobile": 91,
+    "core_web_vitals": null,
+    "structured_data": 72,
+    "javascript_rendering": 58,
+    "indexnow": 20,
+    "international": 86
+  },
+  "core_web_vitals": {
+    "field_measured": false,
+    "lab_re_run_this_pass": false,
+    "prior_lab_mobile_lcp_s": 4.6,
+    "prior_lab_mobile_cls": 0
+  },
+  "live_deltas": {
+    "aggregateRating_homepage": false,
+    "nasa_affirmatives_homepage": 0,
+    "adsbygoogle_home_tools_sampled": 0,
+    "settings_meta_robots": "noindex, follow",
+    "settings_canonical": "https://astradestiny.com/",
+    "sitemap_loc_count": 535
+  },
+  "findings": [
+    {
+      "title": "www.astradestiny.com TLS hostname mismatch",
+      "severity": "High",
+      "description": "Certificate SAN is apex-only; SSL verify fails for www; DNS www resolves to same IP as apex.",
+      "recommendation": "Add www to cert SAN and 301 www→https://astradestiny.com/",
+      "effort": "Low",
+      "surface": "Hosting/DNS",
+      "verify_check": "openssl/browser: valid www cert + redirect to apex",
+      "evidence": ["raw/transport.json covers_sibling=false", "SSLCertVerificationError on www"]
+    },
+    {
+      "title": "Missing SSR H1 on kundli and compatibility",
+      "severity": "High",
+      "description": "Live page_checks h1_count=0 on /vedic/kundli/ and /vedic/compatibility/. Crawl: 37/100 pages missing H1 (lower bound).",
+      "recommendation": "Emit one document H1 in initial HTML for every tool page.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "page_checks.py h1_count==1",
+      "evidence": ["raw/page-checks-kundli.json", "raw/page-checks-compatibility.json", "raw/crawl-summary.json"]
+    },
+    {
+      "title": "/settings canonical points at homepage while noindex",
+      "severity": "High",
+      "description": "Settings is correctly noindex,follow but canonical is https://astradestiny.com/ (canonical-points-elsewhere).",
+      "recommendation": "Use self-canonical /settings/ and keep noindex.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "canonical == settings URL; robots noindex remains",
+      "evidence": ["raw/page-checks-settings.json", "raw/sample-settings.html"]
+    },
+    {
+      "title": "Title/meta length heuristics on flagship pages",
+      "severity": "Medium",
+      "description": "Home, kundli, compatibility, panchang titles and some descriptions exceed common SERP display heuristics.",
+      "recommendation": "Shorten titles toward 40–55 visible characters; keep primary query front.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "page_checks title-too-long cleared on targets",
+      "evidence": ["raw/page-checks-homepage-live.json", "raw/page-checks-kundli.json"]
+    },
+    {
+      "title": "CSP unsafe-inline/unsafe-eval and HSTS without includeSubDomains",
+      "severity": "Medium",
+      "description": "Security headers present but CSP allows unsafe-inline and unsafe-eval; HSTS lacks includeSubDomains/preload.",
+      "recommendation": "Tighten CSP when feasible; add includeSubDomains after www is fixed.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "transport_check.py CSP/HSTS issues reduced",
+      "evidence": ["raw/transport.json"]
+    },
+    {
+      "title": "Settings noindex is intentional",
+      "severity": "Info",
+      "description": "page_checks marks noindex Critical to confirm intent; Settings UI should stay noindex.",
+      "recommendation": "Keep noindex; fix canonical only.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "meta robots noindex,follow on /settings/",
+      "evidence": ["raw/page-checks-settings.json"]
+    }
+  ],
+  "passing_signals": [
+    "robots.txt Allow / Disallow /api/ /private/ with absolute sitemap",
+    "Valid sitemap.xml urlset (535 live locs)",
+    "Apex TLS 1.3 verified; HSTS; CSP; nosniff; XFO DENY; Referrer-Policy",
+    "Homepage self-canonical, viewport, single H1",
+    "Kundli 9 hreflang locales + x-default",
+    "HTTP→HTTPS 308 on apex",
+    "Live homepage without AggregateRating / NASA affirmatives in sampled HTML"
+  ],
+  "severity_summary": {
+    "Critical": 0,
+    "High": 3,
+    "Medium": 4,
+    "Low": 1,
+    "Info": 1
+  }
+}

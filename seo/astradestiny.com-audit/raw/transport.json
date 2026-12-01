@@ -1,0 +1,195 @@
+{
+  "url": "https://astradestiny.com/",
+  "host": "astradestiny.com",
+  "tls": {
+    "host": "astradestiny.com",
+    "port": 443,
+    "connected_ip": "216.198.79.65",
+    "verified": true,
+    "verify_error": null,
+    "verify_code": null,
+    "certificate_read": true,
+    "subject": {
+      "common_name": "astradestiny.com",
+      "organization": null
+    },
+    "issuer": {
+      "common_name": "YR1",
+      "organization": "Let's Encrypt"
+    },
+    "not_before": "2026-11-15T14:15:32Z",
+    "not_after": "2027-02-13T14:15:31Z",
+    "days_until_expiry": 73,
+    "expired": false,
+    "not_yet_valid": false,
+    "san": [
+      "astradestiny.com"
+    ],
+    "san_count": 1,
+    "covers_host": true,
+    "sibling_host": "www.astradestiny.com",
+    "covers_sibling": false,
+    "protocol": "TLSv1.3",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "cipher_bits": 128
+  },
+  "headers": {
+    "url": "https://astradestiny.com/",
+    "status": 200,
+    "https": true,
+    "hsts": {
+      "present": true,
+      "value": "max-age=63072000",
+      "max_age": 63072000,
+      "include_subdomains": false,
+      "preload": false,
+      "meets_preload_requirements": false,
+      "preload_gaps": [
+        "includeSubDomains is missing.",
+        "The preload directive is missing."
+      ],
+      "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+      "issues": [
+        "includeSubDomains is not set."
+      ]
+    },
+    "csp": {
+      "present": true,
+      "report_only": false,
+      "policies": 1,
+      "issues": [
+        "'unsafe-eval' in script-src.",
+        "'unsafe-inline' in script-src.",
+        "No object-src restriction.",
+        "No base-uri restriction."
+      ]
+    },
+    "x_content_type_options": {
+      "present": true,
+      "value": "nosniff",
+      "ok": true
+    },
+    "framing": {
+      "x_frame_options": "DENY",
+      "frame_ancestors": true,
+      "ok": true
+    },
+    "referrer_policy": {
+      "present": true,
+      "value": "strict-origin-when-cross-origin",
+      "ok": true
+    },
+    "permissions_policy": {
+      "present": true,
+      "feature_policy_present": false
+    },
+    "cookies": [
+      {
+        "name": "astra-locale",
+        "secure": false,
+        "http_only": false,
+        "same_site": "Lax",
+        "issues": [
+          "Missing Secure on an HTTPS site.",
+          "Missing HttpOnly; fine only if scripts must read this cookie."
+        ]
+      }
+    ]
+  },
+  "redirects": {
+    "http_to_https": {
+      "checked_url": "http://astradestiny.com/",
+      "redirects_to_https": true,
+      "one_hop": true,
+      "first_hop_status": 308,
+      "first_hop_target": "https://astradestiny.com/",
+      "first_hop_same_host": true,
+      "permanent": true,
+      "hops": 1,
+      "final_url": "https://astradestiny.com/",
+      "error": null
+    },
+    "www": {
+      "host": "astradestiny.com",
+      "sibling_host": "www.astradestiny.com",
+      "host_final_url": "https://astradestiny.com/",
+      "sibling_final_url": null,
+      "sibling_resolves": true,
+      "sibling_tls_error": true,
+      "same_final_url": null,
+      "error": "SSLError: HTTPSConnectionPool(host='www.astradestiny.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.astradestiny.com'. (_ssl.c:1028)\"))"
+    }
+  },
+  "findings": [
+    {
+      "id": "tls-sibling-not-covered",
+      "severity": "Medium",
+      "message": "The www or non-www counterpart fails its HTTPS request with a certificate or TLS error, and this host's certificate does not cover it.",
+      "evidence": {
+        "sibling_host": "www.astradestiny.com",
+        "error": "SSLError: HTTPSConnectionPool(host='www.astradestiny.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.astradestiny.com'. (_ssl.c:1028)\"))"
+      }
+    },
+    {
+      "id": "hsts-weak",
+      "severity": "Low",
+      "message": "The Strict-Transport-Security header is weak.",
+      "evidence": {
+        "value": "max-age=63072000",
+        "issues": [
+          "includeSubDomains is not set."
+        ]
+      }
+    },
+    {
+      "id": "csp-weak",
+      "severity": "Low",
+      "message": "The Content-Security-Policy has obvious gaps.",
+      "evidence": {
+        "issues": [
+          "'unsafe-eval' in script-src.",
+          "'unsafe-inline' in script-src.",
+          "No object-src restriction.",
+          "No base-uri restriction."
+        ]
+      }
+    },
+    {
+      "id": "cookie-missing-secure",
+      "severity": "Low",
+      "message": "One or more cookies are set without the Secure flag.",
+      "evidence": {
+        "cookies": [
+          "astra-locale"
+        ]
+      }
+    },
+    {
+      "id": "www-sibling-unreachable",
+      "severity": "Info",
+      "message": "The www or non-www counterpart of the host did not answer.",
+      "evidence": {
+        "sibling_host": "www.astradestiny.com",
+        "error": "SSLError: HTTPSConnectionPool(host='www.astradestiny.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.astradestiny.com'. (_ssl.c:1028)\"))"
+      }
+    },
+    {
+      "id": "cookie-missing-httponly",
+      "severity": "Info",
+      "message": "One or more cookies are readable by scripts because HttpOnly is not set.",
+      "evidence": {
+        "cookies": [
+          "astra-locale"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 3,
+    "Info": 2,
+    "total": 6
+  }
+}

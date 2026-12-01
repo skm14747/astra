@@ -29,7 +29,7 @@ export default function MatrixTimelinePage() {
 
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="📊" title={t('matrixTimeline.title')} description={t('empty.matrixTimeline')} />
+      <EmptyState icon="📊" title={t('matrixTimeline.title')} description={t('empty.matrixTimeline')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixTimeline.heading" textKey="seo.matrixTimeline.text" />
       {MATRIX_SEO.timeline.relatedTools && <RelatedTools tools={MATRIX_SEO.timeline.relatedTools} />}
     </div>
@@ -41,7 +41,7 @@ export default function MatrixTimelinePage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">📊 ✦ ◇ ❋</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixTimeline.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixTimeline.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('matrixTimeline.subtitle')}</p>
       </div>
 

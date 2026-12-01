@@ -25,7 +25,7 @@ export default function JaiminiPage() {
 
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="◈" title={t('jaimini.title')} description={t('empty.jaimini')} />
+      <EmptyState icon="◈" title={t('jaimini.title')} description={t('empty.jaimini')}  titleAs="h2" />
       <SeoIntro headingKey="seo.jaimini.heading" textKey="seo.jaimini.text" />
       {VEDIC_SEO.jaimini.faqs && <ToolFaqs faqs={VEDIC_SEO.jaimini.faqs} />}
       {VEDIC_SEO.jaimini.relatedTools && <RelatedTools tools={VEDIC_SEO.jaimini.relatedTools} />}
@@ -43,7 +43,7 @@ export default function JaiminiPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">◈ Jaimini</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('jaimini.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('jaimini.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('jaimini.subtitle')}</p>
       </div>
 

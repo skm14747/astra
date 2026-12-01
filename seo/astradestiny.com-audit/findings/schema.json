@@ -1,0 +1,128 @@
+{
+  "category": "Schema / Structured Data",
+  "url": "https://astradestiny.com/",
+  "audited_at": "2026-12-02",
+  "sources": [
+    "raw/homepage.html",
+    "raw/homepage.json",
+    "raw/sample-kundli.html",
+    "raw/sample-panchang.html",
+    "raw/sample-compatibility.html",
+    "raw/sample-mangal-dosha.html",
+    "raw/crawl-summary.json"
+  ],
+  "score": 38,
+  "score_post_fix_estimate": 72,
+  "weight": 10,
+  "summary": "Live production emits valid JSON-LD sitewide but SoftwareApplication includes fabricated AggregateRating 4.8/150 and Organization copy claims NASA-precision ephemeris. Local repo JsonLd.tsx already omits rating and uses astronomy-engine (VSOP87) wording — deploy drift.",
+  "detected_types": {
+    "global_layout": ["WebSite", "Organization", "SoftwareApplication"],
+    "homepage_body": ["ItemList", "ListItem"],
+    "vedic_tool_pages": ["WebApplication", "FAQPage", "HowTo", "BreadcrumbList"]
+  },
+  "block_counts": {
+    "homepage": 4,
+    "sample_kundli": 7,
+    "sample_panchang": 6,
+    "sample_compatibility": 7,
+    "sample_mangal_dosha": 7
+  },
+  "validation": {
+    "json_ld_parse_errors": 0,
+    "context_https_schema_org": true,
+    "microdata_present": false,
+    "rdfa_present": false
+  },
+  "critical_issues": [
+    {
+      "id": "fabricated-aggregate-rating",
+      "severity": "Critical",
+      "title": "Fabricated AggregateRating on SoftwareApplication",
+      "live_value": { "ratingValue": "4.8", "ratingCount": "150" },
+      "evidence": "raw/homepage.html block 3; repeated on sample tool pages",
+      "recommendation": "Remove aggregateRating; deploy src/components/seo/JsonLd.tsx",
+      "fix_file": "fixes/02-software-schema.jsonld"
+    },
+    {
+      "id": "organization-nasa-claim",
+      "severity": "Critical",
+      "title": "Misleading Organization description on live site",
+      "live_text": "NASA-precision ephemeris",
+      "verified_alternative": "astronomy-engine (VSOP87) with ayanamsa-corrected sidereal positions",
+      "recommendation": "Update OrganizationJsonLd description; deploy",
+      "fix_file": "fixes/01-organization-schema.jsonld"
+    }
+  ],
+  "high_issues": [
+    {
+      "id": "deploy-drift",
+      "severity": "High",
+      "title": "Production JSON-LD older than repository",
+      "detail": "Live HTML still has aggregateRating and NASA copy; repo WebAppJsonLd has no rating and Organization uses VSOP87 wording"
+    }
+  ],
+  "medium_issues": [
+    {
+      "id": "empty-sameas",
+      "severity": "Medium",
+      "title": "Organization sameAs is empty array",
+      "recommendation": "Omit sameAs until verified profile URLs"
+    },
+    {
+      "id": "itemlist-i18n-keys",
+      "severity": "Medium",
+      "title": "ItemList ListItem names are i18n keys",
+      "detail": "24 of 29 names like feat.kundli on live homepage ItemList"
+    },
+    {
+      "id": "tool-count-mismatch",
+      "severity": "Medium",
+      "title": "JSON-LD says 200+ tools vs 294 in page copy/meta"
+    },
+    {
+      "id": "breadcrumb-hub",
+      "severity": "Low",
+      "title": "BreadcrumbList middle item links to /vedic/kundli/ for all tools"
+    }
+  ],
+  "info_issues": [
+    {
+      "id": "faqpage-no-rich-result",
+      "severity": "Info",
+      "title": "FAQPage on tool pages",
+      "note": "Google FAQ rich results retired May 2026 — no removal required; do not add new FAQPage for SERP only"
+    },
+    {
+      "id": "howto-deprecated-rich",
+      "severity": "Info",
+      "title": "HowTo on some tool pages",
+      "note": "HowTo rich results removed September 2023"
+    }
+  ],
+  "what_works": [
+    "WebSite SearchAction with EntryPoint",
+    "Free Offer on SoftwareApplication and WebApplication",
+    "BreadcrumbList with absolute URLs on sampled tools",
+    "FAQPage valid Question/Answer structure",
+    "No JSON parse errors in homepage structured_data summary"
+  ],
+  "fix_files": [
+    {
+      "path": "fixes/01-organization-schema.jsonld",
+      "replaces": "Organization JSON-LD in layout",
+      "includes_aggregate_rating": false
+    },
+    {
+      "path": "fixes/02-software-schema.jsonld",
+      "replaces": "SoftwareApplication JSON-LD in layout",
+      "includes_aggregate_rating": false
+    }
+  ],
+  "unconfirmed_facts": [
+    "Organization.sameAs social profile URLs",
+    "foundingDate",
+    "contactPoint",
+    "Dedicated logo URL separate from og-image.png",
+    "Any future AggregateRating source"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "url": "https://astradestiny.com/vedic/kundli/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Free Birth Chart & Kundali (\u0915\u0941\u0902\u0921\u0932\u0940) Calculator Online | Astra Destiny",
+    "title_length": 69,
+    "title_count": 1,
+    "meta_description": "Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) Vedic chart with Lahiri Ayanamsa.",
+    "meta_description_length": 177,
+    "h1": [],
+    "h1_count": 0,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://astradestiny.com/vedic/kundli/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow; googlebot: index, follow, max-image-preview:large, max-snippet:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 9,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 43,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 38,
+      "query_params": []
+    },
+    "html_bytes": 77774,
+    "dom": {
+      "nodes": 285,
+      "max_depth": 9,
+      "max_children": 82,
+      "widest_element": "body"
+    },
+    "open_graph": {
+      "og:title": "Free Birth Chart & Kundali (\u0915\u0941\u0902\u0921\u0932\u0940) Calculator Online",
+      "og:description": "Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) Vedic chart with Lahiri Ayanamsa.",
+      "og:url": "https://astradestiny.com/vedic/kundli/",
+      "og:locale": "en_US",
+      "og:image": "https://astradestiny.com/api/og?tool=kundli&title=Free%20Birth%20Chart%20%26%20Kundali%20(%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A1%E0%A4%B2%E0%A5%80)%20Calculator%20Online",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Free Birth Chart & Kundali (\u0915\u0941\u0902\u0921\u0932\u0940) Calculator Online",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 7,
+    "jsonld_invalid": 0,
+    "word_count": 443,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 0.89
+  },
+  "findings": [
+    {
+      "id": "title-too-long",
+      "severity": "Medium",
+      "message": "The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "69 characters: Free Birth Chart & Kundali (\u0915\u0941\u0902\u0921\u0932\u0940) Calculator Online | Astra Destiny"
+    },
+    {
+      "id": "meta-description-too-long",
+      "severity": "Medium",
+      "message": "The meta description is longer than 160 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "177 characters: Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) Vedic chart with Lahiri Ayanamsa."
+    },
+    {
+      "id": "missing-h1",
+      "severity": "Medium",
+      "message": "No H1 heading was found on the page.",
+      "evidence": "no H1 element with text"
+    },
+    {
+      "id": "wide-dom-node",
+      "severity": "Low",
+      "message": "One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).",
+      "evidence": "<body> has 82 direct children"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 3,
+    "Low": 1,
+    "total": 4,
+    "checks_run": 45
+  }
+}

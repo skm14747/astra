@@ -2,7 +2,7 @@
 
 ## Product
 
-Astra Destiny (astradestiny.com) is a free Vedic astrology platform with 294 Jyotish algorithms running entirely in the browser. It offers Kundli generation, Dasha timelines, Yoga/Dosha detection, Kundli Milan, Panchang, Choghadiya, Sade Sati, Nakshatra analysis, and 20+ other Vedic calculators. All calculations use NASA JPL DE-series ephemeris with Lahiri Ayanamsa. No server-side data storage — privacy by design.
+Astra Destiny (astradestiny.com) is a free Vedic astrology platform with 294 Jyotish algorithms running entirely in the browser. It offers Kundli generation, Dasha timelines, Yoga/Dosha detection, Kundli Milan, Panchang, Choghadiya, Sade Sati, Nakshatra analysis, and 20+ other Vedic calculators. Planetary positions come from the astronomy-engine library (VSOP87 / modern lunar models) with Lahiri Ayanamsa by default — not Swiss Ephemeris or NASA JPL DE binary files. See /methodology. No server-side data storage — privacy by design.
 
 ## Conversion
 
@@ -91,7 +91,7 @@ Key gaps: /rashifal (521K keyword), /vedic/hora (40.5K), /vedic/lucky-number, /v
 ## Claims (verified)
 
 - "294 algorithms" — verified from `tools-inventory.csv` (296 rows including header)
-- "NASA JPL DE-series ephemeris" — verified, uses Swiss Ephemeris with DE431
+- "astronomy-engine (VSOP87)" — verified; do **not** claim Swiss Ephemeris or NASA JPL DE440/DE-series binaries (see /methodology)
 - "Lahiri Ayanamsa" — verified, configurable in settings
 - "All calculations browser-side" — verified, no server API calls for astrology math
 - "No data leaves your device" — verified, localStorage-only profile storage

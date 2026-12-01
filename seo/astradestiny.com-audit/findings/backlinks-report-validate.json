@@ -1,0 +1,34 @@
+{
+  "cc_data": {
+    "status": "success",
+    "data": {
+      "domain": "astradestiny.com",
+      "in_crawl": false,
+      "in_rankings": false,
+      "pagerank": null,
+      "pagerank_rank": null,
+      "harmonic_centrality": null,
+      "harmonic_centrality_rank": null,
+      "n_hosts": null
+    }
+  },
+  "parsed_data": {
+    "h1": [
+      "Free Vedic Astrology Calculator & Kundli"
+    ],
+    "links": {
+      "external": []
+    },
+    "schema": [
+      {
+        "@type": "Organization",
+        "sameAs": []
+      }
+    ]
+  },
+  "scoring_factors": {
+    "total_factors": 7,
+    "factors_with_data": 0,
+    "score": null
+  }
+}

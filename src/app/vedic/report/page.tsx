@@ -192,7 +192,7 @@ export default function ReportPage() {
   if (!chart) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="📋" title={t('report.title')} description={t('report.emptyDesc')} />
+        <EmptyState icon="📋" title={t('report.title')} description={t('report.emptyDesc')}  titleAs="h2" />
         <SeoIntro headingKey="seo.report.heading" textKey="seo.report.text" />
         {VEDIC_SEO.report?.relatedTools && <RelatedTools tools={VEDIC_SEO.report.relatedTools} />}
       </div>
@@ -202,7 +202,7 @@ export default function ReportPage() {
   if (!report) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8 text-center">
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">{t('report.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">{t('report.title')}</h2>
         <p className="text-zinc-400 mb-8 max-w-xl mx-auto">{t('report.subtitle')}</p>
         <button
           onClick={generate}
@@ -259,7 +259,7 @@ export default function ReportPage() {
           {/* Print-only decorative border */}
           <div className="hidden mx-auto w-24 h-0.5 bg-violet-600 mb-6" data-print-show />
           <p className="text-violet-400 text-sm tracking-widest mb-2">{t('report.coverLabel')}</p>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold text-white mb-3">{r.profileName}&apos;s Report</h1>
+          <p className="font-display text-4xl sm:text-5xl font-bold text-white mb-3">{r.profileName}&apos;s Report</p>
           <div className="hidden mx-auto w-16 h-px bg-zinc-400 my-4" data-print-show />
           <p className="text-zinc-400">{fmtDate(bd.date)} · {fmtTime(bd.date)}</p>
           <p className="text-zinc-500 text-sm mt-1">{bd.observer.latitude.toFixed(2)}°N, {bd.observer.longitude.toFixed(2)}°E</p>
@@ -823,9 +823,9 @@ function PrintCover({ report, fmtDate, fmtTime, t, localizeSign }: { report: Ful
       <p style={{ fontSize: '8pt', letterSpacing: '2pt', textTransform: 'uppercase', color: '#888', marginBottom: '32pt' }}>
         {t('print.vedicReport')}
       </p>
-      <h1 style={{ fontSize: '32pt', fontWeight: 700, color: '#1e1b2e', marginBottom: '6pt', fontFamily: 'Georgia, serif' }}>
+      <p style={{ fontSize: '32pt', fontWeight: 700, color: '#1e1b2e', marginBottom: '6pt', fontFamily: 'Georgia, serif' }}>
         {report.profileName}
-      </h1>
+      </p>
       <div style={{ width: '40px', height: '1px', background: '#ccc', margin: '16pt auto' }} />
       <p style={{ fontSize: '11pt', color: '#444' }}>
         {fmtDate(bd.date)} &middot; {fmtTime(bd.date)}

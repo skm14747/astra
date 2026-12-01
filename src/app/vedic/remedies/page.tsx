@@ -28,7 +28,7 @@ export default function RemediesPage() {
 
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="💎" title={t('remedies.title')} description={t('empty.remedies')} />
+      <EmptyState icon="💎" title={t('remedies.title')} description={t('empty.remedies')}  titleAs="h2" />
       <SeoIntro headingKey="seo.remedies.heading" textKey="seo.remedies.text" />
       {VEDIC_SEO.remedies.faqs && <ToolFaqs faqs={VEDIC_SEO.remedies.faqs} />}
       {VEDIC_SEO.remedies.relatedTools && <RelatedTools tools={VEDIC_SEO.remedies.relatedTools} />}
@@ -41,7 +41,7 @@ export default function RemediesPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-blue-400/40">💎 🕉 🌿 🪔</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('remedies.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('remedies.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('remedies.subtitle')}</p>
       </div>
 

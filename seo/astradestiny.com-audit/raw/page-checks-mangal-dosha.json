@@ -1,0 +1,130 @@
+{
+  "url": "https://astradestiny.com/vedic/mangal-dosha/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Manglik Dosha Calculator \u2014 Free Mangal Dosha Check Online | Astra Destiny",
+    "title_length": 73,
+    "title_count": 1,
+    "meta_description": "Check if you are Manglik with our free Mangal Dosha calculator. Detect Mars placement in 1st, 2nd, 4th, 7th, 8th, 12th house and cancellation conditions from your Kundli.",
+    "meta_description_length": 170,
+    "h1": [],
+    "h1_count": 0,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://astradestiny.com/vedic/mangal-dosha/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow; googlebot: index, follow, max-image-preview:large, max-snippet:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 9,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 36,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 44,
+      "query_params": []
+    },
+    "html_bytes": 73887,
+    "dom": {
+      "nodes": 257,
+      "max_depth": 9,
+      "max_children": 81,
+      "widest_element": "body"
+    },
+    "open_graph": {
+      "og:title": "Manglik Dosha Calculator \u2014 Free Mangal Dosha Check Online",
+      "og:description": "Check if you are Manglik with our free Mangal Dosha calculator. Detect Mars placement in 1st, 2nd, 4th, 7th, 8th, 12th house and cancellation conditions from your Kundli.",
+      "og:url": "https://astradestiny.com/vedic/mangal-dosha/",
+      "og:locale": "en_US",
+      "og:image": "https://astradestiny.com/api/og?tool=mangal-dosha&title=Manglik%20Dosha%20Calculator%20%E2%80%94%20Free%20Mangal%20Dosha%20Check%20Online",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Manglik Dosha Calculator \u2014 Free Mangal Dosha Check Online",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 7,
+    "jsonld_invalid": 0,
+    "word_count": 291,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 0.85
+  },
+  "findings": [
+    {
+      "id": "title-too-long",
+      "severity": "Medium",
+      "message": "The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "73 characters: Manglik Dosha Calculator \u2014 Free Mangal Dosha Check Online | Astra Destiny"
+    },
+    {
+      "id": "meta-description-too-long",
+      "severity": "Medium",
+      "message": "The meta description is longer than 160 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "170 characters: Check if you are Manglik with our free Mangal Dosha calculator. Detect Mars placement in 1st, 2nd, 4th, 7th, 8th, 12th house and cancellation conditions from your Kundli."
+    },
+    {
+      "id": "missing-h1",
+      "severity": "Medium",
+      "message": "No H1 heading was found on the page.",
+      "evidence": "no H1 element with text"
+    },
+    {
+      "id": "wide-dom-node",
+      "severity": "Low",
+      "message": "One element has more than 60 direct children, which is slow to lay out (Lighthouse guidance).",
+      "evidence": "<body> has 81 direct children"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 3,
+    "Low": 1,
+    "total": 4,
+    "checks_run": 45
+  }
+}

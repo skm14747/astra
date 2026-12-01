@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Astra Destiny",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "description": "Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha timelines, Yogas, Nakshatra, Kundli Milan and more. Planetary positions computed in the browser with astronomy-engine (VSOP87) and ayanamsa-corrected sidereal coordinates.",
+  "url": "https://astradestiny.com/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "screenshot": "https://astradestiny.com/og-image.png",
+  "featureList": [
+    "Kundli (Birth Chart)",
+    "Vimshottari Dasha Timeline",
+    "Yoga & Dosha Analysis",
+    "Kundli Milan (Compatibility)",
+    "Daily Panchang",
+    "Muhurta Finder",
+    "Shadbala Calculator",
+    "Jaimini Astrology",
+    "Nadi Astrology",
+    "KP System",
+    "Ashtakavarga",
+    "Divisional Charts (D1-D60)",
+    "Career, Wealth & Health Analysis",
+    "Vedic Remedies"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "url": "https://astradestiny.com/",
+  "audit_date": "2026-12-02",
+  "category_score": 58,
+  "lighthouse_lab_score": 84,
+  "lighthouse_version": "13.5.0",
+  "form_factor": "mobile",
+  "field_measured": false,
+  "psi_available": false,
+  "crux_available": false,
+  "data_sources": [
+    "npx lighthouse@13.5.0 (raw/lighthouse-performance-mobile.json)",
+    "lighthouse_agentic.py --local (category score only)",
+    "raw/homepage.json",
+    "pagespeed_check.py (429 rate limit)"
+  ],
+  "lab_run": {
+    "fetch_time": "2026-12-01T20:02:06.821Z",
+    "throttling": "simulated mobile",
+    "total_byte_weight_kib": 819,
+    "artifact": "raw/lighthouse-performance-mobile.json"
+  },
+  "core_web_vitals": {
+    "lcp": {
+      "value_ms": 4575,
+      "value_display": "4.6 s",
+      "rating": "poor",
+      "threshold_good_ms": 2500,
+      "threshold_poor_ms": 4000,
+      "source": "lighthouse_lab",
+      "field_rating": "unmeasured",
+      "lcp_element_selector": "section.hero-glow > div.mx-auto > h1.font-display > span.text-white",
+      "subparts_ms": {
+        "time_to_first_byte": 269,
+        "element_render_delay": 322
+      }
+    },
+    "inp": {
+      "value_ms": null,
+      "rating": "unmeasured",
+      "field_rating": "unmeasured",
+      "lab_proxies": {
+        "total_blocking_time_ms": 3,
+        "max_potential_fid_ms": 70
+      }
+    },
+    "cls": {
+      "value": 0,
+      "rating": "good",
+      "field_rating": "unmeasured",
+      "source": "lighthouse_lab"
+    },
+    "overall_field_pass": null
+  },
+  "lab_metrics": {
+    "first_contentful_paint_ms": 1202,
+    "speed_index_ms": 1463,
+    "time_to_interactive_ms": 4575,
+    "total_blocking_time_ms": 3,
+    "server_response_time_ms": 32,
+    "long_tasks_count": 4
+  },
+  "bottlenecks": [
+    {
+      "id": "lcp-font-hero-text",
+      "severity": "High",
+      "title": "LCP hero H1 delayed by display fonts and render",
+      "evidence": "LCP 4.6s on h1 span; largest font transfer ~121 KiB woff2",
+      "expected_impact": "LCP -0.8 to -1.5s if fonts trimmed and display strategy optimized"
+    },
+    {
+      "id": "js-weight-unused",
+      "severity": "High",
+      "title": "Heavy Next.js bundles with unused JavaScript",
+      "evidence": "Total ~819 KiB; unused-javascript est. 99 KiB; top JS chunk ~189 KiB",
+      "expected_impact": "TTI and INP improvement on interactive routes"
+    },
+    {
+      "id": "third-party-gtm-adsense",
+      "severity": "Medium",
+      "title": "GTM and AdSense on critical path",
+      "evidence": "homepage.json: adsbygoogle preload + 2 ins slots; GTM-WPZL23HX; gtm.js in LH network",
+      "expected_impact": "Lower main-thread and transfer when consent-gated and deferred"
+    },
+    {
+      "id": "render-blocking-css",
+      "severity": "Medium",
+      "title": "Two blocking CSS bundles",
+      "evidence": "render-blocking-insight ~22 KiB CSS",
+      "expected_impact": "Marginal FCP/LCP gain with critical CSS"
+    },
+    {
+      "id": "field-data-gap",
+      "severity": "Info",
+      "title": "No CrUX or PSI field validation",
+      "evidence": "PSI 429 without API key; CrUX not queried",
+      "expected_impact": "Cannot confirm 75th percentile CWV pass"
+    }
+  ],
+  "homepage_observables": {
+    "html_chars": 58568,
+    "script_tag_count": 26,
+    "stylesheet_count": 2,
+    "font_preloads_in_headers": 3,
+    "adsense_preload": true,
+    "adsense_slot_count": 2,
+    "gtm_id": "GTM-WPZL23HX",
+    "is_spa_shell": false,
+    "suspense_boundary_count": 2,
+    "vercel_cache": "HIT",
+    "cdn_age_seconds": 562121
+  },
+  "recommendations": [
+    {
+      "priority": "P0",
+      "action": "Optimize hero fonts (subset, fewer families, font-display) for LCP text",
+      "impact": "high"
+    },
+    {
+      "priority": "P0",
+      "action": "Deploy consent-gated AdSense; defer GTM until after load/consent",
+      "impact": "high"
+    },
+    {
+      "priority": "P1",
+      "action": "Reduce homepage client JS and unused bytes",
+      "impact": "medium"
+    },
+    {
+      "priority": "P1",
+      "action": "Address render-blocking CSS for marketing shell",
+      "impact": "medium"
+    },
+    {
+      "priority": "P2",
+      "action": "Enable PSI/CrUX monitoring with Google API credentials",
+      "impact": "process"
+    }
+  ],
+  "limitations": [
+    "No 28-day field CWV percentiles",
+    "PSI rate-limited without API key",
+    "Single full Lighthouse lab run; wrapper-only runs showed 46-88 variance",
+    "Homepage only; tool pages with client-rendered H1 not lab-tested",
+    "AdSense fill may be under-sampled in headless lab"
+  ]
+}

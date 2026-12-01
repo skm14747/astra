@@ -28,7 +28,7 @@ export default function KPPage() {
 
   if (!kpData) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="☉" title={t('kp.title')} description={t('empty.kp')} />
+      <EmptyState icon="☉" title={t('kp.title')} description={t('empty.kp')}  titleAs="h2" />
       <SeoIntro headingKey="seo.kp.heading" textKey="seo.kp.text" />
       {VEDIC_SEO.kp.faqs && <ToolFaqs faqs={VEDIC_SEO.kp.faqs} />}
       {VEDIC_SEO.kp.relatedTools && <RelatedTools tools={VEDIC_SEO.kp.relatedTools} />}
@@ -41,7 +41,7 @@ export default function KPPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-indigo-400/40">◈ ☉ ⭐</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('kp.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('kp.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('kp.subtitle')}</p>
       </div>
 

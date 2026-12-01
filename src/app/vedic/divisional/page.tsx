@@ -26,7 +26,7 @@ export default function DivisionalPage() {
 
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="☉" title={t('divisional.title')} description={t('empty.divisional')} />
+      <EmptyState icon="☉" title={t('divisional.title')} description={t('empty.divisional')}  titleAs="h2" />
       <SeoIntro headingKey="seo.divisional.heading" textKey="seo.divisional.text" />
       {VEDIC_SEO.divisional.faqs && <ToolFaqs faqs={VEDIC_SEO.divisional.faqs} />}
       {VEDIC_SEO.divisional.relatedTools && <RelatedTools tools={VEDIC_SEO.divisional.relatedTools} />}
@@ -42,7 +42,7 @@ export default function DivisionalPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">◎ D1 D9 D10</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('divisional.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('divisional.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('divisional.subtitle')}</p>
       </div>
 

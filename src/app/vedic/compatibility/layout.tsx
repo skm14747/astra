@@ -4,6 +4,8 @@ import { buildVedicMetadata } from '../build-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd, HowToJsonLd, WebApplicationJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
+import CompatibilitySsrContent from '@/components/seo/CompatibilitySsrContent';
+import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 
 export async function generateMetadata(): Promise<Metadata> { return buildVedicMetadata('compatibility'); }
 
@@ -19,7 +21,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-6">
         <Breadcrumbs items={[{ label: 'Vedic Astrology', href: '/vedic/kundli' }, { label: 'Kundli Milan', href: '/vedic/compatibility' }]} />
       </div>
+      <ToolSsrHeading
+        title="Kundli Milan (कुंडली मिलान) — Gun Milan"
+        subtitle="Ashtakoota 36-guna matching · Manglik check · free, no login"
+      />
       <PageAdWrapper>{children}</PageAdWrapper>
+      <CompatibilitySsrContent />
     </>
   );
 }

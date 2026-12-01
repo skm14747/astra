@@ -34,7 +34,7 @@ export default function DarakarakaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="💑" title={t('darakaraka.title')} description={t('darakaraka.subtitle')} />
+      <EmptyState icon="💑" title={t('darakaraka.title')} description={t('darakaraka.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.darakaraka.heading" textKey="seo.darakaraka.text" />
       {VEDIC_SEO.darakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.darakaraka.relatedTools} />}
     </div>
@@ -46,7 +46,7 @@ export default function DarakarakaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-rose-400/40">💑 Jaimini · Darakaraka</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('darakaraka.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('darakaraka.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('darakaraka.subtitle')}</p>
       </div>
 

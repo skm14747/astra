@@ -9,6 +9,7 @@ import type { Lang } from '@/lib/vedic/types';
 import { getRashiName, getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -24,8 +25,9 @@ export default function PredictionsPage() {
 
   if (!chart || year === null) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🔮" title={t('predictions.title')} description={t('empty.predictions')} />
+      <EmptyState icon="🔮" title={t('predictions.title')} description={t('empty.predictions')}  titleAs="h2" />
       <SeoIntro headingKey="seo.predictions.heading" textKey="seo.predictions.text" />
+      {VEDIC_SEO.predictions.faqs && <ToolFaqs faqs={VEDIC_SEO.predictions.faqs} />}
       {VEDIC_SEO.predictions.relatedTools && <RelatedTools tools={VEDIC_SEO.predictions.relatedTools} />}
     </div>
   );
@@ -36,7 +38,7 @@ export default function PredictionsPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3"><span className="text-xs text-violet-400/40">🔮 Predictions</span></div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('predictions.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('predictions.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('predictions.subtitle')}</p>
       </div>
 

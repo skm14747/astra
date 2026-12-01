@@ -371,11 +371,18 @@ export default function Navbar() {
             </LocaleLink>
 
             {/* Mobile hamburger */}
-            <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.04]">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.04]"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
+            >
               {mobileOpen ? (
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" /></svg>
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" /></svg>
               ) : (
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18" strokeLinecap="round" /></svg>
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" strokeLinecap="round" /></svg>
               )}
             </button>
           </div>
@@ -391,7 +398,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="absolute right-0 top-0 h-full w-72 bg-astra-bg border-l border-white/[0.04] overflow-y-auto">
+          <div id="mobile-nav-drawer" className="absolute right-0 top-0 h-full w-72 bg-astra-bg border-l border-white/[0.04] overflow-y-auto" role="dialog" aria-modal="true" aria-label="Site menu">
             <div className="p-4 pt-20 space-y-4">
               {/* Accessibility controls (mobile) */}
               <div className="flex items-center justify-between glass-card rounded-xl px-4 py-3 mb-2">

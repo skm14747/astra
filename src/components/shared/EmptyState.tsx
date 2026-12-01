@@ -7,11 +7,14 @@ interface Props {
   icon?: string;
   title: string;
   description: string;
+  /** Use h2 when the layout already ships an SSR document h1. */
+  titleAs?: 'h1' | 'h2';
 }
 
-export default function EmptyState({ icon = '✦', title, description }: Props) {
+export default function EmptyState({ icon = '✦', title, description, titleAs = 'h1' }: Props) {
   const [modalOpen, setModalOpen] = useState(false);
   const t = useT();
+  const TitleTag = titleAs;
   return (
     <>
       <div className="flex flex-col items-center justify-center py-28 text-center max-w-md mx-auto">
@@ -21,7 +24,7 @@ export default function EmptyState({ icon = '✦', title, description }: Props) 
             <span className="text-4xl drop-shadow-[0_0_12px_rgba(124,92,252,0.4)]">{icon}</span>
           </div>
         </div>
-        <h2 className="font-display text-2xl font-bold mb-3 text-white">{title}</h2>
+        <TitleTag className="font-display text-2xl font-bold mb-3 text-white">{title}</TitleTag>
         <p className="text-sm text-zinc-400 leading-relaxed mb-8">{description}</p>
         <button onClick={() => setModalOpen(true)} className="cosmic-btn">
           {t('profile.createCta')}

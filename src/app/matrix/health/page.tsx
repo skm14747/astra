@@ -27,7 +27,7 @@ export default function MatrixHealthPage() {
 
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🧘" title={t('matrixHealth.title')} description={t('empty.matrixHealth')} />
+      <EmptyState icon="🧘" title={t('matrixHealth.title')} description={t('empty.matrixHealth')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixHealth.heading" textKey="seo.matrixHealth.text" />
       {MATRIX_SEO.health.relatedTools && <RelatedTools tools={MATRIX_SEO.health.relatedTools} />}
     </div>
@@ -39,7 +39,7 @@ export default function MatrixHealthPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-fuchsia-400/40">🧘 ✦ ◇</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixHealth.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('matrixHealth.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('matrixHealth.subtitle')}</p>
       </div>
 

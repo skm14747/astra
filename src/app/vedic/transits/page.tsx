@@ -38,7 +38,7 @@ export default function TransitsPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🪐" title={t('transits.title')} description={t('empty.transits')} />
+      <EmptyState icon="🪐" title={t('transits.title')} description={t('empty.transits')}  titleAs="h2" />
       <SeoIntro headingKey="seo.transits.heading" textKey="seo.transits.text" />
       {VEDIC_SEO.transits.faqs && <ToolFaqs faqs={VEDIC_SEO.transits.faqs} />}
       {VEDIC_SEO.transits.relatedTools && <RelatedTools tools={VEDIC_SEO.transits.relatedTools} />}
@@ -54,7 +54,7 @@ export default function TransitsPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-amber-400/40">🪐 ♄ ♃ ☊</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('transits.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('transits.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('transits.subtitle')}</p>
       </div>
 

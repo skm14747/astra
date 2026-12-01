@@ -13,8 +13,29 @@ const NON_DEFAULT_LOCALES = SITE_LOCALES.filter((l): l is Exclude<SiteLocale, 'e
  *   /vedic/kundli    → serves as English (default, no prefix)
  *   /en/vedic/kundli → redirect to /vedic/kundli (canonical English has no prefix)
  */
+function localeCookieOpts(request: NextRequest) {
+  const secure =
+    request.nextUrl.protocol === 'https:' ||
+    process.env.NODE_ENV === 'production';
+  return {
+    path: '/',
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: 'lax' as const,
+    secure,
+  };
+}
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get('host') || '';
+
+  // www → apex (requires valid www cert at the edge; still correct once SAN is fixed)
+  if (host.startsWith('www.')) {
+    const url = request.nextUrl.clone();
+    url.hostname = host.slice(4).split(':')[0];
+    url.protocol = 'https:';
+    return NextResponse.redirect(url, 301);
+  }
 
   // Skip static assets, API routes, Next internals
   if (
@@ -48,11 +69,7 @@ export function middleware(request: NextRequest) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set('x-locale', maybeLocale);
     const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
-    response.cookies.set(LOCALE_COOKIE, maybeLocale, {
-      path: '/',
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: 'lax',
-    });
+    response.cookies.set(LOCALE_COOKIE, maybeLocale, localeCookieOpts(request));
     response.headers.set('x-locale', maybeLocale);
     return response;
   }
@@ -63,11 +80,7 @@ export function middleware(request: NextRequest) {
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   // Only set cookie if not already set (don't override user's choice from settings)
   if (!request.cookies.get(LOCALE_COOKIE)) {
-    response.cookies.set(LOCALE_COOKIE, 'en', {
-      path: '/',
-      maxAge: 60 * 60 * 24 * 365,
-      sameSite: 'lax',
-    });
+    response.cookies.set(LOCALE_COOKIE, 'en', localeCookieOpts(request));
   }
   response.headers.set('x-locale', request.cookies.get(LOCALE_COOKIE)?.value || 'en');
   return response;

@@ -10,9 +10,9 @@ const CONTENT = `# Astra — Complete Tool Inventory (294 Jyotish Algorithms · 
 - **Ayanamsa:** Lahiri (Chitrapaksha), KP (Krishnamurti), and Raman — user-selectable
 - **House System:** Whole-sign (Vedic default Rashi chart), Sripati Chalit (Bhava, Full Report); KP sub-lords from sidereal longitude (no Placidus cusps)
 - **Reference Texts:** Brihat Parashara Hora Shastra (BPHS), Uttara Kalamrita, Jaimini Sutras, Tajaka Shastra
-- **Methodology:** ${BASE_URL}/methodology
+- **Methodology:** [Methodology](${BASE_URL}/methodology/)
 
-## Birth Chart (Kundli) — ${BASE_URL}/vedic/kundli
+## Birth Chart (Kundli) — [Kundli](${BASE_URL}/vedic/kundli/)
 
 1. Complete birth chart generation with all planet positions
 2. Ascendant (Lagna) calculation from RAMC and obliquity

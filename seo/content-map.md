@@ -26,7 +26,7 @@
 - **18 Dasha systems** including rare ones (Kalachakra, Narayana, Mandooka)
 - **Jaimini, Nadi, KP** — rarely offered free
 - **Shadbala + Ashtakavarga** — expert-level depth
-- **NASA JPL precision** — verifiable accuracy claim
+- **astronomy-engine (VSOP87)** — honest ephemeris claim (not Swiss / not JPL DE binaries); see /methodology
 - **Privacy-first** — no server-side birth data storage
 
 ---
@@ -746,7 +746,7 @@ Top search queries driving traffic to a Japanese fortune site:
 1. **Daily habit pattern:** Fortune search in Japan is a daily ritual, not a one-time event. "今日" (today) and "明日" (tomorrow) queries dominate. This means massive recurring traffic from the same users.
 2. **星座占い is #1 and maps to our engine:** Western zodiac is the most popular fortune type (25.1%), and it maps directly to our Vedic-to-Western bridge — same calculation, Japanese presentation layer.
 3. **Love dominates paid conversion:** 85% of paid fortune usage is love/relationship. Free zodiac tools → love compatibility → premium features is the proven Japanese conversion funnel.
-4. **No Vedic competitor:** Zero Japanese-language sites offer Vedic astrology with NASA-grade ephemeris. We would be the only one.
+4. **No Vedic competitor:** Zero Japanese-language sites offer deep Vedic astrology (Dashas, Yogas, full reports) with transparent browser-side astronomy-engine math. We would be the only one.
 5. **Ranking format drives engagement:** "ランキング" (ranking) is a recurring modifier — Japanese users want their sign ranked 1-12. This is a unique UX consideration for /ja/ pages.
 6. **Six占術/算命学 dominate PV:** VEIL data shows 六星占術 (26% of PV) and 算命学 (4.3%) are birth-date-based tools — same input pattern as Kundli. Users already expect "enter birthday → get result" UX.
 
@@ -814,7 +814,7 @@ France is a strong astrology market with established competitors but zero Vedic-
 | iastrologique.com | — | Theme astral + horoscope | Premium model |
 | astralytics.fr | — | Birth chart + compatibility | Clean modern UI |
 
-**Key competitive insight:** Several French sites (astrologix.fr, iastrologique.com) already advertise NASA ephemeris-grade accuracy. However, none offer Vedic astrology depth (Dashas, Yogas, 22-chapter reports). Our 294-algorithm engine is a unique differentiator.
+**Key competitive insight:** Several French sites (astrologix.fr, iastrologique.com) advertise high-precision ephemeris. None offer Vedic astrology depth (Dashas, Yogas, 22-chapter reports). Our 294-algorithm engine and honest astronomy-engine / VSOP87 methodology are the differentiators.
 
 ### Zodiac Sign Names (French)
 
@@ -875,7 +875,7 @@ France is a strong astrology market with established competitors but zero Vedic-
 3. **Synastrie is the professional term:** French astrology enthusiasts use "synastrie" for detailed two-chart comparison, not just "compatibilité". Include both terms.
 4. **Email-driven retention:** mon-horoscope-du-jour.com's #1 traffic source is email (32.27%). French horoscope users subscribe to daily email updates — a future feature opportunity.
 5. **Francophone Africa spillover:** Senegal, Côte d'Ivoire, and Cameroon have growing internet penetration. French content serves 29 countries simultaneously.
-6. **NASA accuracy already advertised:** Competitors like astrologix.fr and iastrologique.com already mention NASA ephemeris. Our Vedic depth (294 algorithms, 22-chapter reports) is the true differentiator.
+6. **Precision marketing is crowded:** Competitors like astrologix.fr and iastrologique.com already claim high-precision ephemeris. Our Vedic depth (294 algorithms, 22-chapter reports) plus transparent VSOP87 methodology is the true differentiator.
 
 ### Additional Data Sources (French Market Research)
 

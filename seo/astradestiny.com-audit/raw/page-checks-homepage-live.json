@@ -1,0 +1,115 @@
+{
+  "url": "https://astradestiny.com/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Astra Destiny \u2014 Free Vedic Astrology Calculator & Kundli Generator",
+    "title_length": 66,
+    "title_count": 1,
+    "meta_description": "Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators \u2014 Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. Try free now!",
+    "meta_description_length": 157,
+    "h1": [
+      "Free Vedic Astrology Calculator & Kundli"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://astradestiny.com/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow; googlebot: index, follow, max-image-preview:large, max-snippet:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 9,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 91,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 25,
+      "query_params": []
+    },
+    "html_bytes": 78116,
+    "dom": {
+      "nodes": 430,
+      "max_depth": 11,
+      "max_children": 53,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:title": "Astra Destiny \u2014 Free Vedic Astrology Calculator & Kundli Generator",
+      "og:description": "Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators \u2014 Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. BPHS-based, astronomy-engine (VSOP87).",
+      "og:url": "https://astradestiny.com/",
+      "og:site_name": "Astra Destiny",
+      "og:locale": "en_US",
+      "og:image": "https://astradestiny.com/og-image.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Astra Vedic Astrology",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 4,
+    "jsonld_invalid": 0,
+    "word_count": 622,
+    "words_measured": true,
+    "title_relevance": 0.88,
+    "description_relevance": 0.93
+  },
+  "findings": [
+    {
+      "id": "title-too-long",
+      "severity": "Medium",
+      "message": "The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "66 characters: Astra Destiny \u2014 Free Vedic Astrology Calculator & Kundli Generator"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 0,
+    "total": 1,
+    "checks_run": 45
+  }
+}

@@ -45,7 +45,7 @@ export default function NavamsaPage() {
   if (!chart || !d9) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="◎" title={t('navamsa.title')} description={t('navamsa.subtitle')} />
+        <EmptyState icon="◎" title={t('navamsa.title')} description={t('navamsa.subtitle')}  titleAs="h2" />
         <SeoIntro headingKey={'seo.divisional.heading'} textKey={'seo.divisional.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
         {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
         {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
@@ -60,7 +60,7 @@ export default function NavamsaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">◎ D9 ✦</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('navamsa.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('navamsa.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('navamsa.subtitle')}</p>
       </div>
 

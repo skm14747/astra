@@ -40,7 +40,7 @@ export default function CompatibilityPage() {
   if (profiles.length < 2) {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-        <EmptyState icon="💫" title={t('compat.title')} description={t('empty.compat')} />
+        <EmptyState icon="💫" title={t('compat.title')} description={t('empty.compat')} titleAs="h2" />
         <SeoIntro headingKey="seo.compatibility.heading" textKey="seo.compatibility.text" />
         {VEDIC_SEO.compatibility.faqs && <ToolFaqs faqs={VEDIC_SEO.compatibility.faqs} />}
         {VEDIC_SEO.compatibility.relatedTools && <RelatedTools tools={VEDIC_SEO.compatibility.relatedTools} />}
@@ -54,7 +54,7 @@ export default function CompatibilityPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-rose-400/40">💫 ☽ ♀ ❤</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('compat.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('compat.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('compat.subtitle')}</p>
       </div>
 

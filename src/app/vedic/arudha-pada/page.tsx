@@ -30,7 +30,7 @@ export default function ArudhaPadaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="◈" title={t('arudhaPada.title')} description={t('arudhaPada.subtitle')} />
+      <EmptyState icon="◈" title={t('arudhaPada.title')} description={t('arudhaPada.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.arudha-pada.heading" textKey="seo.arudha-pada.text" />
       {VEDIC_SEO['arudha-pada'].relatedTools && <RelatedTools tools={VEDIC_SEO['arudha-pada'].relatedTools} />}
     </div>
@@ -42,7 +42,7 @@ export default function ArudhaPadaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-cyan-400/40">◈ Jaimini · Arudha Padas</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('arudhaPada.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('arudhaPada.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('arudhaPada.subtitle')}</p>
       </div>
 

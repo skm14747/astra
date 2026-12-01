@@ -1,0 +1,124 @@
+{
+  "category": "Content Quality",
+  "score": 48,
+  "max_score": 100,
+  "audit_date": "2026-12-02",
+  "url": "https://astradestiny.com/",
+  "crawl_coverage": {
+    "pages_crawled": 100,
+    "sitemap_urls": 932,
+    "truncated": true
+  },
+  "content_quality_py": {
+    "homepage": {
+      "overall_quality": 90,
+      "filler_score": 0,
+      "ai_pattern_score": 0,
+      "information_density": 1.0,
+      "repetition_score": 4,
+      "flags": ["thin-content"],
+      "tokens": 55
+    },
+    "samples": {
+      "vedic_kundli": { "overall_quality": 93, "flags": [] },
+      "vedic_panchang": { "overall_quality": 94, "flags": [] },
+      "vedic_mangal_dosha": { "overall_quality": 93, "flags": [] },
+      "vedic_compatibility": { "overall_quality": 91, "flags": ["thin-content"] }
+    }
+  },
+  "metadata_template_py": {
+    "pages_checked": 99,
+    "site_risk": "low",
+    "templated_ratio": 0.0,
+    "shared_cta_phrases": {},
+    "notable_flags": [
+      "duplicate_homepage_metadata_on_settings",
+      "description_echoes_title_x4",
+      "double_brand_suffix_astrology_hub"
+    ]
+  },
+  "eeat": {
+    "composite": 41,
+    "experience": 42,
+    "expertise": 58,
+    "authoritativeness": 25,
+    "trustworthiness": 35
+  },
+  "thin_content": {
+    "median_word_count": 183,
+    "pages_under_300w": 80,
+    "pages_measured": 99,
+    "homepage_word_count": 232,
+    "homepage_extracted_tokens": 55
+  },
+  "ai_citation_readiness": 52,
+  "readability": {
+    "assessment": "good_on_flagship_tools",
+    "caveat": "h1_missing_on_37_of_100_crawled_urls"
+  },
+  "fact_contradictions": [
+    {
+      "id": "FC-1",
+      "severity": "critical",
+      "topic": "ephemeris_precision_marketing",
+      "claim_a": "NASA-precision / NASA JPL DE-series / Swiss Ephemeris–grade",
+      "sources_a": [
+        "raw/homepage.json extracted_text",
+        "raw/homepage.html hero",
+        "raw/sample-kundli.html SeoIntro",
+        "Organization JSON-LD NASA-precision ephemeris"
+      ],
+      "claim_b": "Powered by astronomy-engine · Ayanamsa-corrected sidereal positions",
+      "sources_b": ["raw/homepage.html footer"]
+    },
+    {
+      "id": "FC-2",
+      "severity": "high",
+      "topic": "tool_and_algorithm_counts",
+      "claim_a": "294 Jyotish tools (meta, hero, many descriptions)",
+      "sources_a": ["raw/crawl-summary.json meta patterns", "raw/homepage.json"],
+      "claim_b": "200+ Jyotish tools (WebSite + SoftwareApplication JSON-LD); ItemList numberOfItems 29",
+      "sources_b": ["raw/homepage.json structured_data / HTML JSON-LD"]
+    },
+    {
+      "id": "FC-3",
+      "severity": "critical",
+      "topic": "aggregate_rating",
+      "claim_a": "SoftwareApplication aggregateRating 4.8 ratingCount 150",
+      "sources_a": ["raw/homepage.json", "raw/homepage.html"],
+      "claim_b": "No visible review UI or cited third-party rating source on homepage",
+      "sources_b": ["raw/homepage.html"]
+    },
+    {
+      "id": "FC-4",
+      "severity": "high",
+      "topic": "how_it_works_meta",
+      "claim_a": "NASA JPL ephemeris; 200+ tools explained",
+      "sources_a": ["raw/crawl-summary.json how-it-works meta_description"],
+      "claim_b": "astronomy-engine footer; repo layout uses VSOP87 (not on live crawl)",
+      "sources_b": ["raw/homepage.html", "src/app/how-it-works/layout.tsx"]
+    },
+    {
+      "id": "FC-5",
+      "severity": "medium",
+      "topic": "settings_duplicate_metadata",
+      "claim_a": "Homepage title and description reused on /settings",
+      "sources_a": ["raw/crawl-summary.json duplicate_titles"]
+    },
+    {
+      "id": "FC-6",
+      "severity": "low",
+      "topic": "title_template",
+      "claim_a": "Double | Astra Destiny suffix on /astrology hub title",
+      "sources_a": ["raw/crawl-summary.json"]
+    }
+  ],
+  "top_findings": [
+    "Fabricated AggregateRating 4.8/150 on live SoftwareApplication (FC-3)",
+    "NASA/Swiss Ephemeris marketing vs astronomy-engine footer (FC-1)",
+    "294 tools vs 200+ schema vs 29-item ItemList (FC-2)",
+    "81% of partial crawl under 300 words",
+    "37 crawled URLs with h1_count=0"
+  ],
+  "live_vs_repo_note": "Cached live HTML lags repo: main removes AggregateRating and recasts 294 algorithms/46 calculators with astronomy-engine (VSOP87); deploy required for trust alignment."
+}

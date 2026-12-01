@@ -152,7 +152,7 @@ export const en = {
   // ─── Homepage ───
   'home.hero.title1': 'Free Vedic Astrology',
   'home.hero.title2': 'Calculator & Kundli',
-  'home.hero.subtitle': '294 Jyotish algorithms across 46 calculators — Kundli, Vimshottari Dasha, Nakshatra, Kundli Milan, Yogas, Panchang & Choghadiya. astronomy-engine calculations, 100% free, runs in your browser.',
+  'home.hero.subtitle': '294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Nakshatra, Kundli Milan, Yogas & Panchang. Browser-based VSOP87 (astronomy-engine) with Lahiri Ayanamsa — private, free, no login.',
   'home.hero.cta': '✦ Create Your Birth Chart',
   'home.hero.panchang': "View Today's Panchang",
   'home.hero.viewKundli': 'View Kundli',

@@ -22,7 +22,7 @@ export default function ShadbalaPage() {
   const lang = language as Lang;
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="⚖" title={t('shadbala.title')} description={t('empty.shadbala')} />
+      <EmptyState icon="⚖" title={t('shadbala.title')} description={t('empty.shadbala')}  titleAs="h2" />
       <SeoIntro headingKey="seo.shadbala.heading" textKey="seo.shadbala.text" />
       {VEDIC_SEO.shadbala.faqs && <ToolFaqs faqs={VEDIC_SEO.shadbala.faqs} />}
       {VEDIC_SEO.shadbala.relatedTools && <RelatedTools tools={VEDIC_SEO.shadbala.relatedTools} />}
@@ -40,7 +40,7 @@ export default function ShadbalaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">⚖ Shadbala</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('shadbala.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('shadbala.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('shadbala.subtitle')}</p>
       </div>
 

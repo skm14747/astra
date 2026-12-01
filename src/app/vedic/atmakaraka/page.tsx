@@ -34,7 +34,7 @@ export default function AtmakarakaPage() {
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🔱" title={t('atmakaraka.title')} description={t('atmakaraka.subtitle')} />
+      <EmptyState icon="🔱" title={t('atmakaraka.title')} description={t('atmakaraka.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.atmakaraka.heading" textKey="seo.atmakaraka.text" />
       {VEDIC_SEO.atmakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.atmakaraka.relatedTools} />}
     </div>
@@ -46,7 +46,7 @@ export default function AtmakarakaPage() {
         <div className="zodiac-divider mb-3">
           <span className="text-xs text-violet-400/40">🔱 Jaimini · Atmakaraka</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('atmakaraka.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('atmakaraka.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('atmakaraka.subtitle')}</p>
       </div>
 

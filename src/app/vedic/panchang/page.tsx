@@ -108,7 +108,7 @@ export default function PanchangPage() {
         <div className="zodiac-divider mb-4">
           <span className="text-xs text-violet-400/40">☽ ☉ ✦</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('panchang.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('panchang.title')}</h2>
         <p className="text-zinc-400 mt-2">{t('panchang.loading')}</p>
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" aria-label="Loading panchang data">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -139,7 +139,7 @@ export default function PanchangPage() {
         </div>
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 id="panchang-heading" className="font-display text-3xl sm:text-4xl font-bold text-white">{t('panchang.title')}</h1>
+            <h2 id="panchang-heading" className="font-display text-3xl sm:text-4xl font-bold text-white">{t('panchang.title')}</h2>
             <p className="text-zinc-400 mt-1">{dateStr}</p>
             <p className="text-xs text-zinc-500 mt-1">
               {locationSource} · {locationLabel}

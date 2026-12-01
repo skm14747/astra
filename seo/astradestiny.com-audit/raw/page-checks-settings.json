@@ -1,0 +1,145 @@
+{
+  "url": "https://astradestiny.com/settings/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Settings | Astra Destiny",
+    "title_length": 24,
+    "title_count": 1,
+    "meta_description": "Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators \u2014 Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. Try free now!",
+    "meta_description_length": 157,
+    "h1": [
+      "Settings"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://astradestiny.com/",
+    "canonical_status": "other",
+    "canonical_note": null,
+    "meta_robots": "robots: noindex, follow",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 9,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 35,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 34,
+      "query_params": []
+    },
+    "html_bytes": 57631,
+    "dom": {
+      "nodes": 264,
+      "max_depth": 9,
+      "max_children": 52,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:title": "Astra Destiny \u2014 Free Vedic Astrology Calculator & Kundli Generator",
+      "og:description": "Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators \u2014 Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. BPHS-based, astronomy-engine (VSOP87).",
+      "og:url": "https://astradestiny.com/",
+      "og:site_name": "Astra Destiny",
+      "og:locale": "en_US",
+      "og:image": "https://astradestiny.com/og-image.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "Astra Vedic Astrology",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 3,
+    "jsonld_invalid": 0,
+    "word_count": 109,
+    "words_measured": true,
+    "title_relevance": 0.67,
+    "description_relevance": 0.07
+  },
+  "findings": [
+    {
+      "id": "noindex",
+      "severity": "Critical",
+      "message": "A robots meta tag asks search engines not to index this page. Confirm this is intended.",
+      "evidence": "meta robots: noindex, follow"
+    },
+    {
+      "id": "canonical-points-elsewhere",
+      "severity": "High",
+      "message": "The canonical names a different URL, so this page asks search engines to index that URL instead. Confirm this is intended.",
+      "evidence": "canonical https://astradestiny.com/ vs page https://astradestiny.com/settings/ (a trailing slash difference alone is tolerated)"
+    },
+    {
+      "id": "title-too-short",
+      "severity": "Medium",
+      "message": "The title is shorter than 30 characters. A very short title rarely describes the page well enough to earn a click. This is a heuristic, not a search engine rule.",
+      "evidence": "24 characters: Settings | Astra Destiny"
+    },
+    {
+      "id": "hreflang-missing-self",
+      "severity": "Medium",
+      "message": "The page has hreflang links but none of them points to the page itself. Hreflang sets should include a self reference.",
+      "evidence": "9 hreflang link(s) (en, hi, ne, pt, es (+4 more)), none points to https://astradestiny.com/settings/"
+    },
+    {
+      "id": "thin-content",
+      "severity": "Medium",
+      "message": "The page has fewer than 200 words of visible body text. Google has no minimum word count, so this is not a ranking rule. Check that the page fully answers what a visitor came for.",
+      "evidence": "109 words of visible body text"
+    },
+    {
+      "id": "description-not-reflected-in-content",
+      "severity": "Medium",
+      "message": "Most significant words of the meta description do not appear in the visible page text.",
+      "evidence": "7% of description terms found in the body; missing: across, algorithms, astrology, calculators, choghadiya, dasha, free, jyotish, kundli, milan, nakshatra, try, vedic, yogas"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 1,
+    "High": 1,
+    "Medium": 4,
+    "Low": 0,
+    "total": 6,
+    "checks_run": 45
+  }
+}

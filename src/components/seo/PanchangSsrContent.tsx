@@ -1,3 +1,12 @@
+import { calculatePanchang } from '@/lib/vedic/panchang';
+
+const DEFAULT_CITY = { latitude: 28.6139, longitude: 77.209, label: 'New Delhi' };
+
+function formatClock(d: Date | null): string {
+  if (!d) return '—';
+  return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+}
+
 /**
  * Server-rendered educational content for the Panchang page.
  *
@@ -5,15 +14,61 @@
  * Googlebot always sees substantive content even though the interactive
  * Panchang calculator is a client component that shows "Loading…" initially.
  *
- * Contains: five elements explanation, usage guide, and terminology.
+ * Contains: today's limbs (default city), five elements explanation, usage guide.
  */
 export default function PanchangSsrContent() {
+  const now = new Date();
+  const panchang = calculatePanchang(now, DEFAULT_CITY, 'lahiri');
+  const dateLabel = now.toLocaleDateString('en-IN', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
+
   return (
     <section
       className="mx-auto max-w-5xl px-4 sm:px-6 pb-12"
       aria-label="About Hindu Panchang"
     >
       <div className="border-t border-white/[0.04] pt-8 space-y-8">
+        {/* ── Today's limbs (SSR for crawlers) ─────────── */}
+        <div>
+          <h2 className="font-display text-lg font-semibold text-zinc-300 mb-3">
+            Today&apos;s Panchang — {dateLabel} ({DEFAULT_CITY.label})
+          </h2>
+          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Tithi</dt>
+              <dd className="text-zinc-300 mt-1">{panchang.tithi.paksha} {panchang.tithi.name}</dd>
+            </div>
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Nakshatra</dt>
+              <dd className="text-zinc-300 mt-1">{panchang.nakshatra.name} (Pada {panchang.nakshatra.pada})</dd>
+            </div>
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Yoga</dt>
+              <dd className="text-zinc-300 mt-1">{panchang.yoga.name}</dd>
+            </div>
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Karana</dt>
+              <dd className="text-zinc-300 mt-1">{panchang.karana.name}</dd>
+            </div>
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Vara</dt>
+              <dd className="text-zinc-300 mt-1">{panchang.vara.name}</dd>
+            </div>
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3">
+              <dt className="text-zinc-500 text-xs uppercase tracking-wide">Sunrise / Sunset (IST)</dt>
+              <dd className="text-zinc-300 mt-1">{formatClock(panchang.sunrise)} / {formatClock(panchang.sunset)}</dd>
+            </div>
+          </dl>
+          <p className="text-xs text-zinc-600 mt-3">
+            Default reference city for crawlers and first paint. Interactive tool above updates for your profile or geolocation.
+          </p>
+        </div>
+
         {/* ── What is Panchang ─────────────────────────── */}
         <div>
           <h2 className="font-display text-lg font-semibold text-zinc-300 mb-3">

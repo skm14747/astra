@@ -16,7 +16,7 @@ export default function NadiPage() {
   const t = useT();
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🔱" title={t('nadi.title')} description={t('empty.nadi')} />
+      <EmptyState icon="🔱" title={t('nadi.title')} description={t('empty.nadi')}  titleAs="h2" />
       <SeoIntro headingKey="seo.nadi.heading" textKey="seo.nadi.text" />
       {VEDIC_SEO.nadi.faqs && <ToolFaqs faqs={VEDIC_SEO.nadi.faqs} />}
       {VEDIC_SEO.nadi.relatedTools && <RelatedTools tools={VEDIC_SEO.nadi.relatedTools} />}
@@ -30,7 +30,7 @@ export default function NadiPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3"><span className="text-xs text-violet-400/40">🔱 Nadi</span></div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('nadi.title')}</h1>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('nadi.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('nadi.subtitle')}</p>
       </div>
 

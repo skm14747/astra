@@ -44,6 +44,7 @@ export function OrganizationJsonLd() {
         url: BASE_URL,
         logo: `${BASE_URL}/og-image.png`,
         description: 'Free Vedic astrology calculator platform with astronomy-engine (VSOP87) positions and BPHS-accurate algorithms.',
+        // Populate only with live reciprocal profiles (GitHub / X / YouTube). Never invent URLs.
         sameAs: [],
       }}
     />
@@ -128,27 +129,15 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; href: strin
   );
 }
 
-export function FAQJsonLd({
-  faqs,
-}: {
+/**
+ * FAQ rich results were retired for most sites (Google, May 2026).
+ * Keep visible ToolFaqs for users/AdSense prose; do not emit FAQPage JSON-LD.
+ * See seo/faqpage-policy.md
+ */
+export function FAQJsonLd(_props: {
   faqs: { question: string; answer: string }[];
 }) {
-  return (
-    <JsonLd
-      data={{
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      }}
-    />
-  );
+  return null;
 }
 
 export function WebApplicationJsonLd({

@@ -17,6 +17,8 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https:",
+      "object-src 'none'",
+      "base-uri 'self'",
       "frame-ancestors 'none'",
     ].join('; '),
   },
@@ -37,6 +39,30 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: '/vedic/gun-milan',
+        destination: '/vedic/compatibility/',
+        permanent: true,
+      },
+      {
+        source: '/vedic/gun-milan/',
+        destination: '/vedic/compatibility/',
+        permanent: true,
+      },
+      {
+        source: '/:locale(hi|ne|pt|es|ja|fr|ko)/vedic/gun-milan',
+        destination: '/:locale/vedic/compatibility/',
+        permanent: true,
+      },
+      {
+        source: '/:locale(hi|ne|pt|es|ja|fr|ko)/vedic/gun-milan/',
+        destination: '/:locale/vedic/compatibility/',
+        permanent: true,
+      },
+    ];
   },
   headers() {
     return [

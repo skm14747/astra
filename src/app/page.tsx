@@ -50,10 +50,43 @@ const ZODIAC_STRIP = '♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
+/** Human names for ItemList JSON-LD (never i18n keys). */
+const SCHEMA_TOOL_NAMES: Record<string, string> = {
+  'feat.kundli': 'Kundli',
+  'feat.dashas': 'Dasha Timeline',
+  'feat.panchang': 'Daily Panchang',
+  'feat.yogas': 'Yogas & Doshas',
+  'feat.transits': 'Transits',
+  'feat.compatibility': 'Kundli Milan',
+  'feat.matrix': 'Matrix of Destiny',
+  'feat.matrixHealth': 'Health Card',
+  'feat.matrixTimeline': 'Life Timeline',
+  'feat.matrixCompat': 'Matrix Compatibility',
+  'more.divisional': 'Divisional Charts (D1–D60)',
+  'navamsa.title': 'Navamsa (D9) Chart',
+  'more.nakshatra': 'Nakshatra Analysis',
+  'mangalDosha.title': 'Mangal Dosha Calculator',
+  'kaalSarp.title': 'Kaal Sarp Dosha Calculator',
+  'footer.sadeSatiCheck': 'Sade Sati Check',
+  'choghadiya.title': 'Choghadiya Today',
+  'more.ashtakavarga': 'Ashtakavarga',
+  'more.kp': 'KP System',
+  'more.muhurta': 'Muhurta Finder',
+  'more.remedies': 'Remedies',
+  'more.shadbala': 'Shadbala (Strength)',
+  'more.jaimini': 'Jaimini Astrology',
+  'more.career': 'Career Analysis',
+  'more.wealth': 'Wealth Analysis',
+  'more.health': 'Health & Longevity',
+  'more.predictions': 'Annual Predictions',
+  'more.nadi': 'Nadi Astrology',
+  'nav.fullReport': 'Full Report',
+};
+
 const ALL_TOOLS = [
-  ...VEDIC_FEATURES.map(f => ({ name: f.titleKey, href: f.href })),
-  ...MATRIX_FEATURES.map(f => ({ name: f.titleKey, href: f.href })),
-  ...MORE_TOOLS.map(t => ({ name: t.labelKey, href: t.href })),
+  ...VEDIC_FEATURES.map(f => ({ nameKey: f.titleKey, href: f.href })),
+  ...MATRIX_FEATURES.map(f => ({ nameKey: f.titleKey, href: f.href })),
+  ...MORE_TOOLS.map(t => ({ nameKey: t.labelKey, href: t.href })),
 ];
 
 const itemListJsonLd = {
@@ -65,7 +98,7 @@ const itemListJsonLd = {
   itemListElement: ALL_TOOLS.map((tool, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    name: tool.name,
+    name: SCHEMA_TOOL_NAMES[tool.nameKey] ?? tool.nameKey.replace(/^feat\.|^more\./, '').replace(/\./g, ' '),
     url: `${BASE_URL}${tool.href}/`,
   })),
 };
