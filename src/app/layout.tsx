@@ -11,6 +11,7 @@ import { SettingsProvider } from "@/lib/settings/context";
 import SiteFooter from "@/components/shared/SiteFooter";
 import { ConsentBanner } from "@/components/shared/ConsentBanner";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
+import RuntimeMetadataMarker from "@/components/seo/RuntimeMetadataMarker";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -138,6 +139,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <SettingsProvider>
             <Navbar />
             <main id="main-content" className="relative z-10 min-h-[calc(100vh-4rem)] pb-24 md:pb-8" tabIndex={-1}>
+              <RuntimeMetadataMarker />
               {children}
             </main>
             <SiteFooter />

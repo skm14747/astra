@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { buildNumerologyMetadata, NUMEROLOGY_SEO } from './seo';
+import { NUMEROLOGY_SEO } from './seo';
+import { buildNumerologyMetadata } from './build-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';

@@ -328,6 +328,18 @@ describe('Language consistency', () => {
     expect(metaSrc).toMatch(/from ['"]next\/headers['"]/);
     expect(metaSrc).toMatch(/export async function buildVedicMetadata/);
   });
+
+  it('western + numerology seo.ts stay client-safe; metadata lives in build-metadata.ts', () => {
+    for (const dir of ['western', 'numerology'] as const) {
+      const seoSrc = fs.readFileSync(path.resolve(__dirname, `../app/tools/${dir}/seo.ts`), 'utf8');
+      const metaSrc = fs.readFileSync(path.resolve(__dirname, `../app/tools/${dir}/build-metadata.ts`), 'utf8');
+      expect(seoSrc).not.toMatch(/from ['"]next\/headers['"]/);
+      expect(seoSrc).not.toMatch(/request-locale/);
+      expect(seoSrc).not.toMatch(/export async function build\w+Metadata/);
+      expect(metaSrc).toMatch(/request-locale/);
+      expect(metaSrc).toMatch(/export async function build\w+Metadata/);
+    }
+  });
 });
 
 /* ═══════════════════════════════════════════════════════════════════════

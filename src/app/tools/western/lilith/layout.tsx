@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { buildWesternMetadata, WESTERN_SEO } from '../seo';
+import { WESTERN_SEO } from '../seo';
+import { buildWesternMetadata } from '../build-metadata';
 
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
