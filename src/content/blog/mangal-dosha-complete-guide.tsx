@@ -4,10 +4,11 @@ export default function Article() {
   return (
     <>
       <p>
-        <strong>Mangal Dosha</strong> (also known as Manglik Dosha, Kuja Dosha, or Bhom Dosha) is one of the most
-        discussed topics in Vedic astrology, especially in the context of marriage. It occurs when Mars (Mangal) is
-        placed in specific houses of the birth chart. Despite its fearsome reputation, understanding the nuances —
-        including the many cancellation conditions — reveals that Mangal Dosha is far more manageable than commonly believed.
+        <strong>Mangal Dosha</strong> (Manglik / Kuja / Bhom Dosha) forms when Mars occupies the 1st, 2nd, 4th, 7th,
+        8th, or 12th house from the Lagna — the houses classical texts flag for marital friction. BPHS and later
+        commentators also list cancellation rules; Astra&apos;s{' '}
+        <Link href="/vedic/mangal-dosha">Mangal Dosha check</Link> applies those house rules on a Lahiri chart
+        calculated in your browser.
       </p>
 
       <h2>How Mangal Dosha Forms</h2>
@@ -66,7 +67,7 @@ export default function Article() {
       <p>
         Use <Link href="/vedic/mangal-dosha">Astra&apos;s Mangal Dosha calculator</Link> to instantly check if you
         are Manglik, which house Mars occupies, and whether any cancellation conditions apply. All calculations use
-        NASA-precision ephemeris and run privately in your browser.
+        astronomy-engine positions and run privately in your browser.
       </p>
     </>
   );

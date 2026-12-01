@@ -3,16 +3,30 @@ import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-export const metadata: Metadata = {
-  title: '27 Nakshatras — Complete Vedic Astrology Guide | Astra Destiny',
-  description: 'Explore all 27 Nakshatras (lunar mansions) in Vedic astrology. Personality traits, deity, symbol, compatibility, and career for each Nakshatra.',
-  keywords: ['nakshatras', '27 nakshatras', 'nakshatra list', 'vedic astrology nakshatras', 'lunar mansions'],
-  alternates: { canonical: `${BASE_URL}/nakshatras/` },
-};
-
+export async function generateMetadata(): Promise<Metadata> {
+  // Hub body is English-hardcoded — index English only.
+  const locale = await getRequestLocale();
+  const canonical = `${BASE_URL}/nakshatras/`;
+  return {
+    title: '27 Nakshatras — Complete Vedic Astrology Guide | Astra Destiny',
+    description: 'Explore all 27 Nakshatras (lunar mansions) in Vedic astrology. Personality traits, deity, symbol, compatibility, and career for each Nakshatra.',
+    keywords: ['nakshatras', '27 nakshatras', 'nakshatra list', 'vedic astrology nakshatras', 'lunar mansions'],
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    alternates: {
+      canonical,
+      languages: {
+        en: canonical,
+        'x-default': canonical,
+      },
+    },
+  };
+}
 export default function NakshatrasHubPage() {
   const nakshatras = ALL_NAKSHATRA_SLUGS.map(slug => getNakshatraArticle(slug)!).filter(Boolean);
 
@@ -52,8 +66,12 @@ export default function NakshatrasHubPage() {
         ))}
       </div>
 
-      <div className="flex gap-3">
-        <LocaleLink href="/vedic/nakshatra" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">← Nakshatra Calculator</LocaleLink>
+      <div className="flex flex-wrap gap-3">
+        <LocaleLink href="/vedic/nakshatra" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">Nakshatra Calculator</LocaleLink>
+        <LocaleLink href="/vedic/kundli" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">Kundli</LocaleLink>
+        <LocaleLink href="/vedic/panchang" className="text-sm text-violet-400 hover:text-violet-300 transition-colors">Panchang</LocaleLink>
+        <LocaleLink href="/methodology" className="text-sm text-zinc-400 hover:text-zinc-300 transition-colors">Methodology</LocaleLink>
+        <LocaleLink href="/editorial-policy" className="text-sm text-zinc-400 hover:text-zinc-300 transition-colors">Editorial policy</LocaleLink>
         <LocaleLink href="/tools" className="text-sm text-zinc-400 hover:text-zinc-300 transition-colors">All Tools →</LocaleLink>
       </div>
     </div>

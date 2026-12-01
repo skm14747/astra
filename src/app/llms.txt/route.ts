@@ -2,11 +2,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 const CONTENT = `# Astra — Free Vedic Astrology Calculator
 
-> Free Vedic astrology calculator with 205 Jyotish tools. Kundli, Dasha timelines, Yogas, Nakshatra analysis, Kundli Milan, Panchang, Muhurta, and Matrix of Destiny. Built on BPHS & NASA-precision astronomy.
+> Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators. Kundli, Dasha timelines, Yogas, Nakshatra analysis, Kundli Milan, Panchang, Muhurta, and Matrix of Destiny. Built on BPHS rules and astronomy-engine (VSOP87).
 
 ## About
 
-Astra is a comprehensive Vedic astrology (Jyotish) web application that runs entirely in the browser. It uses NASA JPL DE-series ephemeris for sub-arc-second planetary precision and the Lahiri Ayanamsa (Chitrapaksha) for sidereal corrections.
+Astra is a comprehensive Vedic astrology (Jyotish) web application that runs entirely in the browser. Planetary positions come from the astronomy-engine library (VSOP87 planetary theory and modern lunar models), converted to sidereal with the Lahiri Ayanamsa (Chitrapaksha) by default. Astra does not use Swiss Ephemeris.
 
 All calculations happen client-side — no data is sent to any server.
 
@@ -60,7 +60,7 @@ All calculations happen client-side — no data is sent to any server.
 
 ## Full Documentation
 
-For the complete tool inventory with all 205 calculations: ${BASE_URL}/llms-full.txt
+For the complete tool inventory with all 294 algorithms: ${BASE_URL}/llms-full.txt
 `;
 
 export function GET() {

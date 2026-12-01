@@ -1,23 +1,15 @@
 import type { Metadata } from 'next';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
+import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Astrology Disclaimer',
-  description: 'Important disclaimer about Astra Destiny\'s Vedic astrology calculations — for educational and entertainment purposes only, not professional advice.',
-  alternates: {
-    canonical: '/disclaimer/',
-    languages: {
-      'en': '/disclaimer/',
-      'hi': '/hi/disclaimer/',
-      'ne': '/ne/disclaimer/',
-      'pt': '/pt/disclaimer/',
-      'es': '/es/disclaimer/',
-      'ja': '/ja/disclaimer/',
-      'fr': '/fr/disclaimer/',
-      'x-default': '/disclaimer/',
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return englishOnlyPageMetadata({
+    title: "Astrology Disclaimer",
+    description: "Important disclaimer about Astra Destiny's Vedic astrology calculations — for educational and entertainment purposes only, not professional advice.",
+    path: "/disclaimer/",
+  });
+}
 
 export default function DisclaimerPage() {
   return (
@@ -46,7 +38,7 @@ export default function DisclaimerPage() {
           in the modern empirical sense.
         </p>
         <p>
-          The calculations on this site are mathematically precise — we use NASA JPL ephemeris for planetary positions
+          The calculations on this site are mathematically precise — we use astronomy-engine (VSOP87 / modern lunar models) for planetary positions
           and established Parashari/Jaimini rules for astrological analysis. However, the <em>interpretation</em> of
           these calculations involves traditional astrological frameworks that are cultural and philosophical in nature.
         </p>
@@ -109,6 +101,18 @@ export default function DisclaimerPage() {
           By using Astra Destiny, you acknowledge that you use the service at your own discretion and risk.
           We encourage you to approach astrology as one of many tools for self-reflection, not as an authoritative
           guide for major life decisions.
+        </p>
+
+        <h2>Reporting Calculation Errors</h2>
+        <p>
+          If you believe a calculator result is incorrect, please tell us via our{' '}
+          <LocaleLink href="/contact">contact</LocaleLink> page (or email contact@astradestiny.com) with the page URL,
+          birth data you are willing to share, and what you expected versus what you saw. We investigate reported
+          discrepancies.
+        </p>
+        <p>
+          Standards for educational and journal content — sourcing, labeling of traditions, and corrections — are
+          described in our <LocaleLink href="/editorial-policy">editorial policy</LocaleLink>.
         </p>
       </div>
     </article>

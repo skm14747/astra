@@ -9,6 +9,7 @@ import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -26,6 +27,7 @@ export default function JaiminiPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="◈" title={t('jaimini.title')} description={t('empty.jaimini')} />
       <SeoIntro headingKey="seo.jaimini.heading" textKey="seo.jaimini.text" />
+      {VEDIC_SEO.jaimini.faqs && <ToolFaqs faqs={VEDIC_SEO.jaimini.faqs} />}
       {VEDIC_SEO.jaimini.relatedTools && <RelatedTools tools={VEDIC_SEO.jaimini.relatedTools} />}
     </div>
   );
@@ -123,6 +125,10 @@ export default function JaiminiPage() {
           })}
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.jaimini.heading" textKey="seo.jaimini.text" />
+      {VEDIC_SEO.jaimini.faqs && <ToolFaqs faqs={VEDIC_SEO.jaimini.faqs} />}
+      {VEDIC_SEO.jaimini.relatedTools && <RelatedTools tools={VEDIC_SEO.jaimini.relatedTools} />}
     </div>
   );
 }

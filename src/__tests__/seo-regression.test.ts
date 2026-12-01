@@ -172,6 +172,19 @@ describe('Root layout structured data', () => {
   it('has ConsentBanner', () => {
     expect(rootLayout).toContain('<ConsentBanner');
   });
+
+  it('keeps google-adsense-account meta for verification', () => {
+    expect(rootLayout).toContain('name="google-adsense-account"');
+    expect(rootLayout).toContain('ca-pub-4058029196087745');
+  });
+
+  it('does not hardcode always-on adsbygoogle script', () => {
+    expect(rootLayout).not.toContain('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
+  });
+
+  it('loads AdSense via consent-gated AdSenseLoader', () => {
+    expect(rootLayout).toContain('<AdSenseLoader');
+  });
 });
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -265,5 +278,129 @@ describe('Infrastructure basics', () => {
 
   it('not-found.tsx exists', () => {
     expect(fs.existsSync(path.resolve(__dirname, '../app/not-found.tsx'))).toBe(true);
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * 11. Language / hreflang honesty
+ * ═══════════════════════════════════════════════════════════════════════ */
+describe('Language consistency', () => {
+  const ENGLISH_ONLY_PAGES = [
+    'about', 'methodology', 'contact', 'privacy', 'terms',
+    'disclaimer', 'editorial-policy', 'editorial-team',
+  ];
+
+  it('SITE_LOCALES matches Settings-exposed languages', async () => {
+    const { SITE_LOCALES } = await import('@/lib/i18n/locales');
+    expect([...SITE_LOCALES]).toEqual([...LOCALES]);
+  });
+
+  it('english-only trust pages use englishOnlyPageMetadata (no fake locale hreflang)', () => {
+    for (const page of ENGLISH_ONLY_PAGES) {
+      const src = fs.readFileSync(path.resolve(__dirname, `../app/${page}/page.tsx`), 'utf8');
+      expect(src).toContain('englishOnlyPageMetadata');
+      expect(src).toContain('english-only-metadata');
+      expect(src).not.toMatch(/'hi':\s*'\/hi\//);
+    }
+  });
+
+  it('sitemap lists trust/legal pages as EN_ONLY_STATIC', () => {
+    const src = fs.readFileSync(SITEMAP_PATH, 'utf8');
+    expect(src).toContain('EN_ONLY_STATIC');
+    for (const page of ENGLISH_ONLY_PAGES) {
+      expect(src).toContain(`'/` + page + `'`);
+    }
+  });
+
+  it('multilingualLanguages includes Korean', async () => {
+    const { multilingualLanguages } = await import('@/lib/seo/locale-alternates');
+    const langs = multilingualLanguages('/tools/');
+    expect(langs.ko).toBe('/ko/tools/');
+    expect(langs['x-default']).toBe('/tools/');
+  });
+
+  it('vedic/seo.ts stays client-safe (no next/headers); metadata lives in build-metadata.ts', () => {
+    const seoSrc = fs.readFileSync(path.resolve(__dirname, '../app/vedic/seo.ts'), 'utf8');
+    const metaSrc = fs.readFileSync(path.resolve(__dirname, '../app/vedic/build-metadata.ts'), 'utf8');
+    expect(seoSrc).not.toMatch(/from ['"]next\/headers['"]/);
+    expect(seoSrc).not.toMatch(/request-locale/);
+    expect(seoSrc).not.toMatch(/export async function buildVedicMetadata/);
+    expect(metaSrc).toMatch(/from ['"]next\/headers['"]/);
+    expect(metaSrc).toMatch(/export async function buildVedicMetadata/);
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * Valuable-content bar — always-on SeoIntro / western+numerology depth
+ * ═══════════════════════════════════════════════════════════════════════ */
+describe('Valuable content bar (AdSense prose)', () => {
+  const P0_EMPTY_ONLY_FIX = [
+    'ashtakavarga',
+    'career',
+    'divisional',
+    'health',
+    'jaimini',
+    'kp',
+    'nadi',
+    'nakshatra',
+    'remedies',
+    'shadbala',
+    'wealth',
+    'transits',
+  ] as const;
+
+  for (const slug of P0_EMPTY_ONLY_FIX) {
+    it(`/vedic/${slug} renders SeoIntro on empty and filled branches`, () => {
+      const src = fs.readFileSync(path.join(VEDIC_DIR, slug, 'page.tsx'), 'utf8');
+      const count = (src.match(/<SeoIntro/g) || []).length;
+      expect(count).toBeGreaterThanOrEqual(2);
+      expect(src).toContain('ToolFaqs');
+    });
+  }
+
+  const WESTERN_PAGES = ['lilith', 'chiron', 'saturn-return', 'north-node', 'synastry'] as const;
+  for (const slug of WESTERN_PAGES) {
+    it(`/tools/western/${slug} uses SeoIntro + ToolFaqs`, () => {
+      const src = fs.readFileSync(
+        path.resolve(__dirname, `../app/tools/western/${slug}/page.tsx`),
+        'utf8',
+      );
+      expect(src).toContain("from '@/components/seo/SeoIntro'");
+      expect(src).toContain("from '@/components/seo/ToolFaqs'");
+      expect(src).toContain('<SeoIntro');
+      expect(src).toContain('ToolFaqs');
+    });
+  }
+
+  const NUMEROLOGY_PAGES = [
+    'page.tsx',
+    'life-path/page.tsx',
+    'destiny-number/page.tsx',
+    'personal-year/page.tsx',
+    'lo-shu-grid/page.tsx',
+  ] as const;
+  for (const rel of NUMEROLOGY_PAGES) {
+    it(`/tools/numerology/${rel.replace('/page.tsx', '').replace('page.tsx', 'hub')} uses SeoIntro`, () => {
+      const src = fs.readFileSync(
+        path.resolve(__dirname, `../app/tools/numerology/${rel}`),
+        'utf8',
+      );
+      expect(src).toContain("from '@/components/seo/SeoIntro'");
+      expect(src).toContain('<SeoIntro');
+      expect(src).toContain('ToolFaqs');
+    });
+  }
+
+  it('publisher guides cover kp, nakshatra, sadeSati, western, numerology', () => {
+    const src = fs.readFileSync(path.resolve(__dirname, '../content/guides/en.ts'), 'utf8');
+    for (const key of [
+      'seo.kp.text',
+      'seo.nakshatra.text',
+      'seo.sadeSati.text',
+      'seo.western.saturnReturn.text',
+      'seo.numerology.lifePath.text',
+    ]) {
+      expect(src).toContain(`'${key}'`);
+    }
   });
 });

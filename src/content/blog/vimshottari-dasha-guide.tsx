@@ -4,10 +4,10 @@ export default function Article() {
   return (
     <>
       <p>
-        The <strong>Vimshottari Dasha</strong> system is the most widely used timing technique in Vedic astrology. It
-        divides the entire human lifespan into a 120-year cycle governed by the 9 planets (Navagraha), revealing
-        precisely <em>when</em> the promises in your birth chart will manifest. Maharishi Parashara recommended this
-        system in Brihat Parashara Hora Shastra (BPHS) as the primary tool for event timing.
+        The <strong>Vimshottari Dasha</strong> system divides a 120-year cycle among the nine grahas, with the starting
+        lord fixed by the Moon&apos;s birth Nakshatra and remaining arc in that mansion — the method BPHS treats as the
+        main Parashari timing engine. Astra&apos;s <Link href="/vedic/dashas">Dasha timeline</Link> uses that balance
+        formula on the same Lahiri chart your Kundli uses.
       </p>
 
       <h2>How Vimshottari Dasha is Calculated</h2>

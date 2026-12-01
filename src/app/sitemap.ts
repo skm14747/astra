@@ -2,11 +2,12 @@ import type { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/content/blog';
 import { ALL_SLUGS as PLANET_IN_HOUSE_ROUTES } from '@/lib/astrology/planet-in-house';
 import { ALL_NAKSHATRA_SLUGS } from '@/lib/astrology/nakshatra-articles';
+import { SITE_LOCALES, type SiteLocale } from '@/lib/i18n/locales';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
-type Locale = (typeof LOCALES)[number];
+const LOCALES = SITE_LOCALES;
+type Locale = SiteLocale;
 
 const VEDIC_ROUTES = [
   'kundli', 'divisional', 'yogas', 'remedies',
@@ -25,6 +26,24 @@ const NUMEROLOGY_ROUTES = ['', 'life-path', 'destiny-number', 'personal-year', '
 const WESTERN_ROUTES = ['lilith', 'chiron', 'saturn-return', 'north-node', 'synastry'] as const;
 
 const MATRIX_ROUTES = ['chart', 'health', 'timeline', 'compatibility'] as const;
+
+/**
+ * Sitemap locale policy
+ *
+ * MULTILINGUAL (all LOCALES + reciprocal hreflang) — visible body localizes via useT / VEDIC_SEO_LOCALES:
+ *   - Home, /tools, /how-it-works, horoscope hubs
+ *   - VEDIC_ROUTES
+ *   - MATRIX_ROUTES
+ *
+ * EN-ONLY (English URL only; locale-prefixed rewrites must not be clustered as translations):
+ *   - Trust/legal: /about, /methodology, /contact, /editorial-*, /privacy, /terms, /disclaimer
+ *   - Blog index + blog posts (English articles)
+ *   - /astrology hub + planet-in-house slugs (English bodies)
+ *   - /nakshatras hub + nakshatra slugs (English bodies)
+ *   - Love routes (English bodies)
+ *   - Panchang date/month pages (English bodies; non-en noindex via getRequestLocale)
+ *   - Numerology + western tool pages (English-hardcoded page bodies; non-en noindex)
+ */
 
 /**
  * Normalizes URL with trailing slash matching next.config.ts `trailingSlash: true`.
@@ -51,37 +70,72 @@ function alternates(path: string): MetadataRoute.Sitemap[number]['alternates'] {
   };
 }
 
+/** Single English URL — no locale cluster (programmatic / English-only bodies). */
+function enOnlyEntry(
+  path: string,
+  opts: {
+    lastModified?: Date;
+    changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
+    priority: number;
+    images?: string[];
+  },
+): MetadataRoute.Sitemap[number] {
+  return {
+    url: formatUrl('en', path),
+    lastModified: opts.lastModified ?? new Date(),
+    changeFrequency: opts.changeFrequency,
+    priority: opts.priority,
+    images: opts.images,
+  };
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const ogImageUrl = `${BASE_URL}/og-image.png`;
 
-  const STATIC_PATHS: { path: string; changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly'; priority: number; hasImage?: boolean }[] = [
+  // --- MULTILINGUAL (translated calculator / hub UI) ---
+  const MULTILINGUAL_STATIC: { path: string; changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly'; priority: number; hasImage?: boolean }[] = [
     { path: '/', changeFrequency: 'weekly', priority: 1.0, hasImage: true },
     { path: '/tools', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/how-it-works', changeFrequency: 'monthly', priority: 0.6 },
-    { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
-    { path: '/methodology', changeFrequency: 'monthly', priority: 0.5 },
     { path: '/horoscope/today', changeFrequency: 'daily', priority: 0.9 },
     { path: '/rashifal', changeFrequency: 'daily', priority: 0.9 },
-    { path: '/settings', changeFrequency: 'monthly', priority: 0.3 },
+  ];
+
+  // --- EN-ONLY trust/legal (English bodies; incomplete locale rewrites stay noindex) ---
+  const EN_ONLY_STATIC: { path: string; changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly'; priority: number }[] = [
+    { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
+    { path: '/methodology', changeFrequency: 'monthly', priority: 0.5 },
+    { path: '/contact', changeFrequency: 'monthly', priority: 0.4 },
+    { path: '/editorial-policy', changeFrequency: 'monthly', priority: 0.4 },
+    { path: '/editorial-team', changeFrequency: 'monthly', priority: 0.4 },
     { path: '/privacy', changeFrequency: 'yearly', priority: 0.3 },
     { path: '/terms', changeFrequency: 'yearly', priority: 0.3 },
     { path: '/disclaimer', changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_PATHS.flatMap(item => {
-    return LOCALES.map(locale => {
-      const isDefault = locale === 'en';
-      return {
-        url: formatUrl(locale, item.path),
+  const staticEntries: MetadataRoute.Sitemap = [
+    ...MULTILINGUAL_STATIC.flatMap(item =>
+      LOCALES.map(locale => {
+        const isDefault = locale === 'en';
+        return {
+          url: formatUrl(locale, item.path),
+          lastModified: now,
+          changeFrequency: item.changeFrequency,
+          priority: isDefault ? item.priority : Math.max(0.3, Number((item.priority - 0.1).toFixed(1))),
+          images: item.hasImage && isDefault ? [ogImageUrl] : undefined,
+          alternates: alternates(item.path),
+        };
+      }),
+    ),
+    ...EN_ONLY_STATIC.map(item =>
+      enOnlyEntry(item.path, {
         lastModified: now,
         changeFrequency: item.changeFrequency,
-        priority: isDefault ? item.priority : Math.max(0.3, Number((item.priority - 0.1).toFixed(1))),
-        images: item.hasImage && isDefault ? [ogImageUrl] : undefined,
-        alternates: alternates(item.path),
-      };
-    });
-  });
+        priority: item.priority,
+      }),
+    ),
+  ];
 
   const vedicEntries: MetadataRoute.Sitemap = VEDIC_ROUTES.flatMap(route => {
     const path = `/vedic/${route}`;
@@ -92,36 +146,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         changeFrequency: 'weekly' as const,
         priority: isDefault ? 0.8 : 0.7,
-        images: isDefault ? [ogImageUrl] : undefined,
-        alternates: alternates(path),
-      };
-    });
-  });
-
-  const numerologyEntries: MetadataRoute.Sitemap = NUMEROLOGY_ROUTES.flatMap(route => {
-    const path = route ? `/tools/numerology/${route}` : '/tools/numerology';
-    return LOCALES.map(locale => {
-      const isDefault = locale === 'en';
-      return {
-        url: formatUrl(locale, path),
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: isDefault ? 0.7 : 0.6,
-        images: isDefault ? [ogImageUrl] : undefined,
-        alternates: alternates(path),
-      };
-    });
-  });
-
-  const westernEntries: MetadataRoute.Sitemap = WESTERN_ROUTES.flatMap(route => {
-    const path = `/tools/western/${route}`;
-    return LOCALES.map(locale => {
-      const isDefault = locale === 'en';
-      return {
-        url: formatUrl(locale, path),
-        lastModified: now,
-        changeFrequency: 'weekly' as const,
-        priority: isDefault ? 0.7 : 0.6,
         images: isDefault ? [ogImageUrl] : undefined,
         alternates: alternates(path),
       };
@@ -143,89 +167,104 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
+  // --- EN-ONLY: numerology + western (English-hardcoded bodies) ---
+  const numerologyEntries: MetadataRoute.Sitemap = NUMEROLOGY_ROUTES.map(route => {
+    const path = route ? `/tools/numerology/${route}` : '/tools/numerology';
+    return enOnlyEntry(path, {
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      images: [ogImageUrl],
+    });
+  });
+
+  const westernEntries: MetadataRoute.Sitemap = WESTERN_ROUTES.map(route => {
+    const path = `/tools/western/${route}`;
+    return enOnlyEntry(path, {
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+      images: [ogImageUrl],
+    });
+  });
+
+  // Daily / monthly panchang: English bodies; locale rewrites stay out of the sitemap.
   const panchangDates: MetadataRoute.Sitemap = [];
   for (let i = 0; i <= 30; i++) {
     const d = new Date(now);
     d.setDate(d.getDate() + i);
     const dateStr = d.toISOString().slice(0, 10);
-    const path = `/vedic/panchang/${dateStr}`;
-    const basePri = i === 0 ? 0.9 : 0.6;
-    for (const locale of LOCALES) {
-      panchangDates.push({
-        url: formatUrl(locale, path),
+    panchangDates.push(
+      enOnlyEntry(`/vedic/panchang/${dateStr}`, {
         lastModified: now,
-        changeFrequency: 'daily' as const,
-        priority: locale === 'en' ? basePri : Math.max(0.3, Number((basePri - 0.1).toFixed(1))),
-        alternates: alternates(path),
-      });
-    }
+        changeFrequency: 'daily',
+        priority: i === 0 ? 0.9 : 0.6,
+      }),
+    );
   }
-
-  const blogEntries: MetadataRoute.Sitemap = [
-    ...LOCALES.map(locale => ({
-      url: formatUrl(locale, '/blog'),
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: locale === 'en' ? 0.7 : 0.6,
-      alternates: alternates('/blog'),
-    })),
-    ...BLOG_POSTS.map(post => ({
-      url: formatUrl('en', `/blog/${post.slug}`),
-      lastModified: new Date(post.date),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-  ];
 
   const monthlyPanchang: MetadataRoute.Sitemap = [];
   for (let offset = 0; offset <= 6; offset++) {
     const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
     const slug = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    const path = `/vedic/panchang/month/${slug}`;
-    const basePri = offset === 0 ? 0.8 : 0.5;
-    for (const locale of LOCALES) {
-      monthlyPanchang.push({
-        url: formatUrl(locale, path),
+    monthlyPanchang.push(
+      enOnlyEntry(`/vedic/panchang/month/${slug}`, {
         lastModified: now,
-        changeFrequency: 'monthly' as const,
-        priority: locale === 'en' ? basePri : Math.max(0.3, Number((basePri - 0.1).toFixed(1))),
-        alternates: alternates(path),
-      });
-    }
+        changeFrequency: 'monthly',
+        priority: offset === 0 ? 0.8 : 0.5,
+      }),
+    );
   }
 
-  const planetInHouseEntries: MetadataRoute.Sitemap = [
-    ...LOCALES.map(locale => ({
-      url: formatUrl(locale, '/astrology'),
+  // Blog index + posts: English-only articles (no fake locale URLs).
+  const blogEntries: MetadataRoute.Sitemap = [
+    enOnlyEntry('/blog', {
       lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: locale === 'en' ? 0.8 : 0.7,
-      alternates: alternates('/astrology'),
-    })),
-    ...PLANET_IN_HOUSE_ROUTES.map(slug => ({
-      url: formatUrl('en', `/astrology/${slug}`),
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
-  ];
-
-  const nakshatraEntries: MetadataRoute.Sitemap = [
-    ...LOCALES.map(locale => ({
-      url: formatUrl(locale, '/nakshatras'),
-      lastModified: now,
-      changeFrequency: 'weekly' as const,
-      priority: locale === 'en' ? 0.8 : 0.7,
-      alternates: alternates('/nakshatras'),
-    })),
-    ...ALL_NAKSHATRA_SLUGS.map(slug => ({
-      url: formatUrl('en', `/nakshatras/${slug}`),
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'weekly',
       priority: 0.7,
-    })),
+    }),
+    ...BLOG_POSTS.map(post =>
+      enOnlyEntry(`/blog/${post.slug}`, {
+        lastModified: new Date(post.date),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      }),
+    ),
   ];
 
+  // Astrology hub + planet-in-house slugs: English bodies.
+  const planetInHouseEntries: MetadataRoute.Sitemap = [
+    enOnlyEntry('/astrology', {
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    }),
+    ...PLANET_IN_HOUSE_ROUTES.map(slug =>
+      enOnlyEntry(`/astrology/${slug}`, {
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.6,
+      }),
+    ),
+  ];
+
+  // Nakshatras hub + slug articles: English bodies.
+  const nakshatraEntries: MetadataRoute.Sitemap = [
+    enOnlyEntry('/nakshatras', {
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    }),
+    ...ALL_NAKSHATRA_SLUGS.map(slug =>
+      enOnlyEntry(`/nakshatras/${slug}`, {
+        lastModified: now,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+      }),
+    ),
+  ];
+
+  // Love routes: English-only bodies.
   const LOVE_ROUTES = [
     '/horoscope/love',
     '/astrology/venus-mars-compatibility',
@@ -233,12 +272,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/astrology/marriage-timing',
     '/astrology/synastry-aspects',
   ];
-  const loveEntries: MetadataRoute.Sitemap = LOVE_ROUTES.map(path => ({
-    url: formatUrl('en', path),
-    lastModified: now,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  const loveEntries: MetadataRoute.Sitemap = LOVE_ROUTES.map(path =>
+    enOnlyEntry(path, {
+      lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }),
+  );
 
   return [...staticEntries, ...vedicEntries, ...numerologyEntries, ...westernEntries, ...matrixEntries, ...planetInHouseEntries, ...nakshatraEntries, ...loveEntries, ...panchangDates, ...monthlyPanchang, ...blogEntries];
 }

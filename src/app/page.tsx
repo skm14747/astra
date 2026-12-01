@@ -6,6 +6,7 @@ import ProfileModal from '@/components/shared/ProfileModal';
 import AdSlot from '@/components/ads/AdSlot';
 import { useT } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/i18n';
+import { BLOG_POSTS } from '@/content/blog';
 
 const VEDIC_FEATURES: { href: string; icon: string; titleKey: TranslationKey; descKey: TranslationKey; color: string }[] = [
   { href: '/vedic/kundli', icon: '☉', titleKey: 'feat.kundli', descKey: 'feat.kundli.desc', color: 'from-violet-600/20 to-indigo-600/10' },
@@ -160,11 +161,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ad after Vedic section */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-12">
-        <AdSlot format="horizontal" />
-      </div>
-
       {/* More Vedic Tools */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 mb-20">
         <div className="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden">
@@ -199,7 +195,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ad before footer */}
+      <section className="mx-auto max-w-3xl px-4 sm:px-6 mb-16">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-4">{t('home.guide.heading')}</h2>
+        <div className="space-y-4 text-base text-zinc-400 leading-relaxed">
+          <p>{t('home.guide.p1')}</p>
+          <p>{t('home.guide.p2')}</p>
+          <p>{t('home.guide.p3')}</p>
+        </div>
+        <h3 className="font-display text-lg font-semibold text-zinc-200 mt-8 mb-3">{t('home.guide.journal')}</h3>
+        <ul className="space-y-3">
+          {([...BLOG_POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4)).map(post => (
+            <li key={post.slug}>
+              <LocaleLink href={`/blog/${post.slug}`} className="text-violet-300 hover:text-violet-200">
+                {post.title}
+              </LocaleLink>
+              <p className="text-sm text-zinc-500 mt-0.5">{post.date} · {post.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mb-12">
         <AdSlot format="horizontal" />
       </div>
@@ -235,7 +250,7 @@ export default function Home() {
             <div>
               <h3 className="text-sm font-medium text-zinc-300 mb-3">{t('footer.about')}</h3>
               <ul className="space-y-2.5">
-                {([['/how-it-works', 'footer.howItWorks'], ['/settings', 'footer.settings']] as const).map(([href, key]) => (
+                {([['/how-it-works', 'footer.howItWorks'], ['/about', 'footer.about'], ['/contact', 'footer.contact'], ['/settings', 'footer.settings']] as const).map(([href, key]) => (
                   <li key={href}><LocaleLink href={href} className="text-sm text-zinc-500 hover:text-zinc-300 transition">{t(key)}</LocaleLink></li>
                 ))}
               </ul>

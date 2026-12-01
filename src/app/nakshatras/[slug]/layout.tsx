@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getNakshatraArticle } from '@/lib/astrology/nakshatra-articles';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
@@ -10,15 +11,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = getNakshatraArticle(slug);
   if (!article) return {};
+
+  const locale = await getRequestLocale();
+  const canonicalPath = `/nakshatras/${slug}/`;
+
   return {
     title: article.title,
     description: article.description,
     keywords: article.keywords,
-    alternates: { canonical: `${BASE_URL}/nakshatras/${slug}/` },
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    alternates: {
+      canonical: `${BASE_URL}${canonicalPath}`,
+      languages: {
+        en: `${BASE_URL}${canonicalPath}`,
+        'x-default': `${BASE_URL}${canonicalPath}`,
+      },
+    },
     openGraph: {
       title: article.title,
       description: article.description,
-      url: `${BASE_URL}/nakshatras/${slug}/`,
+      url: `${BASE_URL}${canonicalPath}`,
       siteName: 'Astra Destiny',
       type: 'article',
     },

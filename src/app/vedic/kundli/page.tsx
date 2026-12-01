@@ -13,6 +13,7 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import { getPlanetName, getRashiName, getRashiNameByKey, getNakshatraName, getDignityLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
@@ -23,13 +24,16 @@ export default function KundliPage() {
   const lang = language as Lang;
   const chartRef = useRef<HTMLDivElement>(null);
 
-  if (!chart) return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="☉" title={t('kundli.title')} description={t('empty.kundli')} />
-      <SeoIntro headingKey="seo.kundli.heading" textKey="seo.kundli.text" />
-      {VEDIC_SEO.kundli.relatedTools && <RelatedTools tools={VEDIC_SEO.kundli.relatedTools} />}
-    </div>
-  );
+  if (!chart) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
+        <EmptyState icon="☉" title={t('kundli.title')} description={t('empty.kundli')} />
+        <SeoIntro headingKey="seo.kundli.heading" textKey="seo.kundli.text" />
+        {VEDIC_SEO.kundli.faqs && <ToolFaqs faqs={VEDIC_SEO.kundli.faqs} />}
+        {VEDIC_SEO.kundli.relatedTools && <RelatedTools tools={VEDIC_SEO.kundli.relatedTools} />}
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
@@ -149,6 +153,10 @@ export default function KundliPage() {
           </table>
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.kundli.heading" textKey="seo.kundli.text" />
+      {VEDIC_SEO.kundli.faqs && <ToolFaqs faqs={VEDIC_SEO.kundli.faqs} />}
+      {VEDIC_SEO.kundli.relatedTools && <RelatedTools tools={VEDIC_SEO.kundli.relatedTools} />}
     </div>
   );
 }

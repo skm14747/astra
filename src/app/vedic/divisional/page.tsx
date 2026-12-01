@@ -7,6 +7,7 @@ import SouthIndianChart from '@/components/vedic/SouthIndianChart';
 import { getAllVargas } from '@/lib/vedic/vargas';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
@@ -27,6 +28,7 @@ export default function DivisionalPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="☉" title={t('divisional.title')} description={t('empty.divisional')} />
       <SeoIntro headingKey="seo.divisional.heading" textKey="seo.divisional.text" />
+      {VEDIC_SEO.divisional.faqs && <ToolFaqs faqs={VEDIC_SEO.divisional.faqs} />}
       {VEDIC_SEO.divisional.relatedTools && <RelatedTools tools={VEDIC_SEO.divisional.relatedTools} />}
     </div>
   );
@@ -89,6 +91,10 @@ export default function DivisionalPage() {
           </div>
         </div>
       )}
+
+      <SeoIntro headingKey="seo.divisional.heading" textKey="seo.divisional.text" />
+      {VEDIC_SEO.divisional.faqs && <ToolFaqs faqs={VEDIC_SEO.divisional.faqs} />}
+      {VEDIC_SEO.divisional.relatedTools && <RelatedTools tools={VEDIC_SEO.divisional.relatedTools} />}
     </div>
   );
 }

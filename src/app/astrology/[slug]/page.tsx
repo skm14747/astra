@@ -1,8 +1,11 @@
 import { ALL_SLUGS, getArticleData, parseSlug } from '@/lib/astrology/planet-in-house';
+import { getCombinationNote } from '@/lib/astrology/combination-notes';
+import { HOUSE_ESSAYS, PLANET_ESSAYS } from '@/lib/astrology/placement-essays';
 import { getPlanetInHouseText } from '@/lib/vedic/interpretations';
 import { RICH_ARTICLES } from '@/lib/astrology/rich-articles';
 import { notFound } from 'next/navigation';
 import LocaleLink from '@/components/shared/LocaleLink';
+import { FAQJsonLd } from '@/components/seo/JsonLd';
 import type { Planet } from '@/lib/vedic/types';
 
 export function generateStaticParams() {
@@ -28,7 +31,10 @@ export default async function PlanetInHousePage({ params }: { params: Promise<{ 
 
   const planetKey = PLANET_MAP[parsed.planet];
   const interp = getPlanetInHouseText(planetKey, parsed.house);
+  const combo = getCombinationNote(parsed.planet, parsed.house);
   const rich = RICH_ARTICLES[slug];
+  const planetEssay = PLANET_ESSAYS[article.planetName];
+  const houseEssay = HOUSE_ESSAYS[article.house];
 
   const relatedSameHouse = Array.from({ length: 9 }, (_, i) => {
     const planets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
@@ -48,6 +54,9 @@ export default async function PlanetInHousePage({ params }: { params: Promise<{ 
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
+      {rich?.faqs?.length ? (
+        <FAQJsonLd faqs={rich.faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+      ) : null}
       <div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
           {article.planetName} in the {getOrdinal(article.house)} House
@@ -78,6 +87,46 @@ export default async function PlanetInHousePage({ params }: { params: Promise<{ 
               <h3 className="font-semibold text-amber-400 text-lg mb-3">When Weak (Debilitated / Afflicted / Combust)</h3>
               <p className="text-zinc-300 text-sm leading-relaxed">{interp.whenWeak}</p>
             </div>
+          </div>
+        </article>
+      )}
+
+      {combo && (
+        <article className="space-y-6">
+          <div className="glass-card rounded-2xl p-6">
+            <h2 className="font-semibold text-zinc-100 text-lg mb-3">
+              {article.planetName} specifically in the {getOrdinal(article.house)} house
+            </h2>
+            <p className="text-zinc-300 text-sm leading-relaxed">{combo.reading}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="glass-card rounded-2xl p-6">
+              <h3 className="font-semibold text-cyan-400 text-lg mb-3">Timing &amp; what to check next</h3>
+              <p className="text-zinc-300 text-sm leading-relaxed">{combo.timing}</p>
+            </div>
+            <div className="glass-card rounded-2xl p-6">
+              <h3 className="font-semibold text-amber-400 text-lg mb-3">Cautions for this combination</h3>
+              <p className="text-zinc-300 text-sm leading-relaxed">{combo.caution}</p>
+            </div>
+          </div>
+        </article>
+      )}
+
+      {planetEssay && houseEssay && (
+        <article className="space-y-6">
+          <div className="glass-card rounded-2xl p-6">
+            <h2 className="font-semibold text-zinc-100 text-lg mb-3">How to judge {article.planetName} in this chart</h2>
+            <p className="text-zinc-300 text-sm leading-relaxed">{planetEssay.nature}</p>
+            <p className="text-zinc-300 text-sm leading-relaxed mt-3">{planetEssay.check}</p>
+          </div>
+          <div className="glass-card rounded-2xl p-6">
+            <h2 className="font-semibold text-zinc-100 text-lg mb-3">What the {getOrdinal(article.house)} house is actually about</h2>
+            <p className="text-zinc-300 text-sm leading-relaxed">{houseEssay}</p>
+            <p className="text-zinc-400 text-sm leading-relaxed mt-3">
+              The notes above are the planet and the house taken separately. The overview on this page is the combination.
+              A placement becomes a prediction only when the planet has dignity, the house lord agrees, and a dasha or transit is actually running it.
+              Check that on the <LocaleLink href="/vedic/kundli" className="text-violet-400 hover:text-violet-300">kundli</LocaleLink>, the <LocaleLink href="/vedic/shadbala" className="text-violet-400 hover:text-violet-300">shadbala</LocaleLink>, and the <LocaleLink href="/vedic/dashas" className="text-violet-400 hover:text-violet-300">dasha timeline</LocaleLink>.
+            </p>
           </div>
         </article>
       )}

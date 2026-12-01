@@ -1,15 +1,16 @@
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-const CONTENT = `# Astra — Complete Tool Inventory (205 Vedic Astrology Calculations)
+const CONTENT = `# Astra — Complete Tool Inventory (294 Jyotish Algorithms · 46 Calculators)
 
-> Free Vedic astrology calculator with 205 Jyotish tools built on BPHS rules and NASA JPL DE-series ephemeris. All calculations run client-side in the browser.
+> Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators, built on BPHS rules and astronomy-engine (VSOP87). All calculations run client-side in the browser.
 
 ## Calculation Engine
 
-- **Astronomical Backend:** NASA JPL DE-series ephemeris via astronomy-engine for sub-arc-second planetary positions
+- **Astronomical Backend:** astronomy-engine (VSOP87 planets, modern lunar models); single stack — not Swiss Ephemeris, not DE440 binary files
 - **Ayanamsa:** Lahiri (Chitrapaksha), KP (Krishnamurti), and Raman — user-selectable
-- **House System:** Whole-sign (Vedic default), Sripati Chalit (Bhava), Placidus (KP)
+- **House System:** Whole-sign (Vedic default Rashi chart), Sripati Chalit (Bhava, Full Report); KP sub-lords from sidereal longitude (no Placidus cusps)
 - **Reference Texts:** Brihat Parashara Hora Shastra (BPHS), Uttara Kalamrita, Jaimini Sutras, Tajaka Shastra
+- **Methodology:** ${BASE_URL}/methodology
 
 ## Birth Chart (Kundli) — ${BASE_URL}/vedic/kundli
 
@@ -222,7 +223,7 @@ const CONTENT = `# Astra — Complete Tool Inventory (205 Vedic Astrology Calcul
 
 ## Astronomy Engine
 
-147–205. NASA JPL DE-series ephemeris calculations including tropical/sidereal longitude conversion, planet ecliptic coordinates, planetary speed, Moon speed, mean/true lunar nodes, sunrise/sunset, GMST, obliquity, retrograde station detection, planetary ingress, Sankranti, local mean/sidereal time, and multi-system Ayanamsa support (Lahiri, KP, Raman).
+147–294. Extended engine modules: astronomy-engine + Astra wrappers (tropical/sidereal conversion, ecliptic coordinates, speeds, mean/true nodes, sunrise/sunset, GMST, obliquity, stations, ingress, Sankranti, LMT/LST), multi-system Ayanamsa (Lahiri, KP, Raman), plus the remaining BPHS / Jaimini / Tajika / KP / strength / timing algorithms that bring the numbered inventory to 294.
 `;
 
 export function GET() {

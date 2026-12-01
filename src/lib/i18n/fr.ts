@@ -87,6 +87,7 @@ export const fr: Record<TranslationKey, string> = {
   'tab.chart': 'Thème',
   'tab.daily': 'Quotidien',
   'tab.match': 'Compatibilité',
+  'tab.tools': 'Outils',
   'tab.matrix': 'Matrice',
 
   // ─── Palette de commandes ───
@@ -140,7 +141,7 @@ export const fr: Record<TranslationKey, string> = {
   'settings.dark': 'Sombre',
   'settings.light': 'Clair',
   'settings.language': 'Langue',
-  'settings.langDesc': 'Choisissez votre langue préférée.',
+  'settings.langDesc': 'Huit langues : Français, English, हिन्दी, नेपाली, Português, Español, 日本語, 한국어. L’UI des calculateurs est traduite ; les pages légales restent en anglais.',
   'settings.savedProfiles': 'Profils enregistrés',
 
   // ─── Barre d'accessibilité ───
@@ -163,11 +164,16 @@ export const fr: Record<TranslationKey, string> = {
   'home.vedic.label': 'Astrologie védique',
   'home.vedic.title': 'Sagesse ancestrale, ',
   'home.vedic.titleAccent': 'précision cosmique',
-  'home.vedic.desc': 'Outils Jyotish complets alimentés par des calculs astronomiques de précision Swiss Ephemeris.',
+  'home.vedic.desc': 'Outils Jyotish complets alimentés par astronomy-engine (VSOP87) avec corrections sidérales Lahiri.',
   'home.matrix.label': 'Matrice du Destin',
   'home.matrix.title': 'Décodez votre ',
   'home.matrix.titleAccent': 'chemin de vie',
   'home.matrix.desc': 'Cartographie énergétique des Arcanes Majeurs, chakras de santé et harmoniques relationnelles.',
+  'home.guide.heading': 'À quoi sert ce site',
+  'home.guide.p1': 'Astra Destiny est un ensemble de calculateurs védiques qui tournent dans le navigateur. Le thème calculé ici est le thème sidéral de l’heure et de la ville indiquées : ayanamsa Lahiri, maisons whole-sign, positions via astronomy-engine (VSOP87). Les mêmes positions alimentent les dashas, les yogas, la compatibilité et le panchang du jour. Les données de naissance ne sont pas envoyées.',
+  'home.guide.p2': 'Lisez le résultat dans cet ordre. Le thème montre une capacité. Un yoga nomme une combinaison. Le dasha dit si elle est active. Un transit dit quel sujet est sous pression cette année. L’horoscope du jour n’est que la météo du signe lunaire et n’annule pas un mahadasha. Si l’heure de naissance est incertaine, fiez-vous au signe de la Lune et au dasha plutôt qu’aux cartes divisionnelles fines.',
+  'home.guide.p3': 'La méthode, les textes suivis et les cas où deux calculateurs honnêtes divergent sont sur la page méthodologie. Le journal garde les notes datées. Questions sur un calcul : contact@astradestiny.com.',
+  'home.guide.journal': 'Extraits du journal',
   'home.moreTools': 'Explorer plus d\'outils',
 
   // ─── Fonctionnalités de la page d'accueil ───
@@ -615,7 +621,7 @@ export const fr: Record<TranslationKey, string> = {
   'seo.choghadiya.heading': 'Qu\'est-ce que le Choghadiya ?',
 
   // ─── Textes SEO Intro ───
-  'seo.kundli.text': 'Véritable miroir céleste de votre destinée, le thème astral védique (Kundli ou Janam Patrika) immortalise la configuration exacte du ciel à la minute précise de votre naissance. Il dévoile la répartition harmonieuse du Soleil, de la Lune et des planètes à travers les douze signes du zodiaque sidéral et les douze maisons de l\'existence. En astrologie védique (Jyotish, la science sacrée de la lumière), cette carte fondamentale éclaire votre dharma, révèle vos talents innés, balise vos grandes étapes de vie et guide vos choix d\'orientation et d\'union. Astra calcule chaque position grâce aux éphémérides de haute précision NASA JPL DE avec la correction sidérale Lahiri (Chitrapaksha).',
+  'seo.kundli.text': 'Véritable miroir céleste de votre destinée, le thème astral védique (Kundli ou Janam Patrika) immortalise la configuration exacte du ciel à la minute précise de votre naissance. Il dévoile la répartition harmonieuse du Soleil, de la Lune et des planètes à travers les douze signes du zodiaque sidéral et les douze maisons de l\'existence. En astrologie védique (Jyotish, la science sacrée de la lumière), cette carte fondamentale éclaire votre dharma, révèle vos talents innés, balise vos grandes étapes de vie et guide vos choix d\'orientation et d\'union. Astra calcule chaque position avec astronomy-engine (VSOP87 / modèles lunaires modernes) et la correction sidérale Lahiri (Chitrapaksha).',
   'seo.divisional.text': 'Les cartes divisionnelles (Vargas) constituent les microscopes de l\'astrologie védique, telles qu\'enseignées par le sage Parashara dans le BPHS. Chaque division affine l\'analyse d\'une dimension particulière de l\'existence : le Navamsha (D9) sonde l\'intimité du mariage, la force spirituelle et le dharma secret ; le Dashamsha (D10) met en lumière l\'envergure sociale, le statut public et la vocation professionnelle ; le Dwadashamsha (D12) révèle le karma parental et la lignée ancestrale.',
   'seo.yogas.text': 'Les Yogas sont des alliances planétaires royales qui confèrent de singulières bénédictions ou élèvent le destin : un Raja Yoga annonce prestige et autorité naturelle, tandis qu\'un Dhana Yoga promet aisance matérielle et prospérité durable. À l\'inverse, les Doshas signalent des nœuds karmiques à dénouer avec sagesse — le Manglik Dosha invite à la vigilance affective, tandis que le Kaal Sarp Dosha appelle persévérance et discipline face aux obstacles récurrents. Astra analyse avec rigueur plus de 60 combinaisons classiques.',
   'seo.remedies.text': 'Loin du fatalisme, l\'astrologie védique est une science thérapeutique qui propose des remèdes séculaires (Upayas) pour pacifier les tensions célestes et éveiller les potentiels endormis. Pierres précieuses énergétiques, Beej Mantras sacrés, perles de Rudraksha bienfaisantes, actes de générosité désintéressée (Daan) et jeûnes rythmés par les planètes composent une véritable ordonnance spirituelle personnalisée.',
@@ -639,14 +645,14 @@ export const fr: Record<TranslationKey, string> = {
   'seo.matrixHealth.text': 'La carte de santé de la Matrice du Destin relie les fréquences numériques de votre naissance aux sept chakras majeurs, identifiant les centres d\'énergie en pleine vitalité et ceux réclamant apaisement et réalignement conscient.',
   'seo.matrixTimeline.text': 'La chronologie énergétique de la Matrice du Destin retrace l\'éveil progressif des Arcanes Majeurs d\'année en année, révélant les cycles de métamorphose, les tournants majeurs et les périodes propices aux grandes réalisations.',
   'seo.matrixCompat.text': 'La synastrie de la Matrice du Destin superpose deux octagrammes individuels pour sonder leur résonance énergétique, mettant en lumière les points d\'entente spontanée, les complémentarités fécondes et les défis d\'évolution du couple.',
-  'seo.sadeSati.text': 'Le Sade Sati désigne le transit de Saturne s\'étendant sur sept ans et demi à travers les maisons 12, 1 et 2 par rapport à votre signe lunaire natal. Traversant trois étapes — la phase préparatoire d\'introversion, le zénith émotionnel et la stabilisation matérielle —, il forge la solidité de votre âme. Astra suit ce transit en temps réel d\'après les calculs de la NASA.',
+  'seo.sadeSati.text': 'Le Sade Sati désigne le transit de Saturne s\'étendant sur sept ans et demi à travers les maisons 12, 1 et 2 par rapport à votre signe lunaire natal. Traversant trois étapes — la phase préparatoire d\'introversion, le zénith émotionnel et la stabilisation matérielle —, il forge la solidité de votre âme. Astra suit ce transit en temps réel via astronomy-engine (VSOP87).',
   'seo.choghadiya.text': 'Le Choghadiya est une division du temps védique qui partitionne le jour et la nuit en huit fenêtres énergétiques d\'environ une heure et demie chacune, gouvernées successivement par les planètes. Les périodes Amrit (nectar), Shubh (faste) et Labh (gain) sont hautement favorables, tandis que Rog, Kaal et Udveg invitent à différer les décisions capitales.',
 
   // ─── FAQ Questions et réponses ───
   'faq.kundli.q1': 'Qu\'est-ce qu\'un Kundli (thème de naissance védique) ?',
   'faq.kundli.a1': 'Le Kundli est la carte céleste sidérale dressée pour la minute et les coordonnées géographiques exactes de votre naissance. Il cartographie les douze signes et les douze maisons astrologiques, constituant le socle indispensable de toute lecture de destinée en astrologie védique.',
   'faq.kundli.q2': 'Quelle est la précision astronomique de vos calculs ?',
-  'faq.kundli.a2': 'Astra intègre directement les éphémérides de haute précision NASA JPL DE avec l\'Ayanamsa Lahiri (Chitrapaksha), garantissant une précision sub-arc-seconde rigoureusement conforme aux normes de l\'Almanach Astronomique Indien.',
+  'faq.kundli.a2': 'Astra utilise astronomy-engine (VSOP87 / modèles lunaires modernes) et l\'Ayanamsa Lahiri (Chitrapaksha). Pipeline complet sur /methodology.',
   'faq.kundli.q3': 'Quelles données sont requises pour monter son thème astral ?',
   'faq.kundli.a3': 'Votre date de naissance, votre heure exacte (la minute près est capitale pour déterminer l\'Ascendant / Lagna) ainsi que votre ville de naissance.',
   'faq.kundli.q4': 'En quoi le thème védique diffère-t-il de l\'horoscope occidental ?',
@@ -716,7 +722,15 @@ export const fr: Record<TranslationKey, string> = {
   'footer.popularTools': 'Outils populaires',
   'footer.moreTools': 'Plus d\'outils',
   'footer.analysis': 'Analyse',
-  'footer.about': 'À propos',
+  'footer.about': 'À propos d\'AstraDestiny',
+  'footer.guides': 'Guides',
+  'footer.methodology': 'Méthode de calcul',
+  'footer.contact': 'Contact',
+  'footer.privacyPolicy': 'Politique de confidentialité',
+  'footer.terms': 'Conditions générales',
+  'footer.disclaimer': 'Avertissement astrologique',
+  'footer.editorialPolicy': 'Politique éditoriale',
+  'footer.editorialTeam': 'Équipe éditoriale',
   'footer.freeKundli': 'Thème natal gratuit',
   'footer.kundliMilan': 'Synastrie védique',
   'footer.dailyPanchang': 'Panchang quotidien',
@@ -740,9 +754,9 @@ export const fr: Record<TranslationKey, string> = {
 
   // ─── Page Comment ça marche ───
   'hiw.title': 'Comment fonctionne Astra',
-  'hiw.subtitle': 'Précision astronomique NASA, règles védiques classiques et confidentialité totale — tout dans votre navigateur.',
+  'hiw.subtitle': 'Une pile astronomique documentée, règles védiques classiques et confidentialité totale — tout dans votre navigateur.',
   'hiw.astronomy.title': 'Précision astronomique',
-  'hiw.astronomy.p1': 'Astra utilise la bibliothèque astronomy-engine adossée aux données d\'éphéméride NASA JPL DE pour le calcul des positions planétaires. Cela fournit une précision sub-arc-seconde pour toutes les longitudes, latitudes et vitesses planétaires.',
+  'hiw.astronomy.p1': 'Astra utilise une seule bibliothèque — astronomy-engine (VSOP87 et modèles lunaires modernes). Pas de Swiss Ephemeris ni de fichiers binaires DE440. Détails sur la page Methodology.',
   'hiw.astronomy.p2': 'Contrairement à de nombreux générateurs de thèmes en ligne qui utilisent des approximations polynomiales simplifiées, Astra calcule les vraies positions héliocentriques et les convertit en coordonnées écliptiques géocentriques, en tenant compte de l\'aberration, de la nutation et des corrections de temps-lumière.',
   'hiw.ayanamsa.title': 'Corrections sidérales (Ayanamsa)',
   'hiw.ayanamsa.p1': 'L\'astrologie védique utilise le zodiaque sidéral, qui tient compte de la précession des équinoxes. Astra supporte trois systèmes d\'Ayanamsa :',
@@ -762,9 +776,9 @@ export const fr: Record<TranslationKey, string> = {
   'hiw.houses.p1': 'Astra supporte plusieurs systèmes de maisons :',
   'hiw.houses.whole': 'Maisons en signes entiers (Par défaut) — Système védique traditionnel où chaque signe équivaut à une maison.',
   'hiw.houses.sripati': 'Sripati (Bhava Chalit) — Variation védique de maisons égales avec points médians et cuspides à partir du MC.',
-  'hiw.houses.placidus': 'Placidus (Système KP) — Tailles de maisons inégales utilisées dans le Krishnamurti Paddhati.',
-  'hiw.tools.title': '205 fonctions de calcul',
-  'hiw.tools.p1': 'Astra implémente 205 fonctions de calcul distinctes couvrant 17 domaines d\'astrologie védique, chacune testée par rapport aux thèmes de référence de logiciels établis.',
+  'hiw.houses.placidus': 'Module KP — Ayanamsa KP avec seigneurs signe/étoile/sub depuis la longitude sidérale. Cuspides Placidus non implémentées.',
+  'hiw.tools.title': '294 algorithmes Jyotish',
+  'hiw.tools.p1': 'Astra implémente 294 algorithmes Jyotish dans 17 domaines d\'astrologie védique, proposés via 46 calculateurs gratuits. Les routines principales sont confrontées aux thèmes de référence de logiciels établis.',
   'hiw.cta.methodology': 'Des questions sur notre méthodologie de calcul ? Consultez l\'inventaire complet des outils.',
   'hiw.cta.generateKundli': 'Générer votre thème natal',
   'hiw.cta.viewInventory': 'Voir l\'inventaire complet →',
@@ -900,7 +914,7 @@ export const fr: Record<TranslationKey, string> = {
 
   // ─── Pied de page du rapport ───
   'rpt.footerBrand': '✦ Astra — Astrologie védique par GoEasyTools',
-  'rpt.footerAlgo': '294 algorithmes conformes au BPHS · Éphéméride NASA JPL DE440 · Ayanamsa Lahiri',
+  'rpt.footerAlgo': '294 algorithmes conformes au BPHS · astronomy-engine (VSOP87) · Ayanamsa Lahiri',
   'rpt.footerGenerated': 'Rapport généré le {date} — à des fins éducatives et de guidance spirituelle uniquement.',
 
   // ─── Outil Kaal Sarp Dosha ───
@@ -989,14 +1003,14 @@ export const fr: Record<TranslationKey, string> = {
 
   // ─── Répertoire des outils ───
   'tools.title': 'Calculateurs et outils d\'astrologie védique gratuits',
-  'tools.subtitle': '294 algorithmes Jyotish spécialisés répartis en 29 calculateurs — chacun gratuit, instantané et confidentiel. Choisissez un outil ci-dessous ou commencez par votre thème natal.',
+  'tools.subtitle': '294 algorithmes Jyotish spécialisés répartis en 46 calculateurs — chacun gratuit, instantané et confidentiel. Choisissez un outil ci-dessous ou commencez par votre thème natal.',
   'tools.guide': 'Quel outil devrais-je utiliser ?',
   'tools.guide.kundli': 'Nouveau en astrologie ? Commencez par le thème natal pour générer votre carte du ciel.',
   'tools.guide.compat': 'Compatibilité conjugale ? Utilisez la synastrie védique pour le matching Ashtakoota 36 points.',
   'tools.guide.transits': 'Que se passe-t-il maintenant ? Consultez les transits et le Sade Sati pour les effets planétaires actuels.',
   'tools.guide.timing': 'Moment propice ? Utilisez le Panchang, le Muhurta ou le Choghadiya pour le timing électif.',
   'tools.about.heading': 'À propos de ces outils d\'astrologie',
-  'tools.about.text': 'Chaque calculateur d\'Astra Destiny utilise l\'éphéméride NASA JPL DE440 pour la précision astronomique et suit les textes classiques du Jyotish (BPHS, Uttara Kalamrita, Jaimini Sutras) pour les règles astrologiques. Tous les calculs s\'exécutent entièrement dans votre navigateur — vos données de naissance ne quittent jamais votre appareil.',
+  'tools.about.text': 'Chaque calculateur d\'Astra Destiny utilise astronomy-engine (VSOP87 / modèles lunaires modernes) et les textes classiques du Jyotish (BPHS, Uttara Kalamrita, Jaimini Sutras) — pas Swiss Ephemeris. Tous les calculs s\'exécutent dans votre navigateur.',
 
   'print.brandName': 'Astra Destiny',
   'print.vedicReport': 'Rapport d\'astrologie védique',
@@ -1040,7 +1054,7 @@ export const fr: Record<TranslationKey, string> = {
   'horoscope.intensity': 'Intensité',
   'horoscope.allSigns': 'Les 12 Signes',
   'seo.horoscope.heading': 'Horoscope du Jour Gratuit — Les 12 Signes du Zodiaque',
-  'seo.horoscope.text': 'Consultez votre horoscope du jour gratuit basé sur les transits lunaires védiques. Prévisions carrière, amour, santé et chiffres porte-bonheur pour les 12 signes. Mis à jour quotidiennement.',
+  'seo.horoscope.text': 'Cet horoscope du jour (rashifal) est une lecture de transit par signe lunaire, pas la prédiction du thème natal complet. Choisissez le rashi de votre Lune de naissance (ou le Soleil si vous ne le savez pas — ce ne sont pas les mêmes). Carrière, amour, santé et ton de la journée viennent des planètes en transit dans ce signe et des maisons comptées depuis lui, avec longitudes Lahiri du jour.\n\nLa note quotidienne est un bulletin météo. Elle n’annule pas mahadasha, Sade Sati ou dosha natal. Si le jour ici et la dasha que vous vivez divergent, croyez la dasha. Les douze signes partagent l’éphéméride astronomy-engine du panchang. Avec une heure de naissance, générez le thème astral.',
   'hora.title': 'Hora Planétaire Aujourd\'hui',
   'hora.subtitle': 'Heures planétaires du jour — trouvez le meilleur moment pour chaque activité',
   'hora.currentHora': 'Hora Actuelle',
@@ -1094,4 +1108,24 @@ export const fr: Record<TranslationKey, string> = {
   'seo.arudha-pada.text': 'Les Arudha Padas sont des points de référence Jaimini montrant comment chaque maison se manifeste dans le monde extérieur — la perception publique de chaque domaine de vie.',
   'seo.varshphal.heading': 'Qu\'est-ce que le Varshphal ?',
   'seo.varshphal.text': 'Le Varshphal est l\'horoscope annuel védique basé sur le Retour Solaire — le moment exact où le Soleil revient à sa position natale chaque année.',
+  'seo.western.lilith.heading': 'What is Black Moon Lilith?',
+  'seo.western.lilith.text': 'Black Moon Lilith is the lunar apogee — a sensitive point, not a planet. Use this calculator to find its sign and degree from your birth data.',
+  'seo.western.chiron.heading': 'What is Chiron in Astrology?',
+  'seo.western.chiron.text': 'Chiron is the Wounded Healer asteroid. This calculator places Chiron by sign from your birth chart so you can study the wound/gift theme.',
+  'seo.western.saturnReturn.heading': 'What is Saturn Return?',
+  'seo.western.saturnReturn.text': 'Saturn Return is when transiting Saturn revisits its natal degree about every 29.5 years. This tool estimates the dates of your returns.',
+  'seo.western.northNode.heading': 'What is the North Node?',
+  'seo.western.northNode.text': 'The North Node marks the lunar node of growth and direction. This calculator finds your North Node sign from the birth chart.',
+  'seo.western.synastry.heading': 'What is Synastry?',
+  'seo.western.synastry.text': 'Synastry compares two charts for relationship dynamics. Use it beside (not instead of) honest conversation and shared timing.',
+  'seo.numerology.hub.heading': 'What is Numerology?',
+  'seo.numerology.hub.text': 'Pythagorean numerology reduces birth dates and names to core numbers. This hub builds Life Path, Destiny, Personal Year, and Lo Shu together.',
+  'seo.numerology.lifePath.heading': 'What is Your Life Path Number?',
+  'seo.numerology.lifePath.text': 'Life Path is calculated from your full birth date and is the core purpose number in Western Pythagorean practice.',
+  'seo.numerology.destiny.heading': 'What is Your Destiny Number?',
+  'seo.numerology.destiny.text': 'Destiny (Expression) Number comes from the letters of your full birth name and describes talents and style of delivery.',
+  'seo.numerology.personalYear.heading': 'What is Your Personal Year Number?',
+  'seo.numerology.personalYear.text': 'Personal Year places you in a 1–9 yearly cycle from birth month, birth day, and the calendar year.',
+  'seo.numerology.loShu.heading': 'What is the Lo Shu Grid?',
+  'seo.numerology.loShu.text': 'The Lo Shu Grid maps birth-date digits onto a 3×3 magic square to highlight missing and repeated numbers.',
 } as const;

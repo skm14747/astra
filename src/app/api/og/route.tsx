@@ -109,7 +109,7 @@ export async function GET(request: NextRequest) {
             display: 'flex',
           }}
         >
-          Free • NASA-Precision • Private
+          Free • astronomy-engine • Private
         </div>
 
         {/* Brand */}

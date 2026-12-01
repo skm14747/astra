@@ -3,6 +3,8 @@ import { useState, useMemo } from 'react';
 import { calculateNumerologyProfile } from '@/lib/numerology/core';
 import { getLifePathMeaning, getPersonalYearMeaning, LO_SHU_MISSING } from '@/lib/numerology/interpretations';
 import { NUMEROLOGY_SEO } from './seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 export default function NumerologyHubPage() {
@@ -162,10 +164,8 @@ export default function NumerologyHubPage() {
       )}
 
       {/* SEO Intro & Related Tools */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{NUMEROLOGY_SEO.hub.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{NUMEROLOGY_SEO.hub.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.numerology.hub.heading" textKey="seo.numerology.hub.text" fallbackHeading={NUMEROLOGY_SEO.hub.seoIntro.heading} fallbackText={NUMEROLOGY_SEO.hub.seoIntro.text} />
+      {NUMEROLOGY_SEO.hub.faqs && <ToolFaqs faqs={NUMEROLOGY_SEO.hub.faqs} />}
 
       {NUMEROLOGY_SEO.hub.relatedTools && (
         <div className="flex flex-wrap gap-2">

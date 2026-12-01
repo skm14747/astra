@@ -4,6 +4,8 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { getChiron } from '@/lib/astronomy/asteroids';
 import { WESTERN_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 const CHIRON_IN_SIGNS: Record<string, { wound: string; gift: string }> = {
@@ -28,10 +30,8 @@ export default function ChironPage() {
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🏥" title="Chiron Calculator" description="Enter your birth details to find your Chiron sign." />
-      <div className="mt-8 space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO.chiron.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO.chiron.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.chiron.heading" textKey="seo.western.chiron.text" fallbackHeading={WESTERN_SEO.chiron.seoIntro.heading} fallbackText={WESTERN_SEO.chiron.seoIntro.text} />
+      {WESTERN_SEO.chiron.faqs && <ToolFaqs faqs={WESTERN_SEO.chiron.faqs} />}
     </div>
   );
 
@@ -64,10 +64,8 @@ export default function ChironPage() {
         </div>
       )}
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO.chiron.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO.chiron.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.chiron.heading" textKey="seo.western.chiron.text" fallbackHeading={WESTERN_SEO.chiron.seoIntro.heading} fallbackText={WESTERN_SEO.chiron.seoIntro.text} />
+      {WESTERN_SEO.chiron.faqs && <ToolFaqs faqs={WESTERN_SEO.chiron.faqs} />}
       {WESTERN_SEO.chiron.relatedTools && (
         <div className="flex flex-wrap gap-2">
           {WESTERN_SEO.chiron.relatedTools.map(t => (

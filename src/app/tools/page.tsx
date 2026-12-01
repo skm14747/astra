@@ -54,6 +54,7 @@ const TOOL_CATEGORIES: ToolCategory[] = [
       { href: '/vedic/panchang', nameKey: 'feat.panchang', descKey: 'feat.panchang.desc', icon: '📅' },
       { href: '/vedic/muhurta', nameKey: 'muhurta.title', descKey: 'muhurta.subtitle', icon: '🕐' },
       { href: '/vedic/choghadiya', nameKey: 'choghadiya.title', descKey: 'choghadiya.subtitle', icon: '⏱' },
+      { href: '/vedic/hora', nameKey: 'hora.title', descKey: 'hora.subtitle', icon: '☉' },
     ],
   },
   {

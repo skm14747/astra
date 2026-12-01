@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Astra — Vedic Astrology Calculator',
     short_name: 'Astra',
     description:
-      'Free Vedic astrology calculator with Kundli, Dasha timelines, Yogas, compatibility matching, and 200+ Jyotish tools.',
+      'Free Vedic astrology calculator with Kundli, Dasha timelines, Yogas, compatibility matching, and 294 Jyotish algorithms across 46 calculators.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0a1a',

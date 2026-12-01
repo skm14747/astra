@@ -1,23 +1,15 @@
 import type { Metadata } from 'next';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
+import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Terms of Service for Astra Destiny — usage terms for our free Vedic astrology calculator platform.',
-  alternates: {
-    canonical: '/terms/',
-    languages: {
-      'en': '/terms/',
-      'hi': '/hi/terms/',
-      'ne': '/ne/terms/',
-      'pt': '/pt/terms/',
-      'es': '/es/terms/',
-      'ja': '/ja/terms/',
-      'fr': '/fr/terms/',
-      'x-default': '/terms/',
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return englishOnlyPageMetadata({
+    title: "Terms of Service",
+    description: "Terms of Service for Astra Destiny — usage terms for our free Vedic astrology calculator platform.",
+    path: "/terms/",
+  });
+}
 
 export default function TermsPage() {
   return (
@@ -26,6 +18,7 @@ export default function TermsPage() {
 
       <header>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">Terms of Service</h1>
+        <p className="text-zinc-400 mt-2">Terms and Conditions for using Astra Destiny.</p>
         <p className="text-zinc-500 mt-2 text-sm">Last updated: November 15, 2026</p>
       </header>
 
@@ -39,7 +32,7 @@ export default function TermsPage() {
         <h2>Service Description</h2>
         <p>
           Astra Destiny provides free, browser-based Vedic astrology calculation tools. These tools perform
-          astronomical and astrological computations using established Jyotish methodologies and NASA JPL
+          astronomical and astrological computations using established Jyotish methodologies and astronomy-engine
           ephemeris data. The service is provided &quot;as is&quot; and &quot;as available.&quot;
         </p>
 
@@ -59,10 +52,11 @@ export default function TermsPage() {
 
         <h2>Accuracy</h2>
         <p>
-          While we use NASA JPL DE-series ephemeris for planetary calculations and follow BPHS (Brihat Parashara
-          Hora Shastra) rules for astrological interpretations, we do not guarantee the accuracy, completeness,
-          or reliability of any calculation or interpretation. Different astrology software may produce slightly
-          different results due to variations in ayanamsa values, house systems, and algorithmic implementations.
+          While we use the astronomy-engine library (VSOP87 / modern lunar models) for planetary calculations and
+          follow BPHS (Brihat Parashara Hora Shastra) rules for astrological interpretations, we do not guarantee
+          the accuracy, completeness, or reliability of any calculation or interpretation. Different astrology
+          software may produce slightly different results due to variations in ephemeris models, ayanamsa values,
+          house systems, and algorithmic implementations. See our Methodology page for the documented pipeline.
         </p>
 
         <h2>User Responsibilities</h2>
@@ -96,6 +90,13 @@ export default function TermsPage() {
         <p>
           These terms are governed by the laws of India. Any disputes shall be resolved in the courts of
           New Delhi, India.
+        </p>
+
+        <h2>Contact, Disputes, and Content Standards</h2>
+        <p>
+          For disputes, calculation errors, or questions about these Terms and Conditions, please reach us through
+          our <LocaleLink href="/contact">contact</LocaleLink> page. Standards for educational and journal content
+          are set out in our <LocaleLink href="/editorial-policy">editorial policy</LocaleLink>.
         </p>
       </div>
     </article>

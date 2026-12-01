@@ -8,7 +8,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 export const metadata: Metadata = {
   title: 'Today\'s Rashifal (राशिफल) — Free Daily Horoscope for All 12 Signs',
   description:
-    'Get your free daily rashifal (राशिफल) based on Vedic Moon sign transits. Daily horoscope for Aries to Pisces — career, love, health & lucky numbers. Updated daily with NASA-precision lunar positions.',
+    'Get your free daily rashifal (राशिफल) based on Vedic Moon sign transits. Daily horoscope for Aries to Pisces — career, love, health & lucky numbers. Updated daily with astronomy-engine lunar positions.',
   keywords: [
     'rashifal', 'daily rashifal', 'today rashifal', 'आज का राशिफल',
     'horoscope today', 'daily horoscope', 'today horoscope',
@@ -48,7 +48,7 @@ const faqs = [
   { question: 'What is Rashifal?', answer: 'Rashifal (राशिफल) means "zodiac prediction" in Hindi. It is a daily horoscope based on the Moon\'s transit through the 12 zodiac signs (rashis) in Vedic astrology. Unlike Western horoscopes that use the Sun sign, Vedic rashifal uses your Moon sign (Chandra Rashi) for predictions.' },
   { question: 'How is daily rashifal calculated?', answer: 'Daily rashifal is based on the Moon\'s current sidereal position and its transit through each rashi (zodiac sign). The Moon changes signs approximately every 2.25 days. The house position of the transiting Moon from your birth Moon sign determines the predictions for career, love, and health.' },
   { question: 'Should I check rashifal by Moon sign or Sun sign?', answer: 'In Vedic astrology (Jyotish), always check rashifal by your Moon sign (Chandra Rashi), not Sun sign. The Moon sign is determined by the Moon\'s sidereal position at birth. If you don\'t know your Moon sign, use our free Kundli calculator to find it.' },
-  { question: 'How often is this rashifal updated?', answer: 'This rashifal is generated based on real-time astronomical positions of the Moon using NASA-precision ephemeris. Predictions update automatically each day based on the Moon\'s transit through the sidereal zodiac.' },
+  { question: 'How often is this rashifal updated?', answer: 'This rashifal is generated based on real-time astronomical positions of the Moon using astronomy-engine. Predictions update automatically each day based on the Moon\'s transit through the sidereal zodiac.' },
 ];
 
 const howTo = {

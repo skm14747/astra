@@ -8,7 +8,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 export const metadata: Metadata = {
   title: 'राशिफल (Rashifal) — आज का राशिफल | Daily Rashifal for All 12 Rashis',
   description:
-    'आज का राशिफल (Today\'s Rashifal) — मेष से मीन तक सभी 12 राशियों का दैनिक राशिफल। करियर, प्रेम, स्वास्थ्य और शुभ अंक। NASA-precision चंद्र गोचर पर आधारित।',
+    'आज का राशिफल (Today\'s Rashifal) — मेष से मीन तक सभी 12 राशियों का दैनिक राशिफल। करियर, प्रेम, स्वास्थ्य और शुभ अंक। astronomy-engine चंद्र गोचर पर आधारित।',
   keywords: [
     'rashifal', 'राशिफल', 'आज का राशिफल', 'aaj ka rashifal',
     'daily rashifal', 'dainik rashifal', 'दैनिक राशिफल',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const faqs = [
   { question: 'राशिफल क्या है?', answer: 'राशिफल (Rashifal) का अर्थ है राशि का फल — चंद्र राशि के गोचर के आधार पर दैनिक भविष्यवाणी। यह वैदिक ज्योतिष में चंद्रमा की स्थिति पर आधारित होता है।' },
   { question: 'राशिफल चंद्र राशि से देखें या सूर्य राशि से?', answer: 'वैदिक ज्योतिष में राशिफल हमेशा चंद्र राशि (Chandra Rashi) से देखा जाता है। अपनी चंद्र राशि जानने के लिए हमारा मुफ्त कुंडली कैलकुलेटर उपयोग करें।' },
-  { question: 'यह राशिफल कितना सटीक है?', answer: 'यह राशिफल NASA JPL DE-series एफेमेरिस और लाहिरी अयनांश पर आधारित चंद्र गोचर स्थिति का उपयोग करता है। गणना भारतीय खगोलीय एफेमेरिस मानक से मेल खाती है।' },
+  { question: 'यह राशिफल कितना सटीक है?', answer: 'यह राशिफल astronomy-engine (VSOP87 / आधुनिक चंद्र मॉडल) और लाहिरी अयनांश पर आधारित चंद्र गोचर स्थिति का उपयोग करता है। पूरी पाइपलाइन /methodology पर है।' },
 ];
 
 export default function Layout({ children }: { children: React.ReactNode }) {

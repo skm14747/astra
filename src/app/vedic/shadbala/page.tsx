@@ -7,6 +7,7 @@ import type { GrahaPlanet, Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -23,6 +24,7 @@ export default function ShadbalaPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="⚖" title={t('shadbala.title')} description={t('empty.shadbala')} />
       <SeoIntro headingKey="seo.shadbala.heading" textKey="seo.shadbala.text" />
+      {VEDIC_SEO.shadbala.faqs && <ToolFaqs faqs={VEDIC_SEO.shadbala.faqs} />}
       {VEDIC_SEO.shadbala.relatedTools && <RelatedTools tools={VEDIC_SEO.shadbala.relatedTools} />}
     </div>
   );
@@ -150,6 +152,10 @@ export default function ShadbalaPage() {
           ))}
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.shadbala.heading" textKey="seo.shadbala.text" />
+      {VEDIC_SEO.shadbala.faqs && <ToolFaqs faqs={VEDIC_SEO.shadbala.faqs} />}
+      {VEDIC_SEO.shadbala.relatedTools && <RelatedTools tools={VEDIC_SEO.shadbala.relatedTools} />}
     </div>
   );
 }

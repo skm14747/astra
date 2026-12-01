@@ -4,6 +4,8 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { getMeanLilith } from '@/lib/astronomy/asteroids';
 import { WESTERN_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 const LILITH_IN_SIGNS: Record<string, string> = {
@@ -33,10 +35,8 @@ export default function LilithPage() {
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🌑" title="Black Moon Lilith Calculator" description="Enter your birth details to find your Lilith sign." />
-      <div className="mt-8 space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO.lilith.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO.lilith.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.lilith.heading" textKey="seo.western.lilith.text" fallbackHeading={WESTERN_SEO.lilith.seoIntro.heading} fallbackText={WESTERN_SEO.lilith.seoIntro.text} />
+      {WESTERN_SEO.lilith.faqs && <ToolFaqs faqs={WESTERN_SEO.lilith.faqs} />}
       {WESTERN_SEO.lilith.relatedTools && (
         <div className="flex flex-wrap gap-2 mt-6">
           {WESTERN_SEO.lilith.relatedTools.map(t => (
@@ -71,10 +71,8 @@ export default function LilithPage() {
         <p className="text-zinc-300 text-sm leading-relaxed">{interp}</p>
       </div>
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO.lilith.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO.lilith.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.lilith.heading" textKey="seo.western.lilith.text" fallbackHeading={WESTERN_SEO.lilith.seoIntro.heading} fallbackText={WESTERN_SEO.lilith.seoIntro.text} />
+      {WESTERN_SEO.lilith.faqs && <ToolFaqs faqs={WESTERN_SEO.lilith.faqs} />}
 
       {WESTERN_SEO.lilith.relatedTools && (
         <div className="flex flex-wrap gap-2">

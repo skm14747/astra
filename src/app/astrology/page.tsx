@@ -2,15 +2,30 @@ import type { Metadata } from 'next';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-export const metadata: Metadata = {
-  title: 'Astrology Guides & Planet in House Meanings | Astra Destiny',
-  description: 'Explore all 108 planet-in-house interpretations in Vedic astrology, along with comprehensive guides to relationship compatibility, marriage timing, and synastry.',
-  keywords: ['astrology guides', 'planet in house', 'vedic astrology interpretations', 'planet in houses meaning', 'astrology articles'],
-  alternates: { canonical: `${BASE_URL}/astrology/` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Hub body is English-hardcoded — index English only.
+  const locale = await getRequestLocale();
+  const canonical = `${BASE_URL}/astrology/`;
+  return {
+    title: 'Astrology Guides & Planet in House Meanings | Astra Destiny',
+    description: 'Explore all 108 planet-in-house interpretations in Vedic astrology, along with comprehensive guides to relationship compatibility, marriage timing, and synastry.',
+    keywords: ['astrology guides', 'planet in house', 'vedic astrology interpretations', 'planet in houses meaning', 'astrology articles'],
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    alternates: {
+      canonical,
+      languages: {
+        en: canonical,
+        'x-default': canonical,
+      },
+    },
+  };
+}
 
 const PLANETS = [
   { id: 'sun', name: 'Sun (Surya)', icon: '☀️', desc: 'Soul, authority, leadership, father, vitality' },
@@ -120,11 +135,40 @@ export default function AstrologyHubPage() {
         </div>
       </section>
 
+      {/* Key tools & trust pages */}
+      <section className="space-y-4">
+        <h2 className="font-display text-xl font-semibold text-zinc-100">Calculators &amp; Sources</h2>
+        <p className="text-sm text-zinc-400 max-w-3xl">
+          Interpretations here pair with the same Lahiri / browser-side engines used site-wide. Start with a chart,
+          then read how we calculate and edit content.
+        </p>
+        <div className="flex flex-wrap gap-3 text-sm">
+          <LocaleLink href="/vedic/kundli" className="text-violet-400 hover:text-violet-300 transition-colors">
+            Kundli calculator
+          </LocaleLink>
+          <LocaleLink href="/vedic/nakshatra" className="text-violet-400 hover:text-violet-300 transition-colors">
+            Nakshatra finder
+          </LocaleLink>
+          <LocaleLink href="/vedic/dashas" className="text-violet-400 hover:text-violet-300 transition-colors">
+            Dasha timeline
+          </LocaleLink>
+          <LocaleLink href="/vedic/compatibility" className="text-violet-400 hover:text-violet-300 transition-colors">
+            Kundli Milan
+          </LocaleLink>
+          <LocaleLink href="/methodology" className="text-zinc-400 hover:text-zinc-300 transition-colors">
+            Methodology
+          </LocaleLink>
+          <LocaleLink href="/editorial-policy" className="text-zinc-400 hover:text-zinc-300 transition-colors">
+            Editorial policy
+          </LocaleLink>
+        </div>
+      </section>
+
       {/* CTA to Kundli */}
       <section className="glass-card rounded-2xl p-8 text-center space-y-4">
         <h2 className="font-display text-2xl font-bold text-white">Find Your Exact Planet Placements</h2>
         <p className="text-zinc-400 text-sm max-w-xl mx-auto">
-          Calculate your accurate Vedic Janam Kundli to discover which houses your planets occupy, complete with degrees, nakshatras, and dasha timelines.
+          Calculate your Vedic Janam Kundli to discover which houses your planets occupy, complete with degrees, nakshatras, and dasha timelines.
         </p>
         <div>
           <LocaleLink

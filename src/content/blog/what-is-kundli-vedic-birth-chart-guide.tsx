@@ -78,8 +78,8 @@ export default function Article() {
 
       <h2>Generate Your Free Kundli</h2>
       <p>
-        <Link href="/vedic/kundli">Astra&apos;s Kundli calculator</Link> uses NASA JPL DE-series ephemeris for sub-arc-second
-        planetary precision. All calculations run entirely in your browser — no data is sent to any server. Enter your
+        <Link href="/vedic/kundli">Astra&apos;s Kundli calculator</Link> uses astronomy-engine (VSOP87 / modern lunar models) with Lahiri ayanamsa for
+        planetary positions. All calculations run entirely in your browser — no data is sent to any server. Enter your
         birth details and explore your complete Vedic birth chart instantly.
       </p>
     </>

@@ -19,6 +19,7 @@
     "@grahan/vedic": "^1.0.1",
     "@ishubhamx/panchangam-js": "^3.0.0",
     "@prisri/jyotish": "^1.1.15",
+    "astronomy-engine": "^2.1.19",
     "cmdk": "^1.1.1",
     "destiny-matrix-core": "^0.1.1",
     "framer-motion": "^14.14.0",

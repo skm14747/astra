@@ -8,6 +8,9 @@ import { useLocalizedArcana } from '@/lib/matrix/arcana-i18n';
 import { getChakraName } from '@/lib/vedic/domain-i18n';
 import type { Lang } from '@/lib/vedic/types';
 import { useT } from '@/lib/i18n';
+import SeoIntro from '@/components/seo/SeoIntro';
+import RelatedTools from '@/components/seo/RelatedTools';
+import { MATRIX_SEO } from '../seo';
 
 export default function MatrixHealthPage() {
   const { activeProfile } = useProfile();
@@ -25,6 +28,8 @@ export default function MatrixHealthPage() {
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🧘" title={t('matrixHealth.title')} description={t('empty.matrixHealth')} />
+      <SeoIntro headingKey="seo.matrixHealth.heading" textKey="seo.matrixHealth.text" />
+      {MATRIX_SEO.health.relatedTools && <RelatedTools tools={MATRIX_SEO.health.relatedTools} />}
     </div>
   );
 
@@ -112,6 +117,8 @@ export default function MatrixHealthPage() {
           </table>
         </div>
       </div>
+      <SeoIntro headingKey="seo.matrixHealth.heading" textKey="seo.matrixHealth.text" />
+      {MATRIX_SEO.health.relatedTools && <RelatedTools tools={MATRIX_SEO.health.relatedTools} />}
     </div>
   );
 }

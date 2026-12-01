@@ -5,6 +5,7 @@ import { getAllNadiPoints, calculateNadiAmsha } from '@/lib/vedic/nadi';
 import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -17,6 +18,7 @@ export default function NadiPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🔱" title={t('nadi.title')} description={t('empty.nadi')} />
       <SeoIntro headingKey="seo.nadi.heading" textKey="seo.nadi.text" />
+      {VEDIC_SEO.nadi.faqs && <ToolFaqs faqs={VEDIC_SEO.nadi.faqs} />}
       {VEDIC_SEO.nadi.relatedTools && <RelatedTools tools={VEDIC_SEO.nadi.relatedTools} />}
     </div>
   );
@@ -60,6 +62,10 @@ export default function NadiPage() {
           </div>
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.nadi.heading" textKey="seo.nadi.text" />
+      {VEDIC_SEO.nadi.faqs && <ToolFaqs faqs={VEDIC_SEO.nadi.faqs} />}
+      {VEDIC_SEO.nadi.relatedTools && <RelatedTools tools={VEDIC_SEO.nadi.relatedTools} />}
     </div>
   );
 }

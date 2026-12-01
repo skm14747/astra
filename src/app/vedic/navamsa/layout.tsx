@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { buildVedicMetadata, VEDIC_SEO } from '../seo';
+import { VEDIC_SEO } from '../seo';
+import { buildVedicMetadata } from '../build-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd, WebApplicationJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';

@@ -155,14 +155,14 @@ export default function PanchangSsrContent() {
             Our Calculation Method
           </h3>
           <p className="text-sm text-zinc-500 leading-relaxed max-w-3xl">
-            Astra Destiny&apos;s Panchang uses the Swiss Ephemeris (based on NASA
-            JPL DE431) for planetary positions with sub-arc-second precision.
-            Sunrise and sunset are calculated using the apparent solar disc
-            center with standard atmospheric refraction (34 arcminutes). The
-            Lahiri Ayanamsa is applied by default for sidereal corrections,
-            with support for Krishnamurti, Raman, and other Ayanamsa systems.
-            All calculations run entirely in your browser — no birth data is
-            sent to any server.
+            Astra Destiny&apos;s Panchang uses the astronomy-engine library
+            (VSOP87 planetary theory and modern lunar models) for Sun and Moon
+            positions — the same stack as our Kundli tools, not Swiss Ephemeris.
+            Sunrise and sunset use the library&apos;s rise/set search with observer
+            latitude and longitude. The Lahiri Ayanamsa is applied by default for
+            sidereal corrections, with KP and Raman available where the UI allows.
+            All calculations run entirely in your browser — no birth data is sent
+            to any server.
           </p>
         </div>
       </div>

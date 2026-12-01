@@ -1,7 +1,3 @@
-import type { Metadata } from 'next';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
-
 export type VedicPageSeo = {
   title: string;
   description: string;
@@ -24,16 +20,16 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
   kundli: {
     title: 'Free Birth Chart & Kundali (कुंडली) Calculator Online',
     description:
-      'Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. NASA-precision Vedic astrology chart with Lahiri Ayanamsa.',
+      'Free birth chart calculator & online Kundali (Janam Kundli) with planetary positions, houses, nakshatras & dignities. astronomy-engine (VSOP87) Vedic chart with Lahiri Ayanamsa.',
     canonical: '/vedic/kundli',
     keywords: ['free birth chart', 'birth chart calculator', 'free online kundali', 'janam kundli', 'kundli online', 'free kundali', 'vedic birth chart calculator', 'janam kundali', 'kundali by date of birth', 'birth chart astrology', 'lagna chart', 'free birth chart analysis', 'free astrology chart'],
     seoIntro: {
       heading: 'What is a Kundli?',
-      text: 'A Kundli (also called Janam Kundli or Vedic birth chart) is a map of the sky at the exact moment of your birth. It shows the positions of the Sun, Moon, and planets across the 12 zodiac signs and houses. In Vedic astrology (Jyotish), the Kundli is the foundation for all predictions — from personality traits to life events, career timing, and relationship compatibility. Our calculator uses NASA JPL DE-series ephemeris for sub-arc-second precision and the Lahiri Ayanamsa for sidereal corrections, matching the standards used by the Indian Astronomical Ephemeris.',
+      text: 'A Kundli (also called Janam Kundli or Vedic birth chart) is a map of the sky at the exact moment of your birth. It shows the positions of the Sun, Moon, and planets across the 12 zodiac signs and houses. In Vedic astrology (Jyotish), the Kundli is the foundation for all predictions — from personality traits to life events, career timing, and relationship compatibility. Our calculator uses astronomy-engine (VSOP87 / modern lunar models) and the Lahiri Ayanamsa for sidereal corrections — the Indian Astronomical Ephemeris ayanamsa convention. Default houses are whole-sign.',
     },
     faqs: [
       { question: 'What is a Kundli (Janam Kundli)?', answer: 'A Kundli is a Vedic birth chart that maps the positions of the Sun, Moon, and planets across 12 zodiac signs and houses at the exact moment of your birth. It is the foundation of all Vedic astrology predictions.' },
-      { question: 'How accurate is this Kundli calculator?', answer: 'Astra Destiny uses NASA JPL DE-series ephemeris for sub-arc-second planetary precision and the Lahiri Ayanamsa (Chitrapaksha) for sidereal corrections, matching the Indian Astronomical Ephemeris standard.' },
+      { question: 'How accurate is this Kundli calculator?', answer: 'Astra Destiny uses astronomy-engine (VSOP87 / modern lunar models) for planetary positions and the Lahiri Ayanamsa (Chitrapaksha) for sidereal corrections. Full pipeline: /methodology.' },
       { question: 'What information do I need to generate my Kundli?', answer: 'You need your date of birth, exact time of birth, and place of birth. The time of birth is critical for accurate Ascendant (Lagna) calculation.' },
       { question: 'What is the difference between Kundli and horoscope?', answer: 'A Kundli is the Vedic (sidereal) birth chart used in Jyotish, while a Western horoscope uses the tropical zodiac. They differ by approximately 24 degrees due to the precession of equinoxes (Ayanamsa).' },
       { question: 'Is this Kundli generator free?', answer: 'Yes, Astra Destiny is completely free. All calculations run in your browser — no data is sent to any server, and no account is required.' },
@@ -66,6 +62,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'What are Divisional Charts (Varga)?',
       text: 'Divisional charts (Varga Kundli) are sub-divisions of the birth chart described by Maharishi Parashara in BPHS. Each division zooms into a specific area of life: the Navamsa (D9) reveals marriage and dharma, the Dasamsa (D10) shows career and public life, and the Dwadasamsa (D12) indicates ancestral karma. There are 16 primary divisions (Shodasha Varga) used for Vimsopaka Bala strength assessment. This calculator generates all charts with correct Parashari division rules.',
     },
+    faqs: [
+      { question: 'What is a Navamsa (D9) chart?', answer: 'The Navamsa divides each sign into nine 3°20′ parts. It is the primary chart for marriage, dharma, and the strength of planets beyond the D1 birth chart. Planets that stay in the same sign in D1 and D9 are Vargottama and gain extra strength.' },
+      { question: 'Which divisional chart is used for career?', answer: 'The Dasamsa (D10) is the main career chart. Read it with the 10th house of the birth chart and the Amatyakaraka. Other Vargas such as D9 and D12 refine marriage and parental themes.' },
+      { question: 'How many Varga charts does this calculator show?', answer: 'It generates the classical Shodasha Varga set used for Vimsopaka Bala — from D1 through finer divisions such as D9, D10, D12, and up through D60 — using Parashari division rules.' },
+    ],
     relatedTools: [
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
       { href: '/vedic/shadbala', label: 'Shadbala (Strength)' },
@@ -107,6 +108,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'Vedic Astrological Remedies',
       text: 'Vedic astrology prescribes specific remedies (Upaya) to strengthen weak planets and mitigate afflictions. These include wearing gemstones on the correct finger and metal, chanting Beej Mantras and Stotras a prescribed number of times, wearing the appropriate Mukhi Rudraksha, performing charity on specific days, and observing fasts. Our system analyzes your chart for debilitated, combust, or afflicted planets and generates a complete remedial prescription following traditional Jyotish guidelines.',
     },
+    faqs: [
+      { question: 'When does Vedic astrology recommend remedies?', answer: 'Remedies (Upaya) are suggested when planets are debilitated, combust, weak in Shadbala, or involved in doshas. The goal is to strengthen benefic results and reduce friction — not to replace medical or financial advice.' },
+      { question: 'Are gemstones safe for everyone?', answer: 'No. Gemstones should match the planet that needs support and are traditionally worn after checking dignity, Dasha timing, and metal/finger rules. If a planet is a functional malefic, strengthening it can backfire — verify with a full chart first.' },
+      { question: 'Do mantras and charity replace chart analysis?', answer: 'They complement analysis. Mantras, stotras, Rudraksha, fasting, and charity are classical Upaya tied to weekdays and planets. Use them alongside Dasha and transit timing rather than as standalone fixes.' },
+    ],
     relatedTools: [
       { href: '/vedic/yogas', label: 'Yogas & Doshas' },
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
@@ -156,7 +162,7 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     keywords: ['sade sati calculator', 'sade sati by date of birth', 'saturn transit', 'kantaka shani', 'dhaiya calculator', 'gochar', 'jupiter transit', 'rahu transit'],
     seoIntro: {
       heading: 'Understanding Transits (Gochar)',
-      text: 'Transits (Gochar) track current planetary positions relative to your birth chart. Saturn\'s 7.5-year Sade Sati (transit through the 12th, 1st, and 2nd houses from natal Moon) is the most feared transit period, bringing challenges and transformation. Jupiter transits bring expansion and opportunity every 12 years. Rahu-Ketu transits (18-month cycles) activate karmic patterns. Our transit tracker uses real-time NASA ephemeris positions and evaluates transit strength through Ashtakavarga Bindu scores.',
+      text: 'Transits (Gochar) track current planetary positions relative to your birth chart. Saturn\'s 7.5-year Sade Sati (transit through the 12th, 1st, and 2nd houses from natal Moon) is the most feared transit period, bringing challenges and transformation. Jupiter transits bring expansion and opportunity every 12 years. Rahu-Ketu transits (18-month cycles) activate karmic patterns. Our transit tracker uses astronomy-engine positions and evaluates transit strength through Ashtakavarga Bindu scores.',
     },
     faqs: [
       { question: 'What is Sade Sati and how long does it last?', answer: 'Sade Sati is Saturn\'s 7.5-year transit through the 12th, 1st, and 2nd houses from your natal Moon. It occurs approximately every 29.5 years. It brings challenges, transformation, and maturity. Each of the three phases (rising, peak, setting) lasts about 2.5 years.' },
@@ -199,13 +205,18 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
   kp: {
     title: 'Free KP Astrology Calculator — Sub-Lord & Significator Chart',
     description:
-      'Free KP astrology calculator — Krishnamurti Paddhati sub-lord table, significators, ruling planets & house cusps. Placidus system with KP Ayanamsa. No signup required.',
+      'Free KP astrology calculator — Krishnamurti Paddhati sub-lord table, significators & ruling planets with KP Ayanamsa. No signup required.',
     canonical: '/vedic/kp',
     keywords: ['kp astrology calculator', 'kp chart calculator', 'kp significator calculator', 'kp system', 'sub lord calculator', 'krishnamurti paddhati', 'kp astrology', 'ruling planets', 'kp horary chart'],
     seoIntro: {
       heading: 'What is the KP System?',
-      text: 'The Krishnamurti Paddhati (KP System) is a modern refinement of Vedic astrology developed by Prof. K.S. Krishnamurti. It divides each Nakshatra into 9 sub-divisions governed by Vimshottari Dasha lords, creating a finer 249-level zodiac segmentation. The Sub-Lord of a house cusp determines whether that house\'s significations will manifest. KP System uses Placidus house cusps (unlike Vedic equal houses) and its own Ayanamsa. It\'s especially prized for precise event timing and horary (Prashna) astrology.',
+      text: 'The Krishnamurti Paddhati (KP System) is a modern refinement of Vedic astrology developed by Prof. K.S. Krishnamurti. It divides each Nakshatra into 9 sub-divisions governed by Vimshottari Dasha lords, creating a finer 249-level zodiac segmentation. The Sub-Lord of a point determines whether related significations will manifest. Classical KP often uses Placidus cusps; Astra\'s KP module computes sign/star/sub/sub-sub lords from sidereal longitude with KP Ayanamsa (Placidus cusps are not implemented — see Methodology).',
     },
+    faqs: [
+      { question: 'What makes KP astrology different?', answer: 'Krishnamurti Paddhati refines Vedic astrology with Nakshatra sub-lords (Vimshottari-based subdivisions). The sub-lord of a cusp or planet is used to judge whether an event will fructify.' },
+      { question: 'What ayanamsa does this KP tool use?', answer: 'Astra’s KP module uses KP Ayanamsa for sidereal longitudes when computing sign, star, sub, and sub-sub lords. See the Methodology page for house-cusp limitations.' },
+      { question: 'Does this calculator use Placidus cusps?', answer: 'No. Classical KP often uses Placidus cusps; Astra computes KP lords from sidereal longitude and documents that Placidus cusps are not implemented. Use results as a sub-lord table, not a full KP studio clone.' },
+    ],
     relatedTools: [
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
       { href: '/vedic/nakshatra', label: 'Nakshatra Analysis' },
@@ -324,6 +335,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'What is Shadbala?',
       text: 'Shadbala (six-fold strength) is the most comprehensive planetary strength assessment in Vedic astrology, described in detail in BPHS chapters 27-28. It measures six types of strength: Sthana Bala (positional — exaltation, own sign, Moolatrikona), Dig Bala (directional — angular houses), Kala Bala (temporal — day/night, year lord, hora), Cheshta Bala (motional — speed and retrograde), Naisargika Bala (natural — Sun is strongest, Saturn weakest), and Drig Bala (aspectual — benefic/malefic aspects). Planets must meet minimum strength thresholds in Shashtiamsas (60ths) to deliver their full promise.',
     },
+    faqs: [
+      { question: 'What does Shadbala measure?', answer: 'Shadbala is a six-fold planetary strength system from BPHS: Sthana (position), Dig (direction), Kala (time), Cheshta (motion), Naisargika (natural), and Drig (aspect) bala. Results are often shown in Shashtiamsas (units of 1/60).' },
+      { question: 'What is a good Shadbala score?', answer: 'Each planet has a classical minimum required strength. Planets above their threshold can deliver promised results more reliably; weak planets need support from Yoga, Dasha, or remedies context.' },
+      { question: 'How is Shadbala different from Ashtakavarga?', answer: 'Shadbala measures natal planetary strength. Ashtakavarga scores how supportive each sign is for transits. Use both: strong planets still struggle in low-bindu transit signs.' },
+    ],
     relatedTools: [
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
       { href: '/vedic/yogas', label: 'Yogas & Doshas' },
@@ -341,6 +357,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'What is Jaimini Astrology?',
       text: 'Jaimini Sutras present a parallel system of Vedic astrology attributed to Sage Jaimini (disciple of Vyasa). Unlike Parashari astrology which focuses on planets, Jaimini emphasizes signs (Rashi) and their lords. The 7 Chara Karakas are planets ranked by degree — Atmakaraka (highest degree) represents the soul, Amatyakaraka represents career, and Darakaraka (lowest) represents spouse. Karakamsha (Atmakaraka\'s Navamsa sign in the birth chart) reveals spiritual purpose and career direction. Chara Dasha provides sign-based timing periods unique to this system.',
     },
+    faqs: [
+      { question: 'What is the Atmakaraka?', answer: 'In Jaimini, the Atmakaraka is the planet (excluding Rahu/Ketu in many schools) with the highest degree in any sign. It represents the soul’s learning theme and is central to Karakamsha analysis.' },
+      { question: 'How is Chara Dasha different from Vimshottari?', answer: 'Vimshottari is Nakshatra-based planetary periods. Chara Dasha is a sign-based timing system from Jaimini Sutras that progresses through rashis with variable durations.' },
+      { question: 'What does Darakaraka indicate?', answer: 'Darakaraka is the planet with the lowest degree and is a Jaimini significator for spouse and partnership themes. Read it with Upapada and the 7th house for marriage context.' },
+    ],
     relatedTools: [
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
       { href: '/vedic/career', label: 'Career Analysis' },
@@ -381,6 +402,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'Wealth Analysis in Vedic Astrology',
       text: 'Vedic astrology assesses wealth potential through the 2nd house (accumulated wealth), 11th house (income and gains), and their lords. Dhana Yogas are specific combinations between lords of wealth houses (1, 2, 5, 9, 11) that indicate financial prosperity. Indu Lagna (from Uttara Kalamrita) is a special wealth ascendant calculated from the 9th lords of the Ascendant and Moon, revealing the magnitude of wealth. Lakshmi Yoga and other prosperity indicators combine with Dasha timing to predict when wealth will manifest.',
     },
+    faqs: [
+      { question: 'Which houses show wealth in Vedic astrology?', answer: 'The 2nd house shows accumulated resources, the 11th shows gains and network income, and the 9th/5th support luck and speculative growth. Lords of these houses forming Dhana Yogas strengthen prosperity themes.' },
+      { question: 'What is Indu Lagna?', answer: 'Indu Lagna is a wealth-sensitive point from Uttara Kalamrita derived from the 9th lords of Lagna and Moon. It is used as an additional wealth ascendant alongside the birth Lagna.' },
+      { question: 'Can Dasha timing show when money arrives?', answer: 'Yes. Periods of the 2nd/11th lords, Dhana Yoga planets, or Jupiter/Venus connected to wealth houses often coincide with income shifts. Confirm with transit Ashtakavarga support.' },
+    ],
     relatedTools: [
       { href: '/vedic/career', label: 'Career Analysis' },
       { href: '/vedic/yogas', label: 'Yogas & Doshas' },
@@ -398,6 +424,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'Health & Longevity in Vedic Astrology',
       text: 'Health analysis in Vedic astrology examines the 1st house (constitution), 6th house (diseases), 8th house (longevity), and their lords. Ayush (lifespan) is classified into Balarishta (infant risk), Alpa Ayu (short), Madhya Ayu (medium), and Purna Ayu (full life) based on the 8th house, its lord, and Saturn\'s condition. Maraka lords (2nd and 7th house rulers) are timing indicators for health crises. Badhaka planets create hidden obstructions. Each house maps to specific body parts, allowing identification of vulnerable health areas.',
     },
+    faqs: [
+      { question: 'Which houses relate to health and longevity?', answer: 'The 1st house shows constitution, the 6th shows illness and enemies, and the 8th shows longevity and chronic issues. Their lords, aspects, and Saturn’s condition feed Ayush (lifespan) assessments.' },
+      { question: 'What are Maraka lords?', answer: 'Maraka lords are typically the rulers of the 2nd and 7th houses. In classical texts they are timing indicators that can coincide with health crises when activated by Dasha or transit — not automatic predictions of death.' },
+      { question: 'Is medical astrology a substitute for doctors?', answer: 'No. Chart-based health notes are educational astrology only. Use them for reflective timing context; seek licensed medical care for diagnosis and treatment.' },
+    ],
     relatedTools: [
       { href: '/vedic/remedies', label: 'Vedic Remedies' },
       { href: '/vedic/yogas', label: 'Yogas & Doshas' },
@@ -432,6 +463,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'What is Nadi Astrology?',
       text: 'Nadi Astrology encompasses several specialized techniques from the Bhrigu and Dhruva Nadi traditions of South India. The Bhrigu Bindu is the sensitive midpoint of Rahu and Moon — when transiting Jupiter or Saturn crosses this degree, major life events are triggered. Pranapada Lagna (vital breath ascendant) provides additional timing information. Gulika and Mandi are mathematical shadow points derived from Saturn that indicate karmic challenges. The Nadi Amsha (D150) is the finest divisional chart used for extremely detailed delineation.',
     },
+    faqs: [
+      { question: 'What is Bhrigu Bindu?', answer: 'Bhrigu Bindu is the sensitive midpoint between Rahu and the Moon. When slow planets such as Jupiter or Saturn transit that degree, classical Nadi practice expects notable life events.' },
+      { question: 'What are Gulika and Mandi?', answer: 'Gulika and Mandi are mathematical Saturn-related shadow points used in South Indian and Nadi traditions to mark karmic friction zones. They are not physical planets.' },
+      { question: 'What is Nadi Amsha (D150)?', answer: 'Nadi Amsha is an ultra-fine divisional chart (D150) used in some Nadi lineages for detailed delineation. This tool surfaces related sensitive points alongside Bhrigu Bindu for study.' },
+    ],
     relatedTools: [
       { href: '/vedic/transits', label: 'Planetary Transits' },
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
@@ -449,6 +485,11 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
       heading: 'Complete Vedic Astrology Report',
       text: 'The Full Report combines all major Vedic astrology analyses into one comprehensive view: birth chart with planetary positions and dignities, Yoga and Dosha detection, Vimshottari Dasha timeline, Shadbala planetary strengths, current transit effects, career and wealth indicators, health assessment, and personalized remedies. It provides a complete picture of your chart without navigating between individual tool pages.',
     },
+    faqs: [
+      { question: 'What is included in the free Kundli report?', answer: 'The report aggregates major modules — chart positions, Yogas/Doshas, Dashas, Shadbala, transits, and topic summaries such as career, wealth, health, and remedies — so you can review the chart in one place.' },
+      { question: 'Is the report the same as individual tools?', answer: 'It reuses the same calculation libraries as the dedicated tool pages. Open individual tools when you want deeper UI for one topic (for example full Dasha tables or Ashtakavarga grids).' },
+      { question: 'Do I need to create an account?', answer: 'No. Birth data stays in your browser profile/localStorage. Create a birth chart once and the report (and other Vedic tools) can reuse it on this device.' },
+    ],
     relatedTools: [
       { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
       { href: '/vedic/yogas', label: 'Yogas & Doshas' },
@@ -555,7 +596,7 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     keywords: ['sade sati calculator', 'current sade sati', 'saturn transit calculator', 'shani sade sati', 'sade sati by date of birth', 'is sade sati running', 'saturn transit', 'kantaka shani', 'dhaiya calculator', 'ashtama shani', 'sade sati for moon sign'],
     seoIntro: {
       heading: 'What is Sade Sati?',
-      text: 'Sade Sati (साढ़े साती) is Saturn\'s 7.5-year transit through the 12th, 1st, and 2nd houses from your natal Moon sign. It occurs approximately every 29.5 years when Saturn returns to the signs surrounding your Moon. The transit is divided into three phases: Rising (12th house — preparation and inner challenges), Peak (1st house — maximum intensity, transformation), and Setting (2nd house — gradual release and lessons learned). Kantaka Shani (Saturn in 4th/8th/10th from Moon) and Dhaiya (Small Panoti — 2.5-year sub-cycle) are related Saturn afflictions also checked here. Our calculator uses real-time NASA ephemeris positions and the Lahiri Ayanamsa.',
+      text: 'Sade Sati (साढ़े साती) is Saturn\'s 7.5-year transit through the 12th, 1st, and 2nd houses from your natal Moon sign. It occurs approximately every 29.5 years when Saturn returns to the signs surrounding your Moon. The transit is divided into three phases: Rising (12th house — preparation and inner challenges), Peak (1st house — maximum intensity, transformation), and Setting (2nd house — gradual release and lessons learned). Kantaka Shani (Saturn in 4th/8th/10th from Moon) and Dhaiya (Small Panoti — 2.5-year sub-cycle) are related Saturn afflictions also checked here. Our calculator uses astronomy-engine positions and the Lahiri Ayanamsa.',
     },
     faqs: [
       { question: 'What is Sade Sati and how long does it last?', answer: 'Sade Sati is Saturn\'s 7.5-year transit through the 12th, 1st, and 2nd houses from your natal Moon sign. Each of the three phases lasts approximately 2.5 years. It brings challenges, transformation, and karmic lessons.' },
@@ -788,7 +829,7 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
   hi: {
     kundli: {
       title: 'फ्री जन्म कुंडली (कुंडली) कैलकुलेटर — ऑनलाइन जन्मपत्री बनाएं',
-      description: 'मुफ्त ऑनलाइन कुंडली कैलकुलेटर — NASA JPL डेटा और लाहिरी अयनांश से सटीक जन्म कुंडली, ग्रह स्थिति, दशा और योग। तुरंत जन्मपत्री बनाएं।',
+      description: 'मुफ्त ऑनलाइन कुंडली कैलकुलेटर — astronomy-engine और लाहिरी अयनांश से सटीक जन्म कुंडली, ग्रह स्थिति, दशा और योग। तुरंत जन्मपत्री बनाएं।',
     },
     dashas: {
       title: 'फ्री दशा कैलकुलेटर (दशा) — 16 पद्धतियाँ, महादशा तिथियाँ',
@@ -796,7 +837,7 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
     },
     yogas: {
       title: 'फ्री योग और दोष कैलकुलेटर (योग दोष) — राजयोग जाँच',
-      description: 'मुफ्त योग-दोष कैलकुलेटर — राजयोग, धनयोग, कालसर्प दोष, मांगलिक दोष सहित 60+ शास्त्रीय योगों की जाँच। NASA JPL सटीक गणना।',
+      description: 'मुफ्त योग-दोष कैलकुलेटर — राजयोग, धनयोग, कालसर्प दोष, मांगलिक दोष सहित 60+ शास्त्रीय योगों की जाँच। astronomy-engine सटीक गणना।',
     },
     nakshatra: {
       title: 'फ्री नक्षत्र कैलकुलेटर (नक्षत्र) — जन्म नक्षत्र खोजें',
@@ -832,7 +873,7 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
     },
     navamsa: {
       title: 'फ्री नवमांश (D9) कैलकुलेटर — विवाह और भाग्य चार्ट',
-      description: 'मुफ्त नवमांश कुंडली (D9 चार्ट) कैलकुलेटर — विवाह, जीवनसाथी और धर्म भाग्य का सटीक विश्लेषण। NASA डेटा आधारित।',
+      description: 'मुफ्त नवमांश कुंडली (D9 चार्ट) कैलकुलेटर — विवाह, जीवनसाथी और धर्म भाग्य का सटीक विश्लेषण। astronomy-engine (VSOP87) आधारित।',
     },
     'kaal-sarp-dosha': {
       title: 'फ्री कालसर्प दोष कैलकुलेटर — राहु-केतु दोष जाँच',
@@ -844,7 +885,7 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
   ne: {
     kundli: {
       title: 'नि:शुल्क जन्म कुण्डली क्यालकुलेटर — अनलाइन चिना बनाउनुहोस्',
-      description: 'नि:शुल्क जन्म कुण्डली क्यालकुलेटर — NASA JPL डेटा र लाहिरी अयनांशबाट सटीक जन्म कुण्डली, ग्रह स्थिति र दशा। तुरुन्तै कुण्डली बनाउनुहोस्।',
+      description: 'नि:शुल्क जन्म कुण्डली क्यालकुलेटर — astronomy-engine र लाहिरी अयनांशबाट सटीक जन्म कुण्डली, ग्रह स्थिति र दशा। तुरुन्तै कुण्डली बनाउनुहोस्।',
     },
     dashas: {
       title: 'नि:शुल्क दशा क्यालकुलेटर — १६ पद्धति, महादशा मिति',
@@ -854,6 +895,10 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: 'नि:शुल्क नक्षत्र क्यालकुलेटर — जन्म नक्षत्र पत्ता लगाउनुहोस्',
       description: 'नि:शुल्क नक्षत्र क्यालकुलेटर — जन्म मितिबाट २७ नक्षत्रमा तपाईंको जन्म नक्षत्र, चरण र नामाक्षर तुरुन्तै पत्ता लगाउनुहोस्।',
     },
+    yogas: {
+      title: 'नि:शुल्क योग र दोष क्यालकुलेटर — राजयोग जाँच',
+      description: 'नि:शुल्क योग-दोष क्यालकुलेटर — राजयोग, धनयोग, कालसर्प दोष, मांगलिक दोष सहित शास्त्रीय योगहरूको जाँच। astronomy-engine सटीक गणना।',
+    },
     compatibility: {
       title: 'नि:शुल्क कुण्डली मिलान — गुण मिलान र विवाह अनुकूलता',
       description: 'नि:शुल्क कुण्डली मिलान क्यालकुलेटर — ३६ गुण अष्टकूट मिलान, मांगलिक दोष जाँच र विवाह अनुकूलता रिपोर्ट।',
@@ -862,13 +907,17 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: 'आजको पञ्चाङ्ग — तिथि, नक्षत्र, शुभ साइत',
       description: 'आजको नेपाली पञ्चाङ्ग — तिथि, वार, नक्षत्र, योग, करण र शुभ-अशुभ समय। राहुकाल र शुभ साइत सहित।',
     },
+    choghadiya: {
+      title: 'आजको चौघड़िया — शुभ साइत समय',
+      description: 'आजको चौघड़िया — दिन र रातका आठ भाग, शुभ-लाभ-अमृत समय र राहुकाल। नि:शुल्क चौघड़िया क्यालकुलेटर।',
+    },
   },
 
   /* ── Portuguese (pt) ───────────────────────────────────────────────────── */
   pt: {
     kundli: {
       title: 'Mapa Astral Grátis (Carta Natal) — Calculadora Online',
-      description: 'Calculadora de mapa astral gratuita — ascendente, planetas, casas e aspectos com efemérides NASA JPL. Gere seu mapa astral védico completo online.',
+      description: 'Calculadora de mapa astral gratuita — ascendente, planetas, casas e aspectos com astronomy-engine (VSOP87). Gere seu mapa astral védico completo online.',
     },
     dashas: {
       title: 'Calculadora de Dasha Grátis — 16 Sistemas, Mahadasha',
@@ -890,13 +939,17 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: 'Panchang de Hoje — Calendário Lunar Védico',
       description: 'Panchang diário gratuito — Tithi, Nakshatra, Yoga, Karana e horários auspiciosos para hoje. Calendário lunar hindu.',
     },
+    choghadiya: {
+      title: 'Choghadiya de Hoje — Horários Auspiciosos',
+      description: 'Choghadiya gratuito do dia e da noite — Amrit, Shubh, Labh e horários a evitar. Planeje inícios e viagens com o calendário védico.',
+    },
   },
 
   /* ── Spanish (es) ──────────────────────────────────────────────────────── */
   es: {
     kundli: {
       title: 'Carta Natal Gratis (Kundli) — Calculadora Online',
-      description: 'Calculadora de carta natal gratuita — ascendente, planetas, casas y aspectos con efemérides NASA JPL. Genera tu carta astral védica completa.',
+      description: 'Calculadora de carta natal gratuita — ascendente, planetas, casas y aspectos con astronomy-engine (VSOP87). Genera tu carta astral védica completa.',
     },
     dashas: {
       title: 'Calculadora de Dasha Gratis — 16 Sistemas, Mahadasha',
@@ -918,13 +971,17 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: 'Panchang de Hoy — Calendario Lunar Védico',
       description: 'Panchang diario gratuito — Tithi, Nakshatra, Yoga, Karana y horarios auspiciosos para hoy. Calendario lunar hindú.',
     },
+    choghadiya: {
+      title: 'Choghadiya de Hoy — Horarios Auspiciosos',
+      description: 'Choghadiya gratis del día y la noche — Amrit, Shubh, Labh y tramos a evitar. Planifica inicios y viajes con el calendario védico.',
+    },
   },
 
   /* ── Japanese (ja) ─────────────────────────────────────────────────────── */
   ja: {
     kundli: {
       title: '無料ホロスコープ計算（クンドリ）— 出生図を作成',
-      description: '無料ホロスコープ計算ツール — NASA JPLデータとラヒリ・アヤナムシャによる精密な出生図、惑星配置、ダシャー。ヴェーディック占星術の本格鑑定。',
+      description: '無料ホロスコープ計算ツール — astronomy-engine（VSOP87）とラヒリ・アヤナムシャによる精密な出生図、惑星配置、ダシャー。ヴェーディック占星術の本格鑑定。',
     },
     dashas: {
       title: '無料ダシャー計算（दशा）— 16システム対応',
@@ -946,13 +1003,17 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: '今日のパンチャーンガ — ヒンドゥー暦・吉時',
       description: '今日のパンチャーンガ — ティティ、ナクシャトラ、ヨーガ、カラナと吉凶時間帯。毎日更新のヴェーディック暦。',
     },
+    choghadiya: {
+      title: '今日のチョーガディヤ — 吉時スロット',
+      description: '今日のチョーガディヤ無料計算 — 昼・夜の8区分、アムリット／シュブ／ラーブと避ける時間帯。出発や契約のタイミングに。',
+    },
   },
 
   /* ── French (fr) ───────────────────────────────────────────────────────── */
   fr: {
     kundli: {
       title: 'Thème Astral Gratuit (Kundli) — Calculateur en Ligne',
-      description: 'Calculateur de thème astral gratuit — ascendant, planètes, maisons et aspects avec éphémérides NASA JPL. Carte du ciel védique complète.',
+      description: 'Calculateur de thème astral gratuit — ascendant, planètes, maisons et aspects avec astronomy-engine (VSOP87). Carte du ciel védique complète.',
     },
     dashas: {
       title: 'Calculateur Dasha Gratuit — 16 Systèmes, Mahadasha',
@@ -974,13 +1035,17 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: 'Panchang du Jour — Calendrier Lunaire Védique',
       description: 'Panchang quotidien gratuit — Tithi, Nakshatra, Yoga, Karana et heures propices du jour. Calendrier lunaire hindou.',
     },
+    choghadiya: {
+      title: 'Choghadiya du Jour — Créneaux Propices',
+      description: 'Choghadiya gratuit du jour et de la nuit — Amrit, Shubh, Labh et plages à éviter. Planifiez départs et signatures avec le calendrier védique.',
+    },
   },
 
   /* ── Korean (ko) ───────────────────────────────────────────────────────── */
   ko: {
     kundli: {
       title: '무료 출생 차트 계산기 (쿤들리) — 온라인 호로스코프',
-      description: '무료 출생 차트 계산기 — NASA JPL 데이터와 라히리 아야남샤 기반 정밀 출생도, 행성 배치, 다샤. 베딕 점성술 본격 감정.',
+      description: '무료 출생 차트 계산기 — astronomy-engine(VSOP87)와 라히리 아야남샤 기반 정밀 출생도, 행성 배치, 다샤. 베딕 점성술 본격 감정.',
     },
     dashas: {
       title: '무료 다샤 계산기 — 16개 시스템, 마하다샤 날짜',
@@ -1002,78 +1067,10 @@ export const VEDIC_SEO_LOCALES: Record<string, Record<string, { title: string; d
       title: '오늘의 판창 — 힌두 달력·길일',
       description: '오늘의 판창 — 티티, 낙샤트라, 요가, 카라나와 길흉 시간대. 매일 업데이트되는 베딕 달력.',
     },
+    choghadiya: {
+      title: '오늘의 초가디야 — 길한 시간대',
+      description: '무료 초가디야 계산 — 낮·밤 8구간, 암릿/슈브/라브와 피할 시간. 출발·계약 타이밍에 활용하세요.',
+    },
   },
 };
 
-const SUPPORTED_LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
-type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
-
-const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
-  en: 'en_US', hi: 'hi_IN', ne: 'ne_NP', pt: 'pt_BR',
-  es: 'es_MX', ja: 'ja_JP', fr: 'fr_FR', ko: 'ko_KR',
-};
-
-/** Ensure path has a trailing slash to match next.config.ts `trailingSlash: true`. */
-function withTrailingSlash(path: string): string {
-  return path.endsWith('/') ? path : `${path}/`;
-}
-
-/**
- * Build locale-aware metadata for a vedic page.
- * Reads `x-locale` header set by middleware to pick the right title/description.
- * Falls back to English defaults when no locale override exists.
- *
- * NOTE: Using headers() makes metadata dynamic (blocks prerendering).
- * This is intentional — locale-specific <title> tags are critical for
- * international SEO and worth the trade-off.
- */
-export async function buildVedicMetadata(slug: string): Promise<Metadata> {
-  const { headers } = await import('next/headers');
-  const headersList = await headers();
-  const locale = (headersList.get('x-locale') || 'en') as SupportedLocale;
-
-  const seo = VEDIC_SEO[slug];
-  if (!seo) return {};
-
-  const localeOverride = VEDIC_SEO_LOCALES[locale]?.[slug];
-  const title = localeOverride?.title ?? seo.title;
-  const description = localeOverride?.description ?? seo.description;
-
-  const canonical = withTrailingSlash(seo.canonical);
-  const localeCanonical = locale === 'en' ? canonical : `/${locale}${canonical}`;
-  const ogUrl = `/api/og?tool=${encodeURIComponent(slug)}&title=${encodeURIComponent(title)}`;
-
-  return {
-    title,
-    description,
-    keywords: seo.keywords,
-    alternates: {
-      canonical: localeCanonical,
-      languages: {
-        'en': canonical,
-        'hi': `/hi${canonical}`,
-        'ne': `/ne${canonical}`,
-        'pt': `/pt${canonical}`,
-        'es': `/es${canonical}`,
-        'ja': `/ja${canonical}`,
-        'fr': `/fr${canonical}`,
-        'ko': `/ko${canonical}`,
-        'x-default': canonical,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: localeCanonical,
-      type: 'website',
-      locale: OG_LOCALE_MAP[locale],
-      images: [{ url: ogUrl, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogUrl],
-    },
-  };
-}

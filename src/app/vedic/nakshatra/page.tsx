@@ -5,6 +5,7 @@ import EmptyState from '@/components/shared/EmptyState';
 import { getNakshatraDetails, isPanchak, getNakshatraCharacteristics } from '@/lib/vedic/nakshatra';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
@@ -25,6 +26,7 @@ export default function NakshatraPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="⭐" title={t('nakshatra.title')} description={t('empty.nakshatra')} />
       <SeoIntro headingKey="seo.nakshatra.heading" textKey="seo.nakshatra.text" />
+      {VEDIC_SEO.nakshatra.faqs && <ToolFaqs faqs={VEDIC_SEO.nakshatra.faqs} />}
       {VEDIC_SEO.nakshatra.relatedTools && <RelatedTools tools={VEDIC_SEO.nakshatra.relatedTools} />}
     </div>
   );
@@ -113,6 +115,10 @@ export default function NakshatraPage() {
           ))}
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.nakshatra.heading" textKey="seo.nakshatra.text" />
+      {VEDIC_SEO.nakshatra.faqs && <ToolFaqs faqs={VEDIC_SEO.nakshatra.faqs} />}
+      {VEDIC_SEO.nakshatra.relatedTools && <RelatedTools tools={VEDIC_SEO.nakshatra.relatedTools} />}
     </div>
   );
 }

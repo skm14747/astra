@@ -91,7 +91,7 @@ export default function EmbedPanchangPage() {
 
       {/* Contextual Backlink / Powered By Attribution */}
       <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
-        <span>NASA JPL Precision</span>
+        <span>astronomy-engine</span>
         <a
           href="https://astradestiny.com/vedic/panchang"
           target="_blank"

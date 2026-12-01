@@ -3,14 +3,17 @@ import LocaleLink from './LocaleLink';
 import { usePathname } from 'next/navigation';
 import { useT } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/i18n';
+import { SITE_LOCALES } from '@/lib/i18n/locales';
 
 const TABS: { href: string; labelKey: TranslationKey; icon: string }[] = [
   { href: '/', labelKey: 'tab.home', icon: '✦' },
   { href: '/vedic/kundli', labelKey: 'tab.chart', icon: '☉' },
   { href: '/vedic/panchang', labelKey: 'tab.daily', icon: '🌙' },
   { href: '/vedic/compatibility', labelKey: 'tab.match', icon: '💫' },
-  { href: '/matrix/chart', labelKey: 'tab.matrix', icon: '◇' },
+  { href: '/tools', labelKey: 'tab.tools', icon: '◇' },
 ];
+
+const LOCALE_PREFIX = new RegExp(`^/(${SITE_LOCALES.filter((l) => l !== 'en').join('|')})`);
 
 export default function BottomTabs() {
   const pathname = usePathname();
@@ -20,7 +23,7 @@ export default function BottomTabs() {
     <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#0a0a1a]/85 backdrop-blur-2xl border-t border-violet-500/[0.08]">
       <div className="flex justify-around items-center h-[4.5rem] px-2 max-w-lg mx-auto">
         {TABS.map(tab => {
-          const clean = pathname.replace(/^\/(hi|ne|pt|es|ja|fr|ko)/, '') || '/';
+          const clean = pathname.replace(LOCALE_PREFIX, '') || '/';
           const active = clean === tab.href || (tab.href !== '/' && clean.startsWith(tab.href.split('/').slice(0, 3).join('/')));
           return (
             <LocaleLink

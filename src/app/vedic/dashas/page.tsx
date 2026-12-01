@@ -22,6 +22,7 @@ import type { DashaPeriod, VimshottariDasha, Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -74,13 +75,16 @@ export default function DashasPage() {
     return { dasha: vim, periods: p, applicability: app };
   }, [chart, birthData, system]);
 
-  if (!chart || !birthData) return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="⏳" title={t('dashas.title')} description={t('empty.dashas')} />
-      <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
-      {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
-    </div>
-  );
+  if (!chart || !birthData) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
+        <EmptyState icon="⏳" title={t('dashas.title')} description={t('empty.dashas')} />
+        <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
+        {VEDIC_SEO.dashas.faqs && <ToolFaqs faqs={VEDIC_SEO.dashas.faqs} />}
+        {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
+      </div>
+    );
+  }
 
   const current = now && dasha ? getCurrentDashaPeriod(dasha, now) : null;
 
@@ -184,6 +188,10 @@ export default function DashasPage() {
           </div>
         </div>
       )}
+
+      <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
+      {VEDIC_SEO.dashas.faqs && <ToolFaqs faqs={VEDIC_SEO.dashas.faqs} />}
+      {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
     </div>
   );
 }

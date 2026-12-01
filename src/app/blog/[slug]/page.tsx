@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { BLOG_POSTS, getBlogPost } from '@/content/blog';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import AdSlot from '@/components/ads/AdSlot';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -16,27 +17,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) return { title: 'Not Found' };
 
+  // Posts are English-only — do not advertise fake locale alternates.
+  const locale = await getRequestLocale();
+  const canonical = `/blog/${post.slug}/`;
+
   return {
     title: `${post.title} | Astra Blog`,
     description: post.description,
     keywords: post.keywords,
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
-      canonical: `/blog/${post.slug}/`,
+      canonical,
       languages: {
-        'en': `/blog/${post.slug}/`,
-        'hi': `/hi/blog/${post.slug}/`,
-        'ne': `/ne/blog/${post.slug}/`,
-        'pt': `/pt/blog/${post.slug}/`,
-        'es': `/es/blog/${post.slug}/`,
-        'ja': `/ja/blog/${post.slug}/`,
-        'fr': `/fr/blog/${post.slug}/`,
-        'x-default': `/blog/${post.slug}/`,
+        en: canonical,
+        'x-default': canonical,
       },
     },
     openGraph: {
       title: post.title,
       description: post.description,
-      url: `/blog/${post.slug}/`,
+      url: canonical,
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
@@ -63,7 +65,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: { '@type': 'Organization', name: post.author },
+    author: {
+      '@type': 'Organization',
+      name: post.author,
+      url: `${BASE_URL}/editorial-team/`,
+    },
     publisher: {
       '@type': 'Organization',
       name: 'Astra Destiny',
@@ -98,7 +104,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {post.title}
         </h1>
         <div className="flex items-center gap-4 mt-4 text-sm text-zinc-500">
-          <span>{post.author}</span>
+          <LocaleLink href="/editorial-team" className="text-violet-400 hover:text-violet-300 transition">
+            {post.author}
+          </LocaleLink>
           <span>·</span>
           <time dateTime={post.date}>
             {new Date(post.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -127,6 +135,31 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       {/* Ad slot */}
       <AdSlot format="auto" />
+
+      {/* About this article */}
+      <aside className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-2">
+        <h2 className="font-display text-sm font-semibold text-zinc-200">About this article</h2>
+        <p className="text-sm text-zinc-500 leading-relaxed">
+          Written by the{' '}
+          <LocaleLink href="/editorial-team" className="text-violet-400 hover:text-violet-300 transition">
+            Astra Destiny Editorial Team
+          </LocaleLink>
+          . Educational material only — not a personal reading. Calculations on this site use Lahiri ayanamsa and
+          run in your browser; methods are documented on our{' '}
+          <LocaleLink href="/methodology" className="text-violet-400 hover:text-violet-300 transition">
+            methodology
+          </LocaleLink>{' '}
+          page. Review and sourcing standards:{' '}
+          <LocaleLink href="/editorial-policy" className="text-violet-400 hover:text-violet-300 transition">
+            editorial policy
+          </LocaleLink>
+          . Corrections:{' '}
+          <a href="mailto:contact@astradestiny.com" className="text-violet-400 hover:text-violet-300 transition">
+            contact@astradestiny.com
+          </a>
+          .
+        </p>
+      </aside>
 
       {/* CTA */}
       <div className="glass-card rounded-2xl p-6 text-center">

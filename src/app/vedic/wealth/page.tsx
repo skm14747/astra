@@ -8,6 +8,7 @@ import type { Lang } from '@/lib/vedic/types';
 import { getRashiName, getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -22,6 +23,7 @@ export default function WealthPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="💰" title={t('wealth.title')} description={t('empty.wealth')} />
       <SeoIntro headingKey="seo.wealth.heading" textKey="seo.wealth.text" />
+      {VEDIC_SEO.wealth.faqs && <ToolFaqs faqs={VEDIC_SEO.wealth.faqs} />}
       {VEDIC_SEO.wealth.relatedTools && <RelatedTools tools={VEDIC_SEO.wealth.relatedTools} />}
     </div>
   );
@@ -67,6 +69,10 @@ export default function WealthPage() {
           </div>
         </div>
       )}
+
+      <SeoIntro headingKey="seo.wealth.heading" textKey="seo.wealth.text" />
+      {VEDIC_SEO.wealth.faqs && <ToolFaqs faqs={VEDIC_SEO.wealth.faqs} />}
+      {VEDIC_SEO.wealth.relatedTools && <RelatedTools tools={VEDIC_SEO.wealth.relatedTools} />}
     </div>
   );
 }

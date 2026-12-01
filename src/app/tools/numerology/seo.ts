@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -49,6 +50,11 @@ export const NUMEROLOGY_SEO: Record<string, NumerologyPageSeo> = {
       heading: 'What is Your Life Path Number?',
       text: 'Your Life Path Number is the single most important number in your numerology chart — it reveals your life purpose, natural strengths, and the challenges you will face. Calculated from your complete date of birth, it remains constant throughout your life. Unlike zodiac signs which change monthly, Life Path numbers are unique to your exact birth date. Numbers 1-9 each carry distinct vibrations, while Master Numbers 11, 22, and 33 indicate intensified spiritual missions.',
     },
+    faqs: [
+      { question: 'How do I calculate Life Path?', answer: 'Reduce the month, day, and year of birth (keeping 11, 22, 33 when they appear), then reduce the sum to a single digit or master number.' },
+      { question: 'Does Life Path change if I change my name?', answer: 'No. Life Path comes only from the birth date. Name changes affect Destiny/Expression, not Life Path.' },
+      { question: 'What are Master Numbers?', answer: '11, 22, and 33 are kept unreduced in Pythagorean practice because they carry intensified themes (intuition, building, teaching).' },
+    ],
     relatedTools: [
       { href: '/tools/numerology', label: 'Full Numerology Profile' },
       { href: '/tools/numerology/destiny-number', label: 'Destiny Number' },
@@ -66,6 +72,11 @@ export const NUMEROLOGY_SEO: Record<string, NumerologyPageSeo> = {
       heading: 'What is Your Destiny Number?',
       text: 'Your Destiny Number (also called Expression Number) is calculated from the full name given at birth. Each letter is assigned a Pythagorean number value (A=1, B=2... Z=8), and the total is reduced to a single digit or Master Number. While your Life Path reveals your life purpose, the Destiny Number reveals your natural talents and the tools you have to fulfill that purpose. It describes what you are naturally good at, your inherent abilities, and the impression you make on others.',
     },
+    faqs: [
+      { question: 'What name should I use for Destiny Number?', answer: 'Use the full birth name on the certificate when possible. Nicknames and married names change the total and describe a different layer.' },
+      { question: 'Is Destiny the same as Expression Number?', answer: 'Yes — Destiny and Expression usually refer to the same Pythagorean name number.' },
+      { question: 'How do letters map to numbers?', answer: 'Pythagorean chart: A=1 … I=9, then J=1 … R=9, S=1 … Z=8. Sum all letters and reduce.' },
+    ],
     relatedTools: [
       { href: '/tools/numerology', label: 'Full Numerology Profile' },
       { href: '/tools/numerology/life-path', label: 'Life Path Number' },
@@ -82,6 +93,11 @@ export const NUMEROLOGY_SEO: Record<string, NumerologyPageSeo> = {
       heading: 'What is Your Personal Year Number?',
       text: 'Your Personal Year Number reveals the theme and energy of each year in your life. Numerology operates in 9-year cycles: Year 1 initiates new beginnings, Year 9 brings completion and endings, and each year between carries its own specific energy. Your Personal Year is calculated by adding your birth month + birth day + the current calendar year and reducing to a single digit. Understanding your current Personal Year helps you align your actions with natural timing.',
     },
+    faqs: [
+      { question: 'How is Personal Year calculated?', answer: 'Add birth month + birth day + the calendar year, then reduce to 1–9 (or note master numbers if your school keeps them).' },
+      { question: 'When does Personal Year start?', answer: 'Many modern numerologists use the calendar year; some use birthday-to-birthday. This tool follows the calendar-year method documented on the page.' },
+      { question: 'Can Personal Year conflict with astrology timing?', answer: 'Yes — they are different systems. Pick one primary clock for a decision, or treat numerology as a secondary pacing lens.' },
+    ],
     relatedTools: [
       { href: '/tools/numerology', label: 'Full Numerology Profile' },
       { href: '/tools/numerology/life-path', label: 'Life Path Number' },
@@ -99,6 +115,11 @@ export const NUMEROLOGY_SEO: Record<string, NumerologyPageSeo> = {
       heading: 'What is the Lo Shu Grid?',
       text: 'The Lo Shu Grid is a 3×3 magic square used in numerology to reveal personality traits and karmic lessons from your birth date. Based on the ancient Chinese legend of a divine turtle emerging from the Lo River with a pattern of dots on its shell, the grid maps digits 1-9 into three planes: Mental (4-9-2), Emotional (3-5-7), and Practical (8-1-6). Digits from your full birth date (DD/MM/YYYY) are placed in their corresponding positions. Missing numbers indicate areas that need development, while repeated numbers show concentrated strengths.',
     },
+    faqs: [
+      { question: 'How do I fill the Lo Shu Grid?', answer: 'Place each digit from your birth date (day, month, year) into the cell for that digit on the 3×3 square. Zeroes are typically omitted.' },
+      { question: 'What do missing numbers mean?', answer: 'Traditional teaching treats missing digits as development edges or karmic lessons — educational symbolism, not a diagnosis.' },
+      { question: 'What are planes and arrows?', answer: 'Rows/columns are often read as mental, emotional, and practical planes. Arrows are modern pattern overlays used as teaching shortcuts.' },
+    ],
     relatedTools: [
       { href: '/tools/numerology', label: 'Full Numerology Profile' },
       { href: '/tools/numerology/life-path', label: 'Life Path Number' },
@@ -112,16 +133,25 @@ function withTrailingSlash(path: string): string {
   return path.endsWith('/') ? path : `${path}/`;
 }
 
-export function buildNumerologyMetadata(slug: string): Metadata {
+/** English-hardcoded bodies — index English only; locale rewrites stay noindex. */
+export async function buildNumerologyMetadata(slug: string): Promise<Metadata> {
   const seo = NUMEROLOGY_SEO[slug];
   if (!seo) return {};
   const canonical = withTrailingSlash(seo.canonical);
+  const locale = await getRequestLocale();
   return {
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: `${BASE_URL}${canonical}`,
+      languages: {
+        en: `${BASE_URL}${canonical}`,
+        'x-default': `${BASE_URL}${canonical}`,
+      },
     },
     openGraph: {
       title: seo.title,

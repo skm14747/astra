@@ -4,11 +4,11 @@ export default function Article() {
   return (
     <>
       <p>
-        <strong>Sade Sati</strong> is Saturn&apos;s 7.5-year transit through the three signs surrounding your natal
-        Moon — the 12th house, 1st house (over the Moon), and 2nd house from the Moon sign. It is the most talked-about
-        transit in Vedic astrology, often greeted with anxiety. But understanding its three phases, your{' '}
-        <Link href="/vedic/ashtakavarga">Ashtakavarga</Link> score, and the right remedies transforms Sade Sati from a
-        period of suffering into one of deep growth and lasting achievement.
+        <strong>Sade Sati</strong> is Saturn&apos;s transit through the three signs around your natal Moon — 12th from
+        Moon, over the Moon, then 2nd from Moon — roughly 7.5 years at ~2.5 years per sign. Timing comes from the same
+        sidereal positions Astra uses elsewhere (Lahiri ayanamsa, browser ephemeris). Pair the phase dates with your{' '}
+        <Link href="/vedic/ashtakavarga">Ashtakavarga</Link> bindus and a{' '}
+        <Link href="/vedic/sade-sati">Sade Sati check</Link> before jumping to remedies.
       </p>
 
       <h2>The Three Phases of Sade Sati</h2>

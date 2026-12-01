@@ -22,15 +22,21 @@ const POPULAR_TOOLS: { href: string; labelKey: TranslationKey }[] = [
 
 const RESOURCES: { href: string; labelKey: TranslationKey }[] = [
   { href: '/tools', labelKey: 'tools.title' },
+  { href: '/blog', labelKey: 'footer.guides' },
+  { href: '/methodology', labelKey: 'footer.methodology' },
   { href: '/how-it-works', labelKey: 'footer.howItWorks' },
   { href: '/about', labelKey: 'footer.about' },
+  { href: '/editorial-team', labelKey: 'footer.editorialTeam' },
+  { href: '/editorial-policy', labelKey: 'footer.editorialPolicy' },
+  { href: '/contact', labelKey: 'footer.contact' },
   { href: '/settings', labelKey: 'footer.settings' },
 ];
 
-const LEGAL: { href: string; label: string }[] = [
-  { href: '/privacy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Service' },
-  { href: '/disclaimer', label: 'Disclaimer' },
+const LEGAL: { href: string; labelKey: TranslationKey }[] = [
+  { href: '/privacy', labelKey: 'footer.privacyPolicy' },
+  { href: '/terms', labelKey: 'footer.terms' },
+  { href: '/disclaimer', labelKey: 'footer.disclaimer' },
+  { href: '/contact', labelKey: 'footer.contact' },
 ];
 
 export default function SiteFooter() {
@@ -97,10 +103,10 @@ export default function SiteFooter() {
           <p className="text-sm text-zinc-600">
             © 2026 Astra Destiny · {t('app.tagline')}
           </p>
-          <nav aria-label="Legal" className="flex gap-5">
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {LEGAL.map(l => (
-              <LocaleLink key={l.href} href={l.href} className="text-sm text-zinc-600 hover:text-zinc-400 transition-colors">
-                {l.label}
+              <LocaleLink key={l.labelKey} href={l.href} className="text-sm text-zinc-600 hover:text-zinc-400 transition-colors">
+                {t(l.labelKey)}
               </LocaleLink>
             ))}
           </nav>

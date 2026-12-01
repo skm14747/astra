@@ -1,6 +1,9 @@
 import { ALL_NAKSHATRA_SLUGS, getNakshatraArticle } from '@/lib/astrology/nakshatra-articles';
+import { getNakshatraEssay } from '@/lib/astrology/nakshatra-essays';
+import { getNakshatraDeep } from '@/lib/astrology/nakshatra-deep';
 import { notFound } from 'next/navigation';
 import LocaleLink from '@/components/shared/LocaleLink';
+import { FAQJsonLd } from '@/components/seo/JsonLd';
 
 export function generateStaticParams() {
   return ALL_NAKSHATRA_SLUGS.map(slug => ({ slug }));
@@ -11,6 +14,10 @@ export default async function NakshatraPage({ params }: { params: Promise<{ slug
   const article = getNakshatraArticle(slug);
   if (!article) notFound();
 
+  const essay = getNakshatraEssay(slug);
+  if (!essay) notFound();
+
+  const deep = getNakshatraDeep(slug);
   const { profile, degreeRange, rashi, pada } = article;
   const idx = article.index;
 
@@ -21,6 +28,9 @@ export default async function NakshatraPage({ params }: { params: Promise<{ slug
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
+      {deep?.faqs?.length ? (
+        <FAQJsonLd faqs={deep.faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+      ) : null}
       <div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
           {profile.name} Nakshatra
@@ -54,7 +64,17 @@ export default async function NakshatraPage({ params }: { params: Promise<{ slug
             </div>
           ))}
         </div>
+        {deep?.padaGuide ? (
+          <p className="text-zinc-400 text-sm leading-relaxed mt-4">{deep.padaGuide}</p>
+        ) : null}
       </div>
+
+      {deep?.deityMyth ? (
+        <div className="glass-card rounded-2xl p-6 space-y-3">
+          <h2 className="font-semibold text-zinc-100 text-lg">Deity &amp; Myth</h2>
+          <p className="text-zinc-300 text-sm leading-relaxed">{deep.deityMyth}</p>
+        </div>
+      ) : null}
 
       {/* Personality */}
       <div className="glass-card rounded-2xl p-6">
@@ -79,6 +99,55 @@ export default async function NakshatraPage({ params }: { params: Promise<{ slug
         <h2 className="font-semibold text-zinc-100 text-lg mb-3">Career &amp; Professional Life</h2>
         <p className="text-zinc-300 text-sm leading-relaxed">{profile.career}</p>
       </div>
+
+      {/* Unique essay sections — not profile field restitching */}
+      <div className="glass-card rounded-2xl p-6 space-y-3">
+        <h2 className="font-semibold text-zinc-100 text-lg">Vimshottari Dasha Start</h2>
+        <p className="text-zinc-300 text-sm leading-relaxed">{essay.dashaStart}</p>
+      </div>
+
+      <div className="glass-card rounded-2xl p-6 space-y-3">
+        <h2 className="font-semibold text-zinc-100 text-lg">Muhurta &amp; Electional Use</h2>
+        <p className="text-zinc-300 text-sm leading-relaxed">{essay.muhurtaUse}</p>
+      </div>
+
+      <div className="glass-card rounded-2xl p-6 space-y-3">
+        <h2 className="font-semibold text-zinc-100 text-lg">Relationships: Yoni &amp; Gana</h2>
+        <p className="text-zinc-300 text-sm leading-relaxed">{essay.relationships}</p>
+      </div>
+
+      <div className="glass-card rounded-2xl p-6 space-y-3">
+        <h2 className="font-semibold text-zinc-100 text-lg">What to Check Next on Your Kundli</h2>
+        <p className="text-zinc-300 text-sm leading-relaxed">{essay.practiceNote}</p>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          Use the <LocaleLink href="/vedic/nakshatra" className="text-violet-400 hover:text-violet-300">nakshatra calculator</LocaleLink> and the <LocaleLink href="/vedic/kundli" className="text-violet-400 hover:text-violet-300">kundli</LocaleLink> with the same Lahiri positions, then confirm matching details on <LocaleLink href="/vedic/compatibility" className="text-violet-400 hover:text-violet-300">kundli milan</LocaleLink>.
+        </p>
+      </div>
+
+      {deep?.remedies?.length ? (
+        <div className="glass-card rounded-2xl p-6">
+          <h2 className="font-semibold text-zinc-100 text-lg mb-3">Remedies &amp; Practical Upaya</h2>
+          <ul className="list-disc list-inside text-zinc-300 text-sm space-y-1">
+            {deep.remedies.map((r) => (
+              <li key={r.slice(0, 40)}>{r}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {deep?.faqs?.length ? (
+        <div className="glass-card rounded-2xl p-6">
+          <h2 className="font-semibold text-zinc-100 text-lg mb-4">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {deep.faqs.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="text-sm font-medium text-violet-300">{faq.q}</h3>
+                <p className="text-zinc-400 text-sm mt-1.5 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {/* Navigation */}
       <div className="flex justify-between items-center">

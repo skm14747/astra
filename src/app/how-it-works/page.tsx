@@ -76,7 +76,10 @@ export default function HowItWorksPage() {
           {t('hiw.cta.methodology')}
         </p>
         <div className="flex justify-center gap-4 flex-wrap">
-          <LocaleLink href="/vedic/kundli" className="cosmic-btn px-6 py-2.5 text-sm">
+          <LocaleLink href="/methodology" className="cosmic-btn px-6 py-2.5 text-sm">
+            {t('footer.methodology')}
+          </LocaleLink>
+          <LocaleLink href="/vedic/kundli" className="glass-card px-6 py-2.5 rounded-full text-zinc-300 text-sm font-medium hover:text-white transition">
             {t('hiw.cta.generateKundli')}
           </LocaleLink>
           <LocaleLink href="/llms-full.txt" className="glass-card px-6 py-2.5 rounded-full text-zinc-300 text-sm font-medium hover:text-white transition">

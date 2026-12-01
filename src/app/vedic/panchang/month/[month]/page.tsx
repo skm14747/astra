@@ -3,6 +3,7 @@ import LocaleLink from '@/components/shared/LocaleLink';
 import { calculatePanchang } from '@/lib/vedic/panchang';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import MonthPanchangView from '@/components/vedic/MonthPanchangView';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 const DEFAULT_OBSERVER = { latitude: 28.6139, longitude: 77.209 };
@@ -44,18 +45,17 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
   const name = MONTH_NAMES[parsed.month];
   const title = `Panchang ${name} ${parsed.year} — Monthly Hindu Calendar & Tithi List`;
   const description = `Complete Hindu Panchang for ${name} ${parsed.year}. Daily Tithi, Nakshatra, Yoga, Karana for every day of the month. New Delhi timings.`;
+  const locale = await getRequestLocale();
   return {
     title,
     description,
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: `/vedic/panchang/month/${slug}/`,
       languages: {
         'en': `/vedic/panchang/month/${slug}/`,
-        'hi': `/hi/vedic/panchang/month/${slug}/`,
-        'ne': `/ne/vedic/panchang/month/${slug}/`,
-        'pt': `/pt/vedic/panchang/month/${slug}/`,
-        'es': `/es/vedic/panchang/month/${slug}/`,
-        'ja': `/ja/vedic/panchang/month/${slug}/`,
         'x-default': `/vedic/panchang/month/${slug}/`,
       },
     },
@@ -93,6 +93,13 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
   const prevSlug = `${prevMonth.getFullYear()}-${String(prevMonth.getMonth() + 1).padStart(2, '0')}`;
   const nextSlug = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`;
 
+  const ekadashi = days.filter(d => d.panchang.tithi.name.includes('Ekadashi'));
+  const purnima = days.filter(d => d.panchang.tithi.name === 'Purnima');
+  const amavasya = days.filter(d => d.panchang.tithi.name === 'Amavasya');
+  const listDays = (rows: typeof days) => rows.map(d => String(d.day)).join(', ') || 'none';
+  const first = days[0];
+  const last = days[days.length - 1];
+
   return (
     <article className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-8">
       <BreadcrumbJsonLd items={[
@@ -115,14 +122,18 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
       />
 
       {/* SEO text */}
-      <section className="mt-8 border-t border-white/[0.04] pt-8">
-        <h2 className="font-display text-lg font-semibold text-zinc-300 mb-3">
-          Hindu Panchang for {monthName} {year}
+      <section className="mt-8 border-t border-white/[0.04] pt-8 space-y-4 max-w-3xl">
+        <h2 className="font-display text-lg font-semibold text-zinc-300">
+          What {monthName} {year} actually contains
         </h2>
-        <p className="text-sm text-zinc-500 leading-relaxed max-w-3xl">
-          This page lists the complete Hindu Panchang for every day in {monthName} {year}, showing the five
-          elements (Tithi, Nakshatra, Yoga, Karana, Vara) calculated for New Delhi using the Lahiri Ayanamsa.
-          Click any date to see the full daily Panchang with Rahu Kalam, Muhurta timings, and Hindu calendar details.
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          This month opens on {first.panchang.tithi.name} with the Moon in {first.panchang.nakshatra.name}, and it closes on {last.panchang.tithi.name} in {last.panchang.nakshatra.name}.
+          Purnima falls on {listDays(purnima)}. Amavasya falls on {listDays(amavasya)}. Ekadashi falls on {listDays(ekadashi)}.
+          Each row above is the Lahiri panchang for New Delhi at local morning, so a tithi that changes after sunrise is credited to the tithi in force at that calculation time.
+        </p>
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          Open a date for sunrise, Rahu Kalam, Gulika, Yamaganda, and Abhijit. Those clock times depend on the length of that day and will not match a neighbouring month.
+          Use the daily page, not this summary, when a ceremony needs an end time for the tithi.
         </p>
       </section>
 

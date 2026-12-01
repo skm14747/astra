@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { SITE_LOCALES, type SiteLocale } from '@/lib/i18n/locales';
 
-export const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
-export const DEFAULT_LOCALE = 'en';
+export const LOCALES = SITE_LOCALES;
+export const DEFAULT_LOCALE = 'en' satisfies SiteLocale;
 const LOCALE_COOKIE = 'astra-locale';
+const NON_DEFAULT_LOCALES = SITE_LOCALES.filter((l): l is Exclude<SiteLocale, 'en'> => l !== 'en');
 
 /**
  * Middleware handles locale-prefixed URLs for crawler indexability:
@@ -36,12 +38,16 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // /hi/*, /ne/*, /pt/* → rewrite to /* and set locale cookie
-  if (maybeLocale === 'hi' || maybeLocale === 'ne' || maybeLocale === 'pt' || maybeLocale === 'es' || maybeLocale === 'ja' || maybeLocale === 'fr' || maybeLocale === 'ko') {
+  // /hi/*, /ne/*, … → rewrite to /* and set locale cookie.
+  // Locale is also forwarded as a request header so server components
+  // (metadata, noindex) can see which URL the visitor actually opened.
+  if ((NON_DEFAULT_LOCALES as readonly string[]).includes(maybeLocale)) {
     const rest = segments.slice(2).join('/');
     const url = request.nextUrl.clone();
     url.pathname = rest ? `/${rest}` : '/';
-    const response = NextResponse.rewrite(url);
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set('x-locale', maybeLocale);
+    const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     response.cookies.set(LOCALE_COOKIE, maybeLocale, {
       path: '/',
       maxAge: 60 * 60 * 24 * 365,
@@ -52,7 +58,9 @@ export function middleware(request: NextRequest) {
   }
 
   // No locale prefix → English (default)
-  const response = NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-locale', 'en');
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
   // Only set cookie if not already set (don't override user's choice from settings)
   if (!request.cookies.get(LOCALE_COOKIE)) {
     response.cookies.set(LOCALE_COOKIE, 'en', {

@@ -4,6 +4,7 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { getAllMuhurtas } from '@/lib/vedic/muhurta';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import DatePanchangView from '@/components/vedic/DatePanchangView';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 const DEFAULT_OBSERVER = { latitude: 28.6139, longitude: 77.209 };
@@ -40,6 +41,18 @@ export async function generateStaticParams() {
   return params;
 }
 
+const CAUTION_YOGAS = new Set(['Vishkambha', 'Atiganda', 'Shula', 'Ganda', 'Vyaghata', 'Vajra', 'Vyatipata', 'Parigha', 'Vaidhriti']);
+
+function formatIst(d: Date | null): string {
+  if (!d) return 'unavailable';
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(d);
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ date: string }> }): Promise<Metadata> {
   const { date: slug } = await params;
   const d = parseDate(slug);
@@ -50,6 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   const dayName = DAY_NAMES_LONG[d.getUTCDay()];
 
   const panchang = calculatePanchang(d, DEFAULT_OBSERVER, 'lahiri');
+  const locale = await getRequestLocale();
 
   const title = `Panchang ${month} ${day}, ${year} (${dayName}) — ${panchang.tithi.name}, ${panchang.nakshatra.name}`;
   const description = `Hindu Panchang for ${dayName}, ${month} ${day}, ${year}: Tithi ${panchang.tithi.name} (${panchang.paksha}), Nakshatra ${panchang.nakshatra.name}, Yoga ${panchang.yoga.name}, Karana ${panchang.karana.name}. Sunrise, sunset, Rahu Kaal times for New Delhi.`;
@@ -57,15 +71,13 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   return {
     title,
     description,
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     alternates: {
       canonical: `/vedic/panchang/${slug}/`,
       languages: {
         'en': `/vedic/panchang/${slug}/`,
-        'hi': `/hi/vedic/panchang/${slug}/`,
-        'ne': `/ne/vedic/panchang/${slug}/`,
-        'pt': `/pt/vedic/panchang/${slug}/`,
-        'es': `/es/vedic/panchang/${slug}/`,
-        'ja': `/ja/vedic/panchang/${slug}/`,
         'x-default': `/vedic/panchang/${slug}/`,
       },
     },
@@ -139,16 +151,29 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
       />
 
       {/* SEO footer text */}
-      <section className="mt-12 border-t border-white/[0.04] pt-8">
-        <h2 className="font-display text-lg font-semibold text-zinc-300 mb-3">
-          About the Panchang for {month} {day}, {year}
+      <section className="mt-12 border-t border-white/[0.04] pt-8 space-y-4 max-w-3xl">
+        <h2 className="font-display text-lg font-semibold text-zinc-300">
+          Panchang for {dayName}, {month} {day}, {year}
         </h2>
-        <p className="text-sm text-zinc-500 leading-relaxed max-w-3xl">
-          This page shows the Hindu Panchang for {dayName}, {month} {day}, {year}, calculated for New Delhi, India using
-          the Lahiri (Chitrapaksha) Ayanamsa and NASA JPL DE-series planetary ephemeris. The five limbs (Pancha Anga)
-          — Tithi, Nakshatra, Yoga, Karana, and Vara — along with Masa, Samvatsara, Ayana, and Ritu are computed from
-          precise sidereal Sun and Moon positions. Muhurta timings including Rahu Kalam, Gulika Kalam, Yamaganda,
-          and Abhijit Muhurta are derived from sunrise and sunset.
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          For New Delhi on this date the almanac shows {panchang.paksha} paksha, tithi {panchang.tithi.name}, Moon in {panchang.nakshatra.name} nakshatra, yoga {panchang.yoga.name}, and karana {panchang.karana.name}.
+          The weekday is {panchang.vara.name}. The lunar month is {panchang.masa.name}{panchang.masa.isAdhika ? ' (Adhik Maas)' : ''}, {panchang.ritu} ritu, {panchang.ayana} ayana.
+          Vikram samvat {panchang.samvat.vikram}, Shaka {panchang.samvat.shaka}, samvatsara {panchang.samvat.samvatsara}.
+        </p>
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          Sunrise is {formatIst(panchang.sunrise)} IST and sunset is {formatIst(panchang.sunset)} IST. Rahu Kalam, Gulika Kalam, Yamaganda, and Abhijit Muhurta on this page are fractions of that day length, so they are not the same clock times as the day before.
+          A tithi often begins or ends in the middle of the civil date. If a vrata needs a specific tithi, use the end time shown above rather than the calendar date alone.
+        </p>
+        <p className="text-sm text-zinc-400 leading-relaxed">
+          {CAUTION_YOGAS.has(panchang.yoga.name)
+            ? `${panchang.yoga.name} is one of the yogas classical muhurta lists treat with caution for starting a new venture. It does not spoil the whole day — pair it with the tithi and avoid only the work that the muhurta table marks inauspicious.`
+            : `${panchang.yoga.name} is not in the short list of yogas usually avoided for fresh beginnings. Still match the activity to the choghadiya and to Rahu Kalam rather than to the yoga name alone.`}
+          {' '}
+          {panchang.karana.name === 'Vishti'
+            ? 'The karana is Vishti (Bhadra), which electional practice treats as poor for ceremonies and travel.'
+            : `The karana is ${panchang.karana.name}.`}
+          {' '}
+          Positions use the Lahiri ayanamsa and astronomy-engine (VSOP87 / modern lunar models), calculated in the browser for this latitude. Change the city on the main panchang if the ceremony is not in Delhi — sunrise moves with the place.
         </p>
       </section>
 

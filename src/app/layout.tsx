@@ -10,6 +10,7 @@ import { ProfileProvider } from "@/lib/profile/context";
 import { SettingsProvider } from "@/lib/settings/context";
 import SiteFooter from "@/components/shared/SiteFooter";
 import { ConsentBanner } from "@/components/shared/ConsentBanner";
+import AdSenseLoader from "@/components/ads/AdSenseLoader";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     template: '%s | Astra Destiny',
   },
   description:
-    'Free Vedic astrology calculator with 294 Jyotish tools — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. Try free now!',
+    'Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. Try free now!',
   keywords: [
     'vedic astrology', 'kundli', 'birth chart', 'jyotish', 'horoscope',
     'free kundli online', 'janam kundali', 'vedic birth chart calculator',
@@ -87,14 +88,14 @@ export const metadata: Metadata = {
     siteName: 'Astra Destiny',
     title: 'Astra Destiny — Free Vedic Astrology Calculator & Kundli Generator',
     description:
-      'Free Vedic astrology calculator with 294 Jyotish tools — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. BPHS-based, NASA-precision.',
+      'Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & Choghadiya. BPHS-based, astronomy-engine (VSOP87).',
     url: BASE_URL,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Astra Vedic Astrology' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Astra Destiny — Free Vedic Astrology Calculator',
-    description: 'Free Vedic astrology with 294 Jyotish tools — Kundli, Dasha, Yogas, Nakshatra & more.',
+    description: 'Free Vedic astrology with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra & more.',
     images: ['/og-image.png'],
   },
   icons: {
@@ -112,12 +113,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark">
       <head>
         <meta name="google-adsense-account" content="ca-pub-4058029196087745" />
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4058029196087745"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
         {/* Google Tag Manager */}
         <Script id="gtm-init" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -149,6 +144,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <BottomTabs />
             <LazyCommandPalette />
             <ConsentBanner />
+            <AdSenseLoader />
           </SettingsProvider>
         </ProfileProvider>
       </body>

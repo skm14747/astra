@@ -1,16 +1,31 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-export const metadata: Metadata = {
-  title: 'Venus-Mars Compatibility in Vedic Astrology — Romantic Chemistry Guide | Astra Destiny',
-  description: 'Venus-Mars compatibility in Vedic astrology: how these two planets of love and desire interact across signs to reveal romantic chemistry, attraction patterns, and relationship dynamics.',
-  keywords: ['venus mars compatibility', 'venus mars synastry', 'vedic astrology love compatibility', 'romantic chemistry astrology'],
-  alternates: { canonical: `${BASE_URL}/astrology/venus-mars-compatibility/` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // English-only body — locale rewrites stay noindex.
+  const locale = await getRequestLocale();
+  const canonical = `${BASE_URL}/astrology/venus-mars-compatibility/`;
+  return {
+    title: 'Venus-Mars Compatibility in Vedic Astrology — Romantic Chemistry Guide | Astra Destiny',
+    description: 'Venus-Mars compatibility in Vedic astrology: how these two planets of love and desire interact across signs to reveal romantic chemistry, attraction patterns, and relationship dynamics.',
+    keywords: ['venus mars compatibility', 'venus mars synastry', 'vedic astrology love compatibility', 'romantic chemistry astrology'],
+    robots: locale === 'en'
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
+    alternates: {
+      canonical,
+      languages: {
+        en: canonical,
+        'x-default': canonical,
+      },
+    },
+  };
+}
 
 const VENUS_IN_SIGNS = [
   { sign: 'Aries', trait: 'Bold, spontaneous romance. Falls in love quickly and passionately. Attracted to confidence and directness.' },

@@ -11,6 +11,7 @@ import type { Planet, Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
@@ -39,6 +40,7 @@ export default function TransitsPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🪐" title={t('transits.title')} description={t('empty.transits')} />
       <SeoIntro headingKey="seo.transits.heading" textKey="seo.transits.text" />
+      {VEDIC_SEO.transits.faqs && <ToolFaqs faqs={VEDIC_SEO.transits.faqs} />}
       {VEDIC_SEO.transits.relatedTools && <RelatedTools tools={VEDIC_SEO.transits.relatedTools} />}
     </div>
   );
@@ -105,6 +107,10 @@ export default function TransitsPage() {
           ))}
         </div>
       </div>
+
+      <SeoIntro headingKey="seo.transits.heading" textKey="seo.transits.text" />
+      {VEDIC_SEO.transits.faqs && <ToolFaqs faqs={VEDIC_SEO.transits.faqs} />}
+      {VEDIC_SEO.transits.relatedTools && <RelatedTools tools={VEDIC_SEO.transits.relatedTools} />}
     </div>
   );
 }

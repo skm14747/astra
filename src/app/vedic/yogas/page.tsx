@@ -6,6 +6,7 @@ import { detectAllYogas } from '@/lib/vedic/yogas';
 import { detectAllDoshas } from '@/lib/vedic/doshas';
 import SeoIntro from '@/components/seo/SeoIntro';
 import RelatedTools from '@/components/seo/RelatedTools';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -23,13 +24,16 @@ export default function YogasPage() {
     return { yogas: detectAllYogas(chart), doshas: detectAllDoshas(chart) };
   }, [chart]);
 
-  if (!chart) return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="✦" title={t('yogas.title')} description={t('empty.yogas')} />
-      <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
-      {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
-    </div>
-  );
+  if (!chart) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
+        <EmptyState icon="✦" title={t('yogas.title')} description={t('empty.yogas')} />
+        <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
+        {VEDIC_SEO.yogas.faqs && <ToolFaqs faqs={VEDIC_SEO.yogas.faqs} />}
+        {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
@@ -108,6 +112,10 @@ export default function YogasPage() {
           </div>
         </div>
       )}
+
+      <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
+      {VEDIC_SEO.yogas.faqs && <ToolFaqs faqs={VEDIC_SEO.yogas.faqs} />}
+      {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
     </div>
   );
 }

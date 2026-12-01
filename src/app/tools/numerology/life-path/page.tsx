@@ -3,6 +3,8 @@ import { useState, useMemo } from 'react';
 import { calculateLifePath } from '@/lib/numerology/core';
 import { LIFE_PATH_MEANINGS } from '@/lib/numerology/interpretations';
 import { NUMEROLOGY_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 export default function LifePathPage() {
@@ -96,10 +98,8 @@ export default function LifePathPage() {
         </>
       )}
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{NUMEROLOGY_SEO['life-path'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{NUMEROLOGY_SEO['life-path'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.numerology.lifePath.heading" textKey="seo.numerology.lifePath.text" fallbackHeading={NUMEROLOGY_SEO['life-path'].seoIntro.heading} fallbackText={NUMEROLOGY_SEO['life-path'].seoIntro.text} />
+      {NUMEROLOGY_SEO['life-path'].faqs && <ToolFaqs faqs={NUMEROLOGY_SEO['life-path'].faqs} />}
 
       {NUMEROLOGY_SEO['life-path'].relatedTools && (
         <div className="flex flex-wrap gap-2">

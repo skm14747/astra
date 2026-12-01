@@ -1,5 +1,7 @@
 'use client';
 import { WESTERN_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 export default function SynastryPage() {
@@ -48,10 +50,8 @@ export default function SynastryPage() {
         </div>
       </div>
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO.synastry.seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO.synastry.seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.synastry.heading" textKey="seo.western.synastry.text" fallbackHeading={WESTERN_SEO.synastry.seoIntro.heading} fallbackText={WESTERN_SEO.synastry.seoIntro.text} />
+      {WESTERN_SEO.synastry.faqs && <ToolFaqs faqs={WESTERN_SEO.synastry.faqs} />}
       {WESTERN_SEO.synastry.relatedTools && (
         <div className="flex flex-wrap gap-2">
           {WESTERN_SEO.synastry.relatedTools.map(t => (

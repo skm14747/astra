@@ -3,6 +3,8 @@ import { useState, useMemo } from 'react';
 import { calculateLoShuGrid } from '@/lib/numerology/core';
 import { LO_SHU_MISSING, LO_SHU_PRESENT } from '@/lib/numerology/interpretations';
 import { NUMEROLOGY_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 const GRID_LABELS = [
@@ -145,10 +147,8 @@ export default function LoShuGridPage() {
         </>
       )}
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.numerology.loShu.heading" textKey="seo.numerology.loShu.text" fallbackHeading={NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.heading} fallbackText={NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.text} />
+      {NUMEROLOGY_SEO['lo-shu-grid'].faqs && <ToolFaqs faqs={NUMEROLOGY_SEO['lo-shu-grid'].faqs} />}
 
       {NUMEROLOGY_SEO['lo-shu-grid'].relatedTools && (
         <div className="flex flex-wrap gap-2">

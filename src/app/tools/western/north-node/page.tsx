@@ -4,6 +4,8 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { getNorthNodeSign } from '@/lib/astronomy/asteroids';
 import { WESTERN_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 const NODE_AXIS: Record<string, { north: string; south: string }> = {
@@ -37,10 +39,8 @@ export default function NorthNodePage() {
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="☊" title="North Node Calculator" description="Enter your birth details to find your North Node sign." />
-      <div className="mt-8 space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO['north-node'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO['north-node'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.northNode.heading" textKey="seo.western.northNode.text" fallbackHeading={WESTERN_SEO['north-node'].seoIntro.heading} fallbackText={WESTERN_SEO['north-node'].seoIntro.text} />
+      {WESTERN_SEO['north-node'].faqs && <ToolFaqs faqs={WESTERN_SEO['north-node'].faqs} />}
     </div>
   );
 
@@ -80,10 +80,8 @@ export default function NorthNodePage() {
         </div>
       )}
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO['north-node'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO['north-node'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.northNode.heading" textKey="seo.western.northNode.text" fallbackHeading={WESTERN_SEO['north-node'].seoIntro.heading} fallbackText={WESTERN_SEO['north-node'].seoIntro.text} />
+      {WESTERN_SEO['north-node'].faqs && <ToolFaqs faqs={WESTERN_SEO['north-node'].faqs} />}
       {WESTERN_SEO['north-node'].relatedTools && (
         <div className="flex flex-wrap gap-2">
           {WESTERN_SEO['north-node'].relatedTools.map(t => (

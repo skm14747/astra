@@ -3,6 +3,8 @@ import { useState, useMemo } from 'react';
 import { calculateDestinyNumber, calculateSoulUrge, calculatePersonality } from '@/lib/numerology/core';
 import { LIFE_PATH_MEANINGS } from '@/lib/numerology/interpretations';
 import { NUMEROLOGY_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 export default function DestinyNumberPage() {
@@ -88,10 +90,8 @@ export default function DestinyNumberPage() {
         </>
       )}
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{NUMEROLOGY_SEO['destiny-number'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{NUMEROLOGY_SEO['destiny-number'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.numerology.destiny.heading" textKey="seo.numerology.destiny.text" fallbackHeading={NUMEROLOGY_SEO['destiny-number'].seoIntro.heading} fallbackText={NUMEROLOGY_SEO['destiny-number'].seoIntro.text} />
+      {NUMEROLOGY_SEO['destiny-number'].faqs && <ToolFaqs faqs={NUMEROLOGY_SEO['destiny-number'].faqs} />}
 
       {NUMEROLOGY_SEO['destiny-number'].relatedTools && (
         <div className="flex flex-wrap gap-2">

@@ -3,6 +3,8 @@ import { useState, useMemo, useEffect } from 'react';
 import { calculatePersonalYear, calculatePersonalMonth } from '@/lib/numerology/core';
 import { PERSONAL_YEAR_MEANINGS } from '@/lib/numerology/interpretations';
 import { NUMEROLOGY_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 export default function PersonalYearPage() {
@@ -106,10 +108,8 @@ export default function PersonalYearPage() {
         </div>
       </div>
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{NUMEROLOGY_SEO['personal-year'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{NUMEROLOGY_SEO['personal-year'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.numerology.personalYear.heading" textKey="seo.numerology.personalYear.text" fallbackHeading={NUMEROLOGY_SEO['personal-year'].seoIntro.heading} fallbackText={NUMEROLOGY_SEO['personal-year'].seoIntro.text} />
+      {NUMEROLOGY_SEO['personal-year'].faqs && <ToolFaqs faqs={NUMEROLOGY_SEO['personal-year'].faqs} />}
 
       {NUMEROLOGY_SEO['personal-year'].relatedTools && (
         <div className="flex flex-wrap gap-2">

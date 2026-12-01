@@ -4,6 +4,8 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { calculateSaturnReturns } from '@/lib/astronomy/asteroids';
 import { WESTERN_SEO } from '../seo';
+import SeoIntro from '@/components/seo/SeoIntro';
+import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
 
 const RETURN_THEMES: Record<number, { title: string; theme: string; advice: string }> = {
@@ -30,10 +32,8 @@ export default function SaturnReturnPage() {
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🪐" title="Saturn Return Calculator" description="Enter your birth details to find your Saturn Return dates." />
-      <div className="mt-8 space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO['saturn-return'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO['saturn-return'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.saturnReturn.heading" textKey="seo.western.saturnReturn.text" fallbackHeading={WESTERN_SEO['saturn-return'].seoIntro.heading} fallbackText={WESTERN_SEO['saturn-return'].seoIntro.text} />
+      {WESTERN_SEO['saturn-return'].faqs && <ToolFaqs faqs={WESTERN_SEO['saturn-return'].faqs} />}
     </div>
   );
 
@@ -75,10 +75,8 @@ export default function SaturnReturnPage() {
         })}
       </div>
 
-      <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-zinc-100">{WESTERN_SEO['saturn-return'].seoIntro.heading}</h2>
-        <p className="text-zinc-400 text-sm leading-relaxed">{WESTERN_SEO['saturn-return'].seoIntro.text}</p>
-      </div>
+      <SeoIntro headingKey="seo.western.saturnReturn.heading" textKey="seo.western.saturnReturn.text" fallbackHeading={WESTERN_SEO['saturn-return'].seoIntro.heading} fallbackText={WESTERN_SEO['saturn-return'].seoIntro.text} />
+      {WESTERN_SEO['saturn-return'].faqs && <ToolFaqs faqs={WESTERN_SEO['saturn-return'].faqs} />}
       {WESTERN_SEO['saturn-return'].relatedTools && (
         <div className="flex flex-wrap gap-2">
           {WESTERN_SEO['saturn-return'].relatedTools.map(t => (

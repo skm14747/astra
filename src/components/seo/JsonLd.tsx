@@ -19,7 +19,7 @@ export function WebSiteJsonLd() {
         '@type': 'WebSite',
         name: 'Astra Destiny',
         url: BASE_URL,
-        description: 'Free Vedic astrology calculators with 200+ Jyotish tools — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & more.',
+        description: 'Free Vedic astrology calculators with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha, Yogas, Nakshatra, Kundli Milan & more.',
         inLanguage: ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'],
         potentialAction: {
           '@type': 'SearchAction',
@@ -43,7 +43,7 @@ export function OrganizationJsonLd() {
         name: 'Astra Destiny',
         url: BASE_URL,
         logo: `${BASE_URL}/og-image.png`,
-        description: 'Free Vedic astrology calculator platform with NASA-precision ephemeris and BPHS-accurate algorithms.',
+        description: 'Free Vedic astrology calculator platform with astronomy-engine (VSOP87) positions and BPHS-accurate algorithms.',
         sameAs: [],
       }}
     />
@@ -60,19 +60,12 @@ export function WebAppJsonLd() {
         applicationCategory: 'LifestyleApplication',
         operatingSystem: 'Web',
         description:
-          'Free Vedic astrology calculator with 200+ Jyotish tools — Kundli, Dasha timelines, Yogas, Nakshatra, Kundli Milan & more.',
+          'Free Vedic astrology calculator with 294 Jyotish algorithms across 46 calculators — Kundli, Dasha timelines, Yogas, Nakshatra, Kundli Milan & more.',
         url: BASE_URL,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.8',
-          ratingCount: '150',
-          bestRating: '5',
-          worstRating: '1',
         },
         screenshot: `${BASE_URL}/og-image.png`,
         featureList: [

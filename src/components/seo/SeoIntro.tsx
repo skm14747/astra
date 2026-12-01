@@ -1,16 +1,15 @@
 'use client';
 
-import { useState } from 'react';
 import { useT } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/i18n';
+import { publisherGuide } from '@/content/publisher-guides';
+import { useSettings } from '@/lib/settings/context';
+import LocaleLink from '../shared/LocaleLink';
 
 /**
- * SeoIntro renders an educational content block below the tool UI.
- *
- * SSR strategy: the FULL text is always present in the DOM so crawlers
- * index it. Visual truncation uses CSS `line-clamp` on the container —
- * no text is sliced out of the HTML. The "Read more" button toggles the
- * clamp for human visitors.
+ * Educational copy under each tool. The full text is in the HTML — nothing
+ * is hidden behind a "read more" clamp. Ad review and readers both see the
+ * explanation without an extra click.
  */
 export default function SeoIntro({
   headingKey,
@@ -24,12 +23,14 @@ export default function SeoIntro({
   fallbackText?: string;
 }) {
   const t = useT();
-  const [expanded, setExpanded] = useState(false);
+  const { language } = useSettings();
   const rawText = t(textKey);
   const rawHeading = t(headingKey);
-  const text = rawText === textKey && fallbackText ? fallbackText : rawText;
-  const heading = rawHeading === headingKey && fallbackHeading ? fallbackHeading : rawHeading;
-  const isLong = text.length > 200;
+  const dictionaryText = rawText === textKey && fallbackText ? fallbackText : rawText;
+  const dictionaryHeading = rawHeading === headingKey && fallbackHeading ? fallbackHeading : rawHeading;
+  const guide = publisherGuide(textKey, language);
+  const heading = dictionaryHeading;
+  const paragraphs = guide?.paragraphs ?? dictionaryText.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
 
   return (
     <section
@@ -39,22 +40,18 @@ export default function SeoIntro({
       <h2 className="font-display text-lg font-semibold text-zinc-300 mb-3">
         {heading}
       </h2>
-      <div className="relative max-w-3xl">
-        <p
-          className={`text-sm text-zinc-500 leading-relaxed ${
-            isLong && !expanded ? 'line-clamp-4' : ''
-          }`}
-        >
-          {text}
+      <div className="max-w-3xl space-y-4">
+        {paragraphs.map(paragraph => (
+          <p key={paragraph.slice(0, 48)} className="text-sm text-zinc-400 leading-relaxed">
+            {paragraph}
+          </p>
+        ))}
+        <p className="text-xs text-zinc-500">
+          How we calculate:{' '}
+          <LocaleLink href="/methodology" className="text-violet-400/80 hover:text-violet-300 underline-offset-2 hover:underline">
+            Methodology
+          </LocaleLink>
         </p>
-        {isLong && !expanded && (
-          <button
-            onClick={() => setExpanded(true)}
-            className="mt-1 text-violet-400 hover:text-violet-300 transition-colors text-sm"
-          >
-            {t('seo.readMore')}
-          </button>
-        )}
       </div>
     </section>
   );
