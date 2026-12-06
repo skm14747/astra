@@ -7,7 +7,6 @@ import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getRashiName, getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -24,7 +23,6 @@ export default function WealthPage() {
       <EmptyState icon="💰" title={t('wealth.title')} description={t('empty.wealth')}  titleAs="h2" />
       <SeoIntro headingKey="seo.wealth.heading" textKey="seo.wealth.text" />
       {VEDIC_SEO.wealth.faqs && <ToolFaqs faqs={VEDIC_SEO.wealth.faqs} />}
-      {VEDIC_SEO.wealth.relatedTools && <RelatedTools tools={VEDIC_SEO.wealth.relatedTools} />}
     </div>
   );
 
@@ -72,7 +70,6 @@ export default function WealthPage() {
 
       <SeoIntro headingKey="seo.wealth.heading" textKey="seo.wealth.text" />
       {VEDIC_SEO.wealth.faqs && <ToolFaqs faqs={VEDIC_SEO.wealth.faqs} />}
-      {VEDIC_SEO.wealth.relatedTools && <RelatedTools tools={VEDIC_SEO.wealth.relatedTools} />}
     </div>
   );
 }

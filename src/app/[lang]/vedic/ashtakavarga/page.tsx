@@ -8,7 +8,6 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import type { GrahaPlanet, Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -31,7 +30,6 @@ export default function AshtakavargaPage() {
       <EmptyState icon="☉" title={t('ashtakavarga.title')} description={t('empty.ashtakavarga')}  titleAs="h2" />
       <SeoIntro headingKey="seo.ashtakavarga.heading" textKey="seo.ashtakavarga.text" />
       {VEDIC_SEO.ashtakavarga.faqs && <ToolFaqs faqs={VEDIC_SEO.ashtakavarga.faqs} />}
-      {VEDIC_SEO.ashtakavarga.relatedTools && <RelatedTools tools={VEDIC_SEO.ashtakavarga.relatedTools} />}
     </div>
   );
 
@@ -106,7 +104,6 @@ export default function AshtakavargaPage() {
 
       <SeoIntro headingKey="seo.ashtakavarga.heading" textKey="seo.ashtakavarga.text" />
       {VEDIC_SEO.ashtakavarga.faqs && <ToolFaqs faqs={VEDIC_SEO.ashtakavarga.faqs} />}
-      {VEDIC_SEO.ashtakavarga.relatedTools && <RelatedTools tools={VEDIC_SEO.ashtakavarga.relatedTools} />}
     </div>
   );
 }

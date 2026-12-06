@@ -5,7 +5,6 @@ import EmptyState from '@/components/shared/EmptyState';
 import { generateExpandedRemedies } from '@/lib/vedic/remedies';
 import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT, type TranslationKey } from '@/lib/i18n';
@@ -31,7 +30,6 @@ export default function RemediesPage() {
       <EmptyState icon="💎" title={t('remedies.title')} description={t('empty.remedies')}  titleAs="h2" />
       <SeoIntro headingKey="seo.remedies.heading" textKey="seo.remedies.text" />
       {VEDIC_SEO.remedies.faqs && <ToolFaqs faqs={VEDIC_SEO.remedies.faqs} />}
-      {VEDIC_SEO.remedies.relatedTools && <RelatedTools tools={VEDIC_SEO.remedies.relatedTools} />}
     </div>
   );
 
@@ -98,7 +96,6 @@ export default function RemediesPage() {
 
       <SeoIntro headingKey="seo.remedies.heading" textKey="seo.remedies.text" />
       {VEDIC_SEO.remedies.faqs && <ToolFaqs faqs={VEDIC_SEO.remedies.faqs} />}
-      {VEDIC_SEO.remedies.relatedTools && <RelatedTools tools={VEDIC_SEO.remedies.relatedTools} />}
     </div>
   );
 }

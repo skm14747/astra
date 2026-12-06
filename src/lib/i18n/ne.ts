@@ -690,6 +690,9 @@ export const ne: Record<TranslationKey, string> = {
 
   // ─── सम्बन्धित साधनहरू (Related Tools Labels) ───
   'related.title': 'अन्य उपयोगी साधनहरू',
+  'related.articles': 'थप पढ्नुहोस्',
+  'related.guide': 'विषय मार्गदर्शिका',
+  'breadcrumb.home': 'गृहपृष्ठ',
   'related.kundli': 'लग्न कुण्डली (चिना)',
   'related.divisional': 'वर्ग कुण्डलीहरू',
   'related.yogas': 'योग तथा दोष विचार',

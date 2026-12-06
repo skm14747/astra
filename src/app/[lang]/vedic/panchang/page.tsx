@@ -5,7 +5,6 @@ import { useSettings } from '@/lib/settings/context';
 import { calculatePanchang } from '@/lib/vedic/panchang';
 import { getAllMuhurtas } from '@/lib/vedic/muhurta';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -313,7 +312,6 @@ export default function PanchangPage() {
       )}
       <SeoIntro headingKey="seo.panchang.heading" textKey="seo.panchang.text" />
       {VEDIC_SEO.panchang.faqs && <ToolFaqs faqs={VEDIC_SEO.panchang.faqs} />}
-      {VEDIC_SEO.panchang.relatedTools && <RelatedTools tools={VEDIC_SEO.panchang.relatedTools} />}
     </article>
   );
 }

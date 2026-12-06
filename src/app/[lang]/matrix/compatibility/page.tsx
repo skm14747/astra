@@ -7,7 +7,6 @@ import { calculateMatrixCompatibility } from '@/lib/matrix/compatibility';
 import { useLocalizedArcana } from '@/lib/matrix/arcana-i18n';
 import { useT } from '@/lib/i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { MATRIX_SEO } from '../seo';
 
 export default function MatrixCompatibilityPage() {
@@ -34,7 +33,6 @@ export default function MatrixCompatibilityPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="❤️" title={t('matrixCompat.title')} description={t('empty.matrixCompat')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixCompat.heading" textKey="seo.matrixCompat.text" />
-      {MATRIX_SEO.compatibility.relatedTools && <RelatedTools tools={MATRIX_SEO.compatibility.relatedTools} />}
     </div>
   );
 
@@ -104,7 +102,6 @@ export default function MatrixCompatibilityPage() {
         </>
       )}
       <SeoIntro headingKey="seo.matrixCompat.heading" textKey="seo.matrixCompat.text" />
-      {MATRIX_SEO.compatibility.relatedTools && <RelatedTools tools={MATRIX_SEO.compatibility.relatedTools} />}
     </div>
   );
 }

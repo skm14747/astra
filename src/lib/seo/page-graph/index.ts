@@ -10,6 +10,7 @@ export type { ClusterId, LinkEdge, Localization, PageNode, PageType } from './ty
 export { CLUSTERS, CLUSTER_BY_ID, clusterForPath } from './clusters';
 export { PAGE_NODES, nodeFor, localeUrl } from './nodes';
 export { GSC_PROTECTED_URLS, toolKeyForPath, toolLocalization, toolLocalizationParts } from './localization';
+export { toolAnchor } from './anchors';
 
 const MAX_RELATED_TOOLS = 5;
 const MAX_TOOL_ARTICLES = 3;
@@ -20,6 +21,7 @@ export interface GraphLink {
   path: string;
   url: string;
   anchor: string;
+  description?: string;
 }
 
 function linkable(locale: SiteLocale, path: string, self?: string): PageNode | null {
@@ -60,7 +62,7 @@ function pickTargets(locale: SiteLocale, paths: string[], self: string, max: num
 }
 
 function toLinks(locale: SiteLocale, paths: string[], self: string, max: number): GraphLink[] {
-  return pickTargets(locale, paths, self, max).map((n) => ({ path: n.path, url: n.url, anchor: anchorFor(n) }));
+  return pickTargets(locale, paths, self, max).map((n) => ({ path: n.path, url: n.url, anchor: anchorFor(n), description: n.description }));
 }
 
 function vedicRelated(path: string): string[] {
@@ -167,6 +169,27 @@ export function pillarLinks(locale: SiteLocale): GraphLink[] {
     ...l,
     anchor: CLUSTERS.find((c) => c.hub === l.path)?.name[locale] ?? l.anchor,
   }));
+}
+
+export interface Crumb {
+  name: string;
+  /** English (locale-free) path; renderers add the locale prefix. */
+  path: string;
+}
+
+/**
+ * Breadcrumb trail for a tool: Home → /vedic/ hub (Vedic tools) → cluster pillar → page.
+ * Hub and pillar levels appear only when indexable in the locale.
+ */
+export function breadcrumbTrail(locale: SiteLocale, path: string, label: string, labels: { home: string; vedicHub: string }): Crumb[] {
+  const trail: Crumb[] = [{ name: labels.home, path: '/' }];
+  if (path.startsWith('/vedic/') && path !== '/vedic/' && linkable(locale, '/vedic/')) {
+    trail.push({ name: labels.vedicHub, path: '/vedic/' });
+  }
+  const pillar = pillarFor(locale, path);
+  if (pillar) trail.push({ name: pillar.anchor, path: pillar.path });
+  trail.push({ name: label, path });
+  return trail;
 }
 
 /** Whether a page should be indexed in a locale. Unknown pages fall back to English-only. */

@@ -4,7 +4,6 @@ import EmptyState from '@/components/shared/EmptyState';
 import { getAllNadiPoints, calculateNadiAmsha } from '@/lib/vedic/nadi';
 import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -19,7 +18,6 @@ export default function NadiPage() {
       <EmptyState icon="🔱" title={t('nadi.title')} description={t('empty.nadi')}  titleAs="h2" />
       <SeoIntro headingKey="seo.nadi.heading" textKey="seo.nadi.text" />
       {VEDIC_SEO.nadi.faqs && <ToolFaqs faqs={VEDIC_SEO.nadi.faqs} />}
-      {VEDIC_SEO.nadi.relatedTools && <RelatedTools tools={VEDIC_SEO.nadi.relatedTools} />}
     </div>
   );
 
@@ -65,7 +63,6 @@ export default function NadiPage() {
 
       <SeoIntro headingKey="seo.nadi.heading" textKey="seo.nadi.text" />
       {VEDIC_SEO.nadi.faqs && <ToolFaqs faqs={VEDIC_SEO.nadi.faqs} />}
-      {VEDIC_SEO.nadi.relatedTools && <RelatedTools tools={VEDIC_SEO.nadi.relatedTools} />}
     </div>
   );
 }

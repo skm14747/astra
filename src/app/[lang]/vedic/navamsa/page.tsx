@@ -7,7 +7,6 @@ import ExportButton from '@/components/shared/ExportButton';
 import SouthIndianChart from '@/components/vedic/SouthIndianChart';
 import { getAllVargas } from '@/lib/vedic/vargas';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -48,7 +47,6 @@ export default function NavamsaPage() {
         <EmptyState icon="◎" title={t('navamsa.title')} description={t('navamsa.subtitle')}  titleAs="h2" />
         <SeoIntro headingKey={'seo.divisional.heading'} textKey={'seo.divisional.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
         {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-        {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
       </div>
     );
   }
@@ -151,7 +149,6 @@ export default function NavamsaPage() {
 
       <SeoIntro headingKey={'seo.divisional.heading'} textKey={'seo.divisional.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-      {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
     </div>
   );
 }

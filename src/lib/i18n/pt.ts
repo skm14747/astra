@@ -690,6 +690,9 @@ export const pt: Record<TranslationKey, string> = {
 
   // ─── Rótulos de Ferramentas Relacionadas (Related Tools Labels) ───
   'related.title': 'Explore Outras Ferramentas',
+  'related.articles': 'Leia também',
+  'related.guide': 'Guia do tema',
+  'breadcrumb.home': 'Início',
   'related.kundli': 'Mapa Astral Védico (Kundli)',
   'related.divisional': 'Mapas Divisionais (Vargas)',
   'related.yogas': 'Yogas & Doshas Natalícios',

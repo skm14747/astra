@@ -629,6 +629,9 @@ export const ja: Record<TranslationKey, string> = {
 
   // ─── 関連ツール ───
   'related.title': '関連ツール',
+  'related.articles': '関連記事',
+  'related.guide': 'テーマガイド',
+  'breadcrumb.home': 'ホーム',
   'related.kundli': '星座チャート（ホロスコープ）',
   'related.divisional': '分割チャート（D1〜D60）',
   'related.yogas': 'ヨーガ＆ドーシャ',

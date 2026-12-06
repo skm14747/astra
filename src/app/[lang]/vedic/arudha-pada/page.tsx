@@ -7,7 +7,6 @@ import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiNameByKey, getArudhaLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -32,7 +31,6 @@ export default function ArudhaPadaPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="◈" title={t('arudhaPada.title')} description={t('arudhaPada.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.arudha-pada.heading" textKey="seo.arudha-pada.text" />
-      {VEDIC_SEO['arudha-pada'].relatedTools && <RelatedTools tools={VEDIC_SEO['arudha-pada'].relatedTools} />}
     </div>
   );
 
@@ -88,7 +86,6 @@ export default function ArudhaPadaPage() {
       </div>
 
       <SeoIntro headingKey="seo.arudha-pada.heading" textKey="seo.arudha-pada.text" />
-      {VEDIC_SEO['arudha-pada'].relatedTools && <RelatedTools tools={VEDIC_SEO['arudha-pada'].relatedTools} />}
     </div>
   );
 }

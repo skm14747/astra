@@ -1,6 +1,6 @@
 # Internal link graph audit — 2026-12-06
 
-Pages in graph: 552 (275 indexable). Links: 1735.
+Pages in graph: 552 (283 indexable). Links: 1808.
 
 ## Summary
 
@@ -18,7 +18,7 @@ Pages in graph: 552 (275 indexable). Links: 1735.
 
 | Locale | Full | Partial | None | Indexable | Kept indexed by clicks |
 |---|---|---|---|---|---|
-| en | 201 | 0 | 8 | 201 | 0 |
+| en | 209 | 0 | 0 | 209 | 0 |
 | hi | 5 | 34 | 10 | 7 | 2 |
 | ne | 5 | 7 | 37 | 6 | 1 |
 | pt | 5 | 7 | 37 | 12 | 7 |
@@ -32,10 +32,10 @@ Pages in graph: 552 (275 indexable). Links: 1735.
 - en:/how-it-works/ (hub) in 1, out 0
 - en:/horoscope/today/ (hub) in 1, out 0
 - en:/rashifal/ (hub) in 1, out 0
-- en:/tools/western/lilith/ (tool) in 2, out 8
-- en:/tools/western/chiron/ (tool) in 2, out 8
-- en:/tools/western/saturn-return/ (tool) in 2, out 8
-- en:/tools/western/north-node/ (tool) in 2, out 8
+- en:/tools/western/lilith/ (tool) in 2, out 9
+- en:/tools/western/chiron/ (tool) in 2, out 9
+- en:/tools/western/saturn-return/ (tool) in 2, out 9
+- en:/tools/western/north-node/ (tool) in 2, out 9
 - hi:/ (home) in 0, out 5
 - hi:/tools/ (hub) in 1, out 2
 - hi:/how-it-works/ (hub) in 1, out 0

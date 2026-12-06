@@ -26,6 +26,7 @@ function makeNode(
   type: PageType,
   title: string,
   localization: Localization,
+  description?: string,
 ): PageNode {
   const url = localeUrl(locale, path);
   const protectedByClicks = locale !== 'en' && localization !== 'full' && GSC_PROTECTED_URLS.has(url);
@@ -41,6 +42,7 @@ function makeNode(
     indexable: localization === 'full' || protectedByClicks,
     protectedByClicks,
     equivalentId: path,
+    description,
   };
 }
 
@@ -91,27 +93,32 @@ function buildNodes(): PageNode[] {
       const loc: Localization = copy
         ? locale === 'en' || reviewed(locale, `learn/${cluster.id}`) ? 'full' : 'partial'
         : 'none';
-      nodes.push(makeNode(locale, cluster.hub, 'pillar', copy?.title ?? cluster.name[locale], loc));
+      nodes.push(makeNode(locale, cluster.hub, 'pillar', copy?.title ?? cluster.name[locale], loc, copy?.description));
     }
 
     for (const [slug, seo] of Object.entries(VEDIC_SEO)) {
       const path = slash(seo.canonical);
       const key = toolKeyForPath(path) ?? slug;
-      const title = localizedTool(locale, key)?.title ?? VEDIC_SEO_LOCALES[locale]?.[slug]?.title ?? seo.title;
-      nodes.push(makeNode(locale, path, 'tool', title, toolLocalization(locale, key)));
+      const copy = localizedTool(locale, key);
+      const override = VEDIC_SEO_LOCALES[locale]?.[slug];
+      const title = copy?.title ?? override?.title ?? seo.title;
+      const description = copy?.description ?? override?.description ?? (locale === 'en' ? seo.description : undefined);
+      nodes.push(makeNode(locale, path, 'tool', title, toolLocalization(locale, key), description));
     }
 
     for (const [slug, seo] of Object.entries(MATRIX_SEO)) {
       const path = `/matrix/${slug}/`;
       const key = `matrix/${slug}`;
-      const title = localizedTool(locale, key)?.title ?? seo.title;
-      nodes.push(makeNode(locale, path, 'tool', title, toolLocalization(locale, key)));
+      const copy = localizedTool(locale, key);
+      const title = copy?.title ?? seo.title;
+      const description = copy?.description ?? (locale === 'en' ? seo.description : undefined);
+      nodes.push(makeNode(locale, path, 'tool', title, toolLocalization(locale, key), description));
     }
 
     for (const post of BLOG_POSTS) {
       const path = `/blog/${post.slug}/`;
       if (locale === 'en') {
-        nodes.push(makeNode(locale, path, 'article', post.title, 'full'));
+        nodes.push(makeNode(locale, path, 'article', post.title, 'full', post.description));
         continue;
       }
       const tr = blogTranslation(locale, post.slug);
@@ -124,10 +131,10 @@ function buildNodes(): PageNode[] {
     for (const a of ASTROLOGY_EDITORIALS) nodes.push(makeNode(locale, a.path, 'article', a.title, 'full'));
     for (const [slug, seo] of Object.entries(NUMEROLOGY_SEO)) {
       const path = slug === 'hub' ? '/tools/numerology/' : `/tools/numerology/${slug}/`;
-      nodes.push(makeNode(locale, path, 'tool', seo.title, 'full'));
+      nodes.push(makeNode(locale, path, 'tool', seo.title, 'full', seo.description));
     }
     for (const [slug, seo] of Object.entries(WESTERN_SEO)) {
-      nodes.push(makeNode(locale, `/tools/western/${slug}/`, 'tool', seo.title, 'full'));
+      nodes.push(makeNode(locale, `/tools/western/${slug}/`, 'tool', seo.title, 'full', seo.description));
     }
     for (const slug of PLANET_IN_HOUSE_SLUGS) {
       nodes.push(makeNode(locale, `/astrology/${slug}/`, 'programmatic', slug.replace(/-/g, ' '), 'full'));

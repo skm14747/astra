@@ -6,7 +6,6 @@ import { calculateMatrix } from '@/lib/matrix/core';
 import { useLocalizedArcana } from '@/lib/matrix/arcana-i18n';
 import { useT } from '@/lib/i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { MATRIX_SEO } from '../seo';
 
 export default function MatrixTimelinePage() {
@@ -31,7 +30,6 @@ export default function MatrixTimelinePage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="📊" title={t('matrixTimeline.title')} description={t('empty.matrixTimeline')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixTimeline.heading" textKey="seo.matrixTimeline.text" />
-      {MATRIX_SEO.timeline.relatedTools && <RelatedTools tools={MATRIX_SEO.timeline.relatedTools} />}
     </div>
   );
 
@@ -110,7 +108,6 @@ export default function MatrixTimelinePage() {
         </div>
       </div>
       <SeoIntro headingKey="seo.matrixTimeline.heading" textKey="seo.matrixTimeline.text" />
-      {MATRIX_SEO.timeline.relatedTools && <RelatedTools tools={MATRIX_SEO.timeline.relatedTools} />}
     </div>
   );
 }

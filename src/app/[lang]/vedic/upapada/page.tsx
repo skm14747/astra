@@ -9,7 +9,6 @@ import { RASHI_NAMES, RASHI_LORDS } from '@/lib/vedic/constants';
 import type { RashiIndex, Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName, getRashiNameByKey } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -46,7 +45,6 @@ export default function UpapadaPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="💍" title="Upapada Lagna Calculator" description="Enter your birth details to find your Jaimini marriage indicator."  titleAs="h2" />
       <SeoIntro headingKey="seo.upapada.heading" textKey="seo.upapada.text" />
-      {VEDIC_SEO.upapada.relatedTools && <RelatedTools tools={VEDIC_SEO.upapada.relatedTools} />}
     </div>
   );
 
@@ -124,7 +122,6 @@ export default function UpapadaPage() {
       </div>
 
       <SeoIntro headingKey="seo.upapada.heading" textKey="seo.upapada.text" />
-      {VEDIC_SEO.upapada.relatedTools && <RelatedTools tools={VEDIC_SEO.upapada.relatedTools} />}
     </div>
   );
 }

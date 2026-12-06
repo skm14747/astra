@@ -6,7 +6,6 @@ import { getSunrise, getSunset } from '@/lib/astronomy/engine';
 import { getAllMuhurtas, getCurrentHora, isAmritSiddhiYoga, isRaviPushyaYoga, isGuruPushyaYoga } from '@/lib/vedic/muhurta';
 import { calculatePanchang } from '@/lib/vedic/panchang';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -198,7 +197,6 @@ export default function MuhurtaPage() {
       </div>
       <SeoIntro headingKey="seo.muhurta.heading" textKey="seo.muhurta.text" />
       {VEDIC_SEO.muhurta.faqs && <ToolFaqs faqs={VEDIC_SEO.muhurta.faqs} />}
-      {VEDIC_SEO.muhurta.relatedTools && <RelatedTools tools={VEDIC_SEO.muhurta.relatedTools} />}
     </article>
   );
 }

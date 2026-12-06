@@ -11,7 +11,6 @@ import ExportButton from '@/components/shared/ExportButton';
 import type { PositionKey } from '@/lib/matrix/interpretations';
 import { useT } from '@/lib/i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { MATRIX_SEO } from '../seo';
 
 const LABEL_TO_POSITION: Record<string, PositionKey> = {
@@ -112,7 +111,6 @@ export default function MatrixChartPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="✦" title={t('matrixChart.title')} description={t('empty.matrix')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixChart.heading" textKey="seo.matrixChart.text" />
-      {MATRIX_SEO.chart.relatedTools && <RelatedTools tools={MATRIX_SEO.chart.relatedTools} />}
     </div>
   );
 
@@ -354,7 +352,6 @@ export default function MatrixChartPage() {
         </div>
       )}
       <SeoIntro headingKey="seo.matrixChart.heading" textKey="seo.matrixChart.text" />
-      {MATRIX_SEO.chart.relatedTools && <RelatedTools tools={MATRIX_SEO.chart.relatedTools} />}
     </div>
   );
 }

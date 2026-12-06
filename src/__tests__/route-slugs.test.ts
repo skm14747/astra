@@ -10,12 +10,14 @@ describe('isKnownDynamicSlug', () => {
     for (const slug of ALL_NAKSHATRA_SLUGS) expect(isKnownDynamicSlug(`/nakshatras/${slug}/`)).toBe(true);
     for (const post of BLOG_POSTS) expect(isKnownDynamicSlug(`/blog/${post.slug}/`)).toBe(true);
     expect(isKnownDynamicSlug('/astrology/sun-in-1st-house/')).toBe(true);
+    expect(isKnownDynamicSlug('/learn/birth-chart/')).toBe(true);
   });
 
   it('rejects unknown slugs and impossible dates', () => {
     expect(isKnownDynamicSlug('/blog/not-a-post/')).toBe(false);
     expect(isKnownDynamicSlug('/astrology/sun-in-13th-house/')).toBe(false);
     expect(isKnownDynamicSlug('/nakshatras/foo/')).toBe(false);
+    expect(isKnownDynamicSlug('/learn/not-a-cluster/')).toBe(false);
     expect(isKnownDynamicSlug('/vedic/panchang/2026-02-31/')).toBe(false);
     expect(isKnownDynamicSlug('/vedic/panchang/month/2026-13/')).toBe(false);
   });

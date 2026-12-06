@@ -690,6 +690,9 @@ export const en = {
 
   // ─── Related Tools Labels ───
   'related.title': 'Related Tools',
+  'related.articles': 'Read more',
+  'related.guide': 'Topic guide',
+  'breadcrumb.home': 'Home',
   'related.kundli': 'Birth Chart (Kundli)',
   'related.divisional': 'Divisional Charts (D1–D60)',
   'related.yogas': 'Yogas & Doshas',

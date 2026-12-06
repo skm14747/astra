@@ -9,7 +9,6 @@ import { RASHI_GLYPH, PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiNameByKey } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -56,7 +55,6 @@ export default function VarshphalPage() {
       <EmptyState icon="📅" title={t('varshphal.title')} description={t('varshphal.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.varshphal.heading" textKey="seo.varshphal.text" />
       {VEDIC_SEO.varshphal.faqs && <ToolFaqs faqs={VEDIC_SEO.varshphal.faqs} />}
-      {VEDIC_SEO.varshphal.relatedTools && <RelatedTools tools={VEDIC_SEO.varshphal.relatedTools} />}
     </div>
   );
 
@@ -149,7 +147,6 @@ export default function VarshphalPage() {
 
       <SeoIntro headingKey="seo.varshphal.heading" textKey="seo.varshphal.text" />
       {VEDIC_SEO.varshphal.faqs && <ToolFaqs faqs={VEDIC_SEO.varshphal.faqs} />}
-      {VEDIC_SEO.varshphal.relatedTools && <RelatedTools tools={VEDIC_SEO.varshphal.relatedTools} />}
     </div>
   );
 }

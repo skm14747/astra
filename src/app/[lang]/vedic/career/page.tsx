@@ -6,7 +6,6 @@ import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getDignityLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -23,7 +22,6 @@ export default function CareerPage() {
       <EmptyState icon="💼" title={t('career.title')} description={t('empty.career')}  titleAs="h2" />
       <SeoIntro headingKey="seo.career.heading" textKey="seo.career.text" />
       {VEDIC_SEO.career.faqs && <ToolFaqs faqs={VEDIC_SEO.career.faqs} />}
-      {VEDIC_SEO.career.relatedTools && <RelatedTools tools={VEDIC_SEO.career.relatedTools} />}
     </div>
   );
 
@@ -60,7 +58,6 @@ export default function CareerPage() {
 
       <SeoIntro headingKey="seo.career.heading" textKey="seo.career.text" />
       {VEDIC_SEO.career.faqs && <ToolFaqs faqs={VEDIC_SEO.career.faqs} />}
-      {VEDIC_SEO.career.relatedTools && <RelatedTools tools={VEDIC_SEO.career.relatedTools} />}
     </div>
   );
 }

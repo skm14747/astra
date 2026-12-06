@@ -11,7 +11,6 @@ import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -51,7 +50,6 @@ export default function SadeSatiPage() {
       <EmptyState icon="🪐" title={t('sadeSati.title')} description={t('empty.sadeSati')}  titleAs="h2" />
       <SeoIntro headingKey="seo.sadeSati.heading" textKey="seo.sadeSati.text" />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-      {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
     </div>
   );
 
@@ -147,7 +145,6 @@ export default function SadeSatiPage() {
 
       <SeoIntro headingKey="seo.sadeSati.heading" textKey="seo.sadeSati.text" />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-      {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
     </div>
   );
 }

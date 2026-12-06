@@ -140,9 +140,10 @@ describe('Per-tool BreadcrumbJsonLd', () => {
   const layoutSlugs = getLayoutSlugs();
 
   for (const slug of layoutSlugs) {
-    it(`${slug}/layout.tsx renders BreadcrumbJsonLd`, () => {
+    it(`${slug}/layout.tsx renders breadcrumbs (BreadcrumbList JSON-LD via ToolBreadcrumbs)`, () => {
       const src = fs.readFileSync(path.join(VEDIC_DIR, slug, 'layout.tsx'), 'utf8');
-      expect(src).toContain('<BreadcrumbJsonLd');
+      expect(src).toMatch(/<ToolBreadcrumbs path="\/vedic\/[^"]+\/"|<BreadcrumbJsonLd/);
+      expect(src).toContain('<ClusterLinks');
     });
   }
 });

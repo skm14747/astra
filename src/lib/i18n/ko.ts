@@ -690,6 +690,9 @@ export const ko: Record<TranslationKey, string> = {
 
   // ─── Related Tools Labels ───
   'related.title': '관련 도구',
+  'related.articles': '관련 글',
+  'related.guide': '주제 가이드',
+  'breadcrumb.home': '홈',
   'related.kundli': '출생 차트 (쿤들리)',
   'related.divisional': '분할 차트 (D1–D60)',
   'related.yogas': '요가 & 도샤',

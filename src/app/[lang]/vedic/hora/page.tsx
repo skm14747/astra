@@ -6,7 +6,6 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { getFullDayHoras, type HoraPeriod } from '@/lib/vedic/muhurta';
 import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -133,7 +132,6 @@ export default function HoraPage() {
       </div>
       <SeoIntro headingKey="seo.hora.heading" textKey="seo.hora.text" />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-      {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
     </div>
   );
 
@@ -192,7 +190,6 @@ export default function HoraPage() {
 
       <SeoIntro headingKey="seo.hora.heading" textKey="seo.hora.text" />
       {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
-      {seo.relatedTools && <RelatedTools tools={seo.relatedTools} />}
     </div>
   );
 }

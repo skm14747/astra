@@ -8,7 +8,6 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName, getRashiNameByKey, getAkLesson } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { VEDIC_SEO } from '../seo';
 import { getAtmakarakaInterpretation, getKarakamshaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
@@ -36,7 +35,6 @@ export default function AtmakarakaPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🔱" title={t('atmakaraka.title')} description={t('atmakaraka.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.atmakaraka.heading" textKey="seo.atmakaraka.text" />
-      {VEDIC_SEO.atmakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.atmakaraka.relatedTools} />}
     </div>
   );
 
@@ -116,7 +114,6 @@ export default function AtmakarakaPage() {
       </div>
 
       <SeoIntro headingKey="seo.atmakaraka.heading" textKey="seo.atmakaraka.text" />
-      {VEDIC_SEO.atmakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.atmakaraka.relatedTools} />}
     </div>
   );
 }

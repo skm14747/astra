@@ -1,14 +1,5 @@
 import type { SiteLocale } from '@/lib/i18n/locales';
-import { en } from '@/lib/i18n/en';
-import { hi } from '@/lib/i18n/hi';
-import { ne } from '@/lib/i18n/ne';
-import { pt } from '@/lib/i18n/pt';
-import { es } from '@/lib/i18n/es';
-import { ja } from '@/lib/i18n/ja';
-import { fr } from '@/lib/i18n/fr';
-import { ko } from '@/lib/i18n/ko';
-
-const DICTS: Record<SiteLocale, Record<string, string>> = { en, hi, ne, pt, es, ja, fr, ko };
+import { DICTS } from '@/lib/i18n/server';
 
 /** Short link labels for tools that have no `related.*` dictionary key. */
 const EXTRA_LABELS: Record<string, Record<SiteLocale, string>> = {

@@ -1,7 +1,6 @@
 export type ToolSsrEducationSeo = {
   seoIntro: { heading: string; text: string };
   faqs?: { question: string; answer: string }[];
-  relatedTools?: { href: string; label: string }[];
 };
 
 /**
@@ -55,23 +54,6 @@ export default function VedicSsrEducation({
           </div>
         ) : null}
 
-        {seo.relatedTools && seo.relatedTools.length > 0 ? (
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-400 mb-3">Related calculators</h3>
-            <ul className="flex flex-wrap gap-2 text-sm">
-              {seo.relatedTools.map((tool) => (
-                <li key={tool.href}>
-                  <a
-                    href={`${tool.href.endsWith('/') ? tool.href : `${tool.href}/`}`}
-                    className="text-violet-400 hover:text-violet-300 underline-offset-2 hover:underline"
-                  >
-                    {tool.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
 
         <p className="text-xs text-zinc-600 max-w-3xl leading-relaxed">
           {honestyNote === 'vedic' ? (

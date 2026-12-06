@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { MATRIX_SEO } from '../seo';
 import { buildMatrixMetadata } from '../build-metadata';
-import { BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
-import Breadcrumbs from '@/components/seo/Breadcrumbs';
+import { FAQJsonLd } from '@/components/seo/JsonLd';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
+import ToolBreadcrumbs from '@/components/seo/ToolBreadcrumbs';
+import ClusterLinks from '@/components/seo/ClusterLinks';
 import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 import VedicSsrEducation from '@/components/seo/VedicSsrEducation';
 
@@ -43,17 +44,15 @@ const MATRIX_FAQ = [
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: 'Home', href: '/' }, { name: 'Matrix of Destiny', href: '/matrix' }, { name: 'Chart', href: '/matrix/chart' }]} />
       <FAQJsonLd faqs={MATRIX_FAQ} />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-6">
-        <Breadcrumbs items={[{ label: 'Matrix of Destiny', href: '/matrix/chart' }]} />
-      </div>
+      <ToolBreadcrumbs path="/matrix/chart/" label="Matrix of Destiny Chart" />
       <ToolSsrHeading
         title={seo.title}
         subtitle={seo.description}
       />
       <PageAdWrapper>{children}</PageAdWrapper>
       <VedicSsrEducation seo={{ ...seo, faqs: MATRIX_FAQ }} honestyNote="matrix" />
+      <ClusterLinks path="/matrix/chart/" />
     </>
   );
 }

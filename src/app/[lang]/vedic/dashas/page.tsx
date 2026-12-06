@@ -21,7 +21,6 @@ import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { DashaPeriod, VimshottariDasha, Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -81,7 +80,6 @@ export default function DashasPage() {
         <EmptyState icon="⏳" title={t('dashas.title')} description={t('empty.dashas')}  titleAs="h2" />
         <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
         {VEDIC_SEO.dashas.faqs && <ToolFaqs faqs={VEDIC_SEO.dashas.faqs} />}
-        {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
       </div>
     );
   }
@@ -191,7 +189,6 @@ export default function DashasPage() {
 
       <SeoIntro headingKey="seo.dashas.heading" textKey="seo.dashas.text" />
       {VEDIC_SEO.dashas.faqs && <ToolFaqs faqs={VEDIC_SEO.dashas.faqs} />}
-      {VEDIC_SEO.dashas.relatedTools && <RelatedTools tools={VEDIC_SEO.dashas.relatedTools} />}
     </div>
   );
 }

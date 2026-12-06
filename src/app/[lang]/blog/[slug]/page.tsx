@@ -5,6 +5,7 @@ import { BLOG_POSTS, getBlogPost } from '@/content/blog';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import AdSlot from '@/components/ads/AdSlot';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { pillarFor, relatedArticles, relatedTools } from '@/lib/seo/page-graph';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -78,7 +79,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${post.slug}` },
   };
 
-  const relatedPosts = BLOG_POSTS.filter(p => p.slug !== slug).slice(0, 3);
+  const locale = await getRequestLocale();
+  const graphPath = `/blog/${post.slug}/`;
+  const tools = relatedTools(locale, graphPath);
+  const reading = relatedArticles(locale, graphPath);
+  const pillar = pillarFor(locale, graphPath);
 
   return (
     <article className="mx-auto max-w-3xl px-4 sm:px-6 py-8 space-y-8">
@@ -168,34 +173,49 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           All calculations mentioned in this article are available in Astra — free, instant, and private.
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
-          <LocaleLink href="/vedic/kundli" className="px-4 py-2 rounded-full text-sm text-white bg-violet-600 hover:bg-violet-500 transition">
-            Generate Kundli
-          </LocaleLink>
-          <LocaleLink href="/vedic/yogas" className="px-4 py-2 rounded-full text-sm text-zinc-300 bg-white/[0.05] hover:bg-white/[0.08] transition border border-white/[0.06]">
-            Check Yogas & Doshas
-          </LocaleLink>
+          {tools.map((l, i) => (
+            <a
+              key={l.path}
+              href={l.url}
+              className={i === 0
+                ? 'px-4 py-2 rounded-full text-sm text-white bg-violet-600 hover:bg-violet-500 transition'
+                : 'px-4 py-2 rounded-full text-sm text-zinc-300 bg-white/[0.05] hover:bg-white/[0.08] transition border border-white/[0.06]'}
+            >
+              {l.anchor}
+            </a>
+          ))}
         </div>
       </div>
 
-      {/* Related posts */}
-      {relatedPosts.length > 0 && (
-        <nav className="mt-8 pt-6 border-t border-white/[0.04]">
-          <h2 className="text-sm font-medium text-zinc-400 mb-4">More Articles</h2>
-          <div className="grid gap-3">
-            {relatedPosts.map(rp => (
-              <LocaleLink
-                key={rp.slug}
-                href={`/blog/${rp.slug}`}
-                className="glass-card rounded-xl p-4 hover:border-violet-500/30 transition-colors flex justify-between items-center"
-              >
-                <div>
-                  <div className="font-medium text-sm text-zinc-200">{rp.title}</div>
-                  <div className="text-xs text-zinc-500 mt-1">{rp.category} · {rp.readingTime}</div>
-                </div>
-                <span className="text-zinc-600 text-lg">→</span>
-              </LocaleLink>
-            ))}
-          </div>
+      {/* Related reading from the page graph (same language, same cluster first) */}
+      {(reading.length > 0 || pillar) && (
+        <nav className="mt-8 pt-6 border-t border-white/[0.04]" aria-label="Related reading">
+          {pillar && (
+            <p className="text-sm text-zinc-500 mb-4">
+              Topic guide:{' '}
+              <a href={pillar.url} className="text-violet-400 hover:text-violet-300 transition">{pillar.anchor}</a>
+            </p>
+          )}
+          {reading.length > 0 && (
+            <>
+              <h2 className="text-sm font-medium text-zinc-400 mb-4">Related reading</h2>
+              <div className="grid gap-3">
+                {reading.map(l => (
+                  <a
+                    key={l.path}
+                    href={l.url}
+                    className="glass-card rounded-xl p-4 hover:border-violet-500/30 transition-colors flex justify-between items-center"
+                  >
+                    <div>
+                      <div className="font-medium text-sm text-zinc-200">{l.anchor}</div>
+                      {l.description && <div className="text-xs text-zinc-500 mt-1">{l.description}</div>}
+                    </div>
+                    <span className="text-zinc-600 text-lg">→</span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )}
         </nav>
       )}
     </article>

@@ -690,6 +690,9 @@ export const fr: Record<TranslationKey, string> = {
 
   // ─── Étiquettes des outils associés ───
   'related.title': 'Outils associés',
+  'related.articles': 'À lire aussi',
+  'related.guide': 'Guide thématique',
+  'breadcrumb.home': 'Accueil',
   'related.kundli': 'Thème natal',
   'related.divisional': 'Cartes divisionnelles (D1–D60)',
   'related.yogas': 'Yogas et Doshas',

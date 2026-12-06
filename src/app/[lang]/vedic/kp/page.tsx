@@ -6,7 +6,6 @@ import { calculateKPSubLord } from '@/lib/vedic/kp';
 import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { Planet, KPData } from '@/lib/vedic/types';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -31,7 +30,6 @@ export default function KPPage() {
       <EmptyState icon="☉" title={t('kp.title')} description={t('empty.kp')}  titleAs="h2" />
       <SeoIntro headingKey="seo.kp.heading" textKey="seo.kp.text" />
       {VEDIC_SEO.kp.faqs && <ToolFaqs faqs={VEDIC_SEO.kp.faqs} />}
-      {VEDIC_SEO.kp.relatedTools && <RelatedTools tools={VEDIC_SEO.kp.relatedTools} />}
     </div>
   );
 
@@ -78,7 +76,6 @@ export default function KPPage() {
 
       <SeoIntro headingKey="seo.kp.heading" textKey="seo.kp.text" />
       {VEDIC_SEO.kp.faqs && <ToolFaqs faqs={VEDIC_SEO.kp.faqs} />}
-      {VEDIC_SEO.kp.relatedTools && <RelatedTools tools={VEDIC_SEO.kp.relatedTools} />}
     </div>
   );
 }

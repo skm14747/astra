@@ -37,6 +37,8 @@ export interface PageNode {
   protectedByClicks: boolean;
   /** Groups translations; equal to `path`. */
   equivalentId: string;
+  /** One-line summary in the page's language, when available. */
+  description?: string;
 }
 
 export interface LinkEdge {

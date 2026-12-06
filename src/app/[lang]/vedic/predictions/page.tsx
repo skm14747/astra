@@ -8,7 +8,6 @@ import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getRashiName, getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -28,7 +27,6 @@ export default function PredictionsPage() {
       <EmptyState icon="🔮" title={t('predictions.title')} description={t('empty.predictions')}  titleAs="h2" />
       <SeoIntro headingKey="seo.predictions.heading" textKey="seo.predictions.text" />
       {VEDIC_SEO.predictions.faqs && <ToolFaqs faqs={VEDIC_SEO.predictions.faqs} />}
-      {VEDIC_SEO.predictions.relatedTools && <RelatedTools tools={VEDIC_SEO.predictions.relatedTools} />}
     </div>
   );
 

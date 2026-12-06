@@ -9,7 +9,6 @@ import { getChakraName } from '@/lib/vedic/domain-i18n';
 import type { Lang } from '@/lib/vedic/types';
 import { useT } from '@/lib/i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { MATRIX_SEO } from '../seo';
 
 export default function MatrixHealthPage() {
@@ -29,7 +28,6 @@ export default function MatrixHealthPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🧘" title={t('matrixHealth.title')} description={t('empty.matrixHealth')}  titleAs="h2" />
       <SeoIntro headingKey="seo.matrixHealth.heading" textKey="seo.matrixHealth.text" />
-      {MATRIX_SEO.health.relatedTools && <RelatedTools tools={MATRIX_SEO.health.relatedTools} />}
     </div>
   );
 
@@ -118,7 +116,6 @@ export default function MatrixHealthPage() {
         </div>
       </div>
       <SeoIntro headingKey="seo.matrixHealth.heading" textKey="seo.matrixHealth.text" />
-      {MATRIX_SEO.health.relatedTools && <RelatedTools tools={MATRIX_SEO.health.relatedTools} />}
     </div>
   );
 }

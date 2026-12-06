@@ -8,7 +8,6 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiNameByKey, getDkSpouse } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { VEDIC_SEO } from '../seo';
 import { getDarakarakaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
@@ -36,7 +35,6 @@ export default function DarakarakaPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="💑" title={t('darakaraka.title')} description={t('darakaraka.subtitle')}  titleAs="h2" />
       <SeoIntro headingKey="seo.darakaraka.heading" textKey="seo.darakaraka.text" />
-      {VEDIC_SEO.darakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.darakaraka.relatedTools} />}
     </div>
   );
 
@@ -109,7 +107,6 @@ export default function DarakarakaPage() {
       </div>
 
       <SeoIntro headingKey="seo.darakaraka.heading" textKey="seo.darakaraka.text" />
-      {VEDIC_SEO.darakaraka.relatedTools && <RelatedTools tools={VEDIC_SEO.darakaraka.relatedTools} />}
     </div>
   );
 }

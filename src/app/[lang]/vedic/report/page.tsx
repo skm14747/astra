@@ -4,7 +4,6 @@ import { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import { VEDIC_SEO } from '../seo';
 import { generateFullReport, type FullReport } from '@/lib/vedic/report';
 import { RASHI_NAMES } from '@/lib/vedic/constants';
@@ -194,7 +193,6 @@ export default function ReportPage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
         <EmptyState icon="📋" title={t('report.title')} description={t('report.emptyDesc')}  titleAs="h2" />
         <SeoIntro headingKey="seo.report.heading" textKey="seo.report.text" />
-        {VEDIC_SEO.report?.relatedTools && <RelatedTools tools={VEDIC_SEO.report.relatedTools} />}
       </div>
     );
   }

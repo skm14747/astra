@@ -5,7 +5,6 @@ import EmptyState from '@/components/shared/EmptyState';
 import { detectAllYogas } from '@/lib/vedic/yogas';
 import { detectAllDoshas } from '@/lib/vedic/doshas';
 import SeoIntro from '@/components/seo/SeoIntro';
-import RelatedTools from '@/components/seo/RelatedTools';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
@@ -30,7 +29,6 @@ export default function YogasPage() {
         <EmptyState icon="✦" title={t('yogas.title')} description={t('empty.yogas')}  titleAs="h2" />
         <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
         {VEDIC_SEO.yogas.faqs && <ToolFaqs faqs={VEDIC_SEO.yogas.faqs} />}
-        {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
       </div>
     );
   }
@@ -115,7 +113,6 @@ export default function YogasPage() {
 
       <SeoIntro headingKey="seo.yogas.heading" textKey="seo.yogas.text" />
       {VEDIC_SEO.yogas.faqs && <ToolFaqs faqs={VEDIC_SEO.yogas.faqs} />}
-      {VEDIC_SEO.yogas.relatedTools && <RelatedTools tools={VEDIC_SEO.yogas.relatedTools} />}
     </div>
   );
 }
