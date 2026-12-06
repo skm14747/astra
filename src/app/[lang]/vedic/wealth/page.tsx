@@ -9,6 +9,7 @@ import { getRashiName, getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function WealthPage() {
   const { chart } = useProfileChart();
@@ -16,6 +17,7 @@ export default function WealthPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L } = useVedicText();
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="💰" title={t('wealth.title')} description={t('empty.wealth')}  titleAs="h2" />
@@ -58,7 +60,7 @@ export default function WealthPage() {
             {wealth.dhanaYogas.map((y, i) => (
               <div key={i} className="flex items-center gap-3 bg-emerald-500/5 rounded-xl px-4 py-3">
                 <span className="text-emerald-400">✦</span>
-                <span className="text-zinc-200 text-sm">{y}</span>
+                <span className="text-zinc-200 text-sm">{L(y)}</span>
               </div>
             ))}
           </div>

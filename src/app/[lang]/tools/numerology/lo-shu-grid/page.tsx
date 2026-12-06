@@ -1,8 +1,9 @@
 'use client';
 import { useState, useMemo } from 'react';
 import { calculateLoShuGrid } from '@/lib/numerology/core';
-import { LO_SHU_MISSING, LO_SHU_PRESENT } from '@/lib/numerology/interpretations';
-import { NUMEROLOGY_SEO } from '../seo';
+import { getLoShuMissing, getLoShuPresent } from '@/lib/numerology/interpretations';
+import { useToolsT } from '@/lib/i18n/engine/tools';
+import { numerologySeo } from '../seo';
 import SeoIntro from '@/components/seo/SeoIntro';
 import ToolFaqs from '@/components/seo/ToolFaqs';
 import LocaleLink from '@/components/shared/LocaleLink';
@@ -14,6 +15,8 @@ const GRID_LABELS = [
 ];
 
 export default function LoShuGridPage() {
+  const tt = useToolsT();
+  const seo = numerologySeo('lo-shu-grid', tt);
   const [day, setDay] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
@@ -30,29 +33,29 @@ export default function LoShuGridPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-8">
       <div>
         <div className="zodiac-divider mb-3">
-          <span className="text-xs text-cyan-400/40">🐢 Lo Shu Grid</span>
+          <span className="text-xs text-cyan-400/40">🐢 {tt('num.loShu.badge')}</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">Lo Shu Grid Calculator</h1>
-        <p className="text-zinc-400 mt-1">3×3 magic square numerology from your birth date</p>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{tt('num.loShu.h1')}</h1>
+        <p className="text-zinc-400 mt-1">{tt('num.loShu.subtitle')}</p>
       </div>
 
       <div className="glass-card rounded-2xl p-6">
         <div className="grid grid-cols-3 gap-3 max-w-md">
           <div>
-            <label className="text-sm text-zinc-400 block mb-1">Day</label>
-            <input type="number" min="1" max="31" value={day} onChange={e => { setDay(e.target.value); setCalculated(false); }} placeholder="DD" className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
+            <label className="text-sm text-zinc-400 block mb-1">{tt('common.day')}</label>
+            <input type="number" min="1" max="31" value={day} onChange={e => { setDay(e.target.value); setCalculated(false); }} placeholder={tt('common.dd')} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
           </div>
           <div>
-            <label className="text-sm text-zinc-400 block mb-1">Month</label>
-            <input type="number" min="1" max="12" value={month} onChange={e => { setMonth(e.target.value); setCalculated(false); }} placeholder="MM" className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
+            <label className="text-sm text-zinc-400 block mb-1">{tt('common.month')}</label>
+            <input type="number" min="1" max="12" value={month} onChange={e => { setMonth(e.target.value); setCalculated(false); }} placeholder={tt('common.mm')} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
           </div>
           <div>
-            <label className="text-sm text-zinc-400 block mb-1">Year</label>
-            <input type="number" min="1900" max="2030" value={year} onChange={e => { setYear(e.target.value); setCalculated(false); }} placeholder="YYYY" className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
+            <label className="text-sm text-zinc-400 block mb-1">{tt('common.year')}</label>
+            <input type="number" min="1900" max="2030" value={year} onChange={e => { setYear(e.target.value); setCalculated(false); }} placeholder={tt('common.yyyy')} className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-zinc-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/40" />
           </div>
         </div>
         <button onClick={() => setCalculated(true)} disabled={!day || !month || !year} className="mt-4 px-6 py-2.5 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors">
-          Generate Lo Shu Grid
+          {tt('num.loShu.generate')}
         </button>
       </div>
 
@@ -60,7 +63,7 @@ export default function LoShuGridPage() {
         <>
           {/* Grid Visualization */}
           <div className="glass-card rounded-2xl p-6">
-            <h2 className="font-semibold text-zinc-100 text-lg mb-4">Your Lo Shu Grid</h2>
+            <h2 className="font-semibold text-zinc-100 text-lg mb-4">{tt('num.loShu.yourGrid')}</h2>
             <div className="flex justify-center mb-6">
               <div className="grid grid-cols-3 gap-2">
                 {GRID_LABELS.map(row =>
@@ -89,26 +92,26 @@ export default function LoShuGridPage() {
 
             <div className="grid grid-cols-2 gap-3 text-sm">
               <div className="bg-white/[0.03] rounded-xl p-3">
-                <div className="text-xs text-cyan-400 mb-1">Present Numbers</div>
-                <div className="text-zinc-300">{result.presentNumbers.join(', ') || 'None'}</div>
+                <div className="text-xs text-cyan-400 mb-1">{tt('num.loShu.present')}</div>
+                <div className="text-zinc-300">{result.presentNumbers.join(', ') || tt('common.none')}</div>
               </div>
               <div className="bg-white/[0.03] rounded-xl p-3">
-                <div className="text-xs text-amber-400 mb-1">Missing Numbers</div>
-                <div className="text-zinc-300">{result.missingNumbers.join(', ') || 'None'}</div>
+                <div className="text-xs text-amber-400 mb-1">{tt('num.loShu.missing')}</div>
+                <div className="text-zinc-300">{result.missingNumbers.join(', ') || tt('common.none')}</div>
               </div>
             </div>
           </div>
 
           {/* Planes Analysis */}
           <div className="glass-card rounded-2xl p-6">
-            <h2 className="font-semibold text-zinc-100 text-lg mb-4">Planes &amp; Arrows</h2>
+            <h2 className="font-semibold text-zinc-100 text-lg mb-4">{tt('num.loShu.planesHeading')}</h2>
             <div className="space-y-3">
               {result.planes.map(plane => (
-                <div key={plane.name} className="flex items-center justify-between bg-white/[0.03] rounded-xl px-4 py-3">
+                <div key={plane.id} className="flex items-center justify-between bg-white/[0.03] rounded-xl px-4 py-3">
                   <div>
-                    <span className="text-zinc-200 text-sm font-medium">{plane.name}</span>
+                    <span className="text-zinc-200 text-sm font-medium">{tt(`num.plane.${plane.id}.name`)}</span>
                     <span className="text-zinc-500 text-xs ml-2">({plane.numbers.join('-')})</span>
-                    <p className="text-zinc-400 text-xs mt-0.5">{plane.meaning}</p>
+                    <p className="text-zinc-400 text-xs mt-0.5">{tt(`num.plane.${plane.id}.meaning`)}</p>
                   </div>
                   <div className={`text-sm font-bold ${plane.present === plane.total ? 'text-cyan-400' : plane.present === 0 ? 'text-red-400' : 'text-amber-400'}`}>
                     {plane.present}/{plane.total}
@@ -122,11 +125,11 @@ export default function LoShuGridPage() {
           {/* Missing Number Interpretations */}
           {result.missingNumbers.length > 0 && (
             <div className="glass-card rounded-2xl p-6">
-              <h2 className="font-semibold text-zinc-100 text-lg mb-4">Missing Numbers — Karmic Lessons</h2>
+              <h2 className="font-semibold text-zinc-100 text-lg mb-4">{tt('num.loShu.missingHeading')}</h2>
               <div className="space-y-3">
                 {result.missingNumbers.map(n => (
                   <div key={n} className="bg-white/[0.03] rounded-xl p-3">
-                    <p className="text-zinc-300 text-sm">{LO_SHU_MISSING[n]}</p>
+                    <p className="text-zinc-300 text-sm">{getLoShuMissing(n, tt)}</p>
                   </div>
                 ))}
               </div>
@@ -135,11 +138,11 @@ export default function LoShuGridPage() {
 
           {/* Present Number Strengths */}
           <div className="glass-card rounded-2xl p-6">
-            <h2 className="font-semibold text-zinc-100 text-lg mb-4">Present Numbers — Strengths</h2>
+            <h2 className="font-semibold text-zinc-100 text-lg mb-4">{tt('num.loShu.presentHeading')}</h2>
             <div className="space-y-3">
               {result.presentNumbers.map(n => (
                 <div key={n} className="bg-white/[0.03] rounded-xl p-3">
-                  <p className="text-zinc-300 text-sm">{LO_SHU_PRESENT[n]}</p>
+                  <p className="text-zinc-300 text-sm">{getLoShuPresent(n, tt)}</p>
                 </div>
               ))}
             </div>
@@ -147,12 +150,12 @@ export default function LoShuGridPage() {
         </>
       )}
 
-      <SeoIntro headingKey="seo.numerology.loShu.heading" textKey="seo.numerology.loShu.text" fallbackHeading={NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.heading} fallbackText={NUMEROLOGY_SEO['lo-shu-grid'].seoIntro.text} />
-      {NUMEROLOGY_SEO['lo-shu-grid'].faqs && <ToolFaqs faqs={NUMEROLOGY_SEO['lo-shu-grid'].faqs} />}
+      <SeoIntro heading={seo.seoIntro.heading} text={seo.seoIntro.text} />
+      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
 
-      {NUMEROLOGY_SEO['lo-shu-grid'].relatedTools && (
+      {seo.relatedTools && (
         <div className="flex flex-wrap gap-2">
-          {NUMEROLOGY_SEO['lo-shu-grid'].relatedTools!.map(t => (
+          {seo.relatedTools.map(t => (
             <LocaleLink key={t.href} href={t.href} className="text-sm text-violet-400 hover:text-violet-300 bg-violet-600/10 rounded-lg px-3 py-1.5 transition-colors">{t.label}</LocaleLink>
           ))}
         </div>

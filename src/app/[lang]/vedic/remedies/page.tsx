@@ -6,6 +6,7 @@ import { generateExpandedRemedies } from '@/lib/vedic/remedies';
 import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT, type TranslationKey } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 const typeConfig: Record<string, { icon: string; accent: string }> = {
   gemstone: { icon: '💎', accent: 'border-blue-500/20' },
@@ -18,6 +19,7 @@ export default function RemediesPage() {
   const { chart } = useProfileChart();
 
   const t = useT();
+  const { L } = useVedicText();
   const remedies = useMemo(() => {
     if (!chart) return [];
     return generateExpandedRemedies(chart);
@@ -65,18 +67,18 @@ export default function RemediesPage() {
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex items-center gap-2">
                             <span className="text-xl">{cfg.icon}</span>
-                            <span className="text-[10px] text-zinc-500 tracking-wider font-medium">{r.type}</span>
+                            <span className="text-[10px] text-zinc-500 tracking-wider font-medium">{t(('remedies.' + r.type) as TranslationKey)}</span>
                           </div>
                           <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                             r.priority === 'high' ? 'bg-red-500/10 text-red-400 border border-red-500/20'
                             : r.priority === 'medium' ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'
                             : 'bg-zinc-500/10 text-zinc-400 border border-zinc-500/20'
                           }`}>
-                            {r.priority}
+                            {t(`common.${r.priority}` as TranslationKey)}
                           </span>
                         </div>
-                        <h3 className="font-semibold text-zinc-100 mb-1">{r.recommendation}</h3>
-                        <p className="text-sm text-zinc-400 leading-relaxed">{r.details}</p>
+                        <h3 className="font-semibold text-zinc-100 mb-1">{L(r.recommendation)}</h3>
+                        <p className="text-sm text-zinc-400 leading-relaxed">{L(r.details)}</p>
                         <div className="mt-3 text-xs text-zinc-600">
                           {PLANET_GLYPH[r.planet] && <span className="mr-1">{PLANET_GLYPH[r.planet]}</span>}
                           {r.planet}

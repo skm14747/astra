@@ -6,7 +6,11 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { getAllMuhurtas } from '@/lib/vedic/muhurta';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
-import { getPlanetName } from '@/lib/vedic/domain-i18n';
+import {
+  getPlanetName, getNakshatraName, getWeekdayName, getTithiName, getPakshaName, getPanchangYogaName, getKaranaName,
+  getMasaName, getAyanaName, getRituName, getSamvatsaraName, SHAKA_LABEL,
+} from '@/lib/vedic/domain-i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 const DEFAULT_LOCATION = { latitude: 28.6139, longitude: 77.209, label: 'New Delhi' };
 
@@ -32,6 +36,7 @@ export default function PanchangPage() {
   const { activeProfile } = useProfile();
   const { ayanamsaSystem, language } = useSettings();
   const t = useT();
+  const { L } = useVedicText();
   const lang = language as import('@/lib/vedic/types').Lang;
 
   const [now, setNow] = useState<Date | null>(null);
@@ -211,9 +216,9 @@ export default function PanchangPage() {
           <div className="glass-card rounded-2xl p-5 sm:col-span-2 lg:col-span-1 vedic-glow relative overflow-hidden">
             <div className="absolute top-4 right-4 text-4xl opacity-30">{moonPhase}</div>
             <div className="text-xs text-violet-400/80 font-medium mb-1">{t('panchang.tithi')}</div>
-            <div className="text-xl text-white font-display font-bold">{panchang.tithi.name}</div>
+            <div className="text-xl text-white font-display font-bold">{getTithiName(panchang.tithi.index, lang)}</div>
             <div className="flex items-center gap-2 mt-2 text-sm text-zinc-400">
-              <span className="planet-badge">{panchang.tithi.paksha}</span>
+              <span className="planet-badge">{getPakshaName(panchang.tithi.paksha, lang)}</span>
               <span>{t('panchang.tithi')} {panchang.tithi.number} {t('common.of')} 15</span>
             </div>
           </div>
@@ -221,7 +226,7 @@ export default function PanchangPage() {
           {/* Nakshatra */}
           <div className="glass-card rounded-2xl p-5">
             <div className="text-xs text-violet-400/80 font-medium mb-1">{t('panchang.nakshatra')}</div>
-            <div className="text-lg text-white font-display font-bold">{panchang.nakshatra.name}</div>
+            <div className="text-lg text-white font-display font-bold">{lang === 'en' ? panchang.nakshatra.name : getNakshatraName(panchang.nakshatra.index, lang)}</div>
             <div className="flex items-center gap-2 mt-2 text-sm text-zinc-400">
               <span className="planet-badge">{t('panchang.pada')} {panchang.nakshatra.pada}</span>
               <span>{t('common.lord')}: {getPlanetName(panchang.nakshatra.lord, lang)}</span>
@@ -231,21 +236,21 @@ export default function PanchangPage() {
           {/* Yoga */}
           <div className="glass-card rounded-2xl p-5">
             <div className="text-xs text-violet-400/80 font-medium mb-1">{t('panchang.yoga')}</div>
-            <div className="text-lg text-white font-display font-bold">{panchang.yoga.name}</div>
+            <div className="text-lg text-white font-display font-bold">{getPanchangYogaName(panchang.yoga.index, lang)}</div>
             <div className="text-xs text-zinc-500 mt-2">{t('panchang.yoga')} #{panchang.yoga.index + 1} {t('common.of')} 27</div>
           </div>
 
           {/* Karana */}
           <div className="glass-card rounded-2xl p-5">
             <div className="text-xs text-violet-400/80 font-medium mb-1">{t('panchang.karana')}</div>
-            <div className="text-lg text-white font-display font-bold">{panchang.karana.name}</div>
+            <div className="text-lg text-white font-display font-bold">{getKaranaName(panchang.karana.name, lang)}</div>
             <div className="text-xs text-zinc-500 mt-2">{t('panchang.karana')} #{panchang.karana.index + 1} {t('common.of')} 60</div>
           </div>
 
           {/* Vara */}
           <div className="glass-card rounded-2xl p-5">
             <div className="text-xs text-violet-400/80 font-medium mb-1">{t('panchang.vara')}</div>
-            <div className="text-lg text-white font-display font-bold">{panchang.vara.name}</div>
+            <div className="text-lg text-white font-display font-bold">{lang === 'en' ? panchang.vara.name : getWeekdayName(panchang.vara.index, lang)}</div>
             <div className="text-xs text-zinc-500 mt-2">{t('panchang.vara')} #{panchang.vara.index + 1}</div>
           </div>
         </div>
@@ -258,11 +263,11 @@ export default function PanchangPage() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {[
-            { label: t('panchang.paksha'), value: panchang.paksha },
-            { label: t('panchang.masa'), value: `${panchang.masa.name}${panchang.masa.isAdhika ? ' (Adhika)' : ''}` },
-            { label: t('panchang.samvatsara'), value: panchang.samvat.samvatsara, sub: `Shaka ${panchang.samvat.shaka}` },
-            { label: t('panchang.ayana'), value: panchang.ayana },
-            { label: t('panchang.ritu'), value: panchang.ritu },
+            { label: t('panchang.paksha'), value: getPakshaName(panchang.paksha, lang) },
+            { label: t('panchang.masa'), value: getMasaName(panchang.masa.index, lang, panchang.masa.isAdhika) },
+            { label: t('panchang.samvatsara'), value: getSamvatsaraName(panchang.samvat.samvatsara, lang), sub: `${SHAKA_LABEL[lang]} ${panchang.samvat.shaka}` },
+            { label: t('panchang.ayana'), value: getAyanaName(panchang.ayana, lang) },
+            { label: t('panchang.ritu'), value: getRituName(panchang.ritu, lang) },
           ].map(item => (
             <div key={item.label} className="glass-card rounded-xl p-4">
               <div className="text-[10px] text-zinc-500 font-medium mb-1">{item.label}</div>
@@ -292,7 +297,7 @@ export default function PanchangPage() {
                 >
                   <div className="flex items-center gap-3">
                     <span className={`w-2 h-2 rounded-full ${m.isAuspicious ? 'bg-emerald-400' : 'bg-red-400/80'}`} />
-                    <span className={`font-medium text-sm ${isNow ? 'text-white' : 'text-zinc-300'}`}>{m.name}</span>
+                    <span className={`font-medium text-sm ${isNow ? 'text-white' : 'text-zinc-300'}`}>{L(m.name)}</span>
                     {isNow && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
                         {t('common.now')}

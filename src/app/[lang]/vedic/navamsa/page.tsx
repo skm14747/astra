@@ -9,6 +9,7 @@ import { getAllVargas } from '@/lib/vedic/vargas';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 import { useSettings } from '@/lib/settings/context';
 import type { Planet, Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName } from '@/lib/vedic/domain-i18n';
@@ -21,6 +22,7 @@ export default function NavamsaPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { vt } = useVedicText();
   const chartRef = useRef<HTMLDivElement>(null);
 
   const vargas = useMemo(() => {
@@ -79,7 +81,7 @@ export default function NavamsaPage() {
           {d1 && (
             <div className="glass-card rounded-2xl p-4">
               <div className="text-xs text-zinc-500 font-medium mb-3 text-center">{t('navamsa.d1Chart')}</div>
-              <SouthIndianChart houses={d1.houses} ascendantRashi={d1.ascendantRashi} title="D1 Rashi" />
+              <SouthIndianChart houses={d1.houses} ascendantRashi={d1.ascendantRashi} title={vt('chart.d1')} />
             </div>
           )}
           <div ref={chartRef} className="glass-card rounded-2xl p-4">

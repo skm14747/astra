@@ -10,10 +10,8 @@ import type { Planet, GrahaPlanet, Lang } from '@/lib/vedic/types';
 import { useT, type TranslationKey } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
 import { PLANET_GLYPH, RASHI_GLYPH } from '@/lib/vedic/glyphs';
-import {
-  planetNameHi, planetNameNe, planetNamePt, planetNameEs,
-  SIGN_NAME_HI, SIGN_NAME_NE, SIGN_NAME_PT, SIGN_NAME_ES,
-} from '@/lib/vedic/interpretations';
+import { getPlanetName, getRashiNameByKey } from '@/lib/vedic/domain-i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 type TFn = (key: TranslationKey, params?: Record<string, string | number>) => string;
 import SouthIndianChart from '@/components/vedic/SouthIndianChart';
@@ -104,23 +102,11 @@ export default function ReportPage() {
   const { chart } = useProfileChart();
   const t = useT();
   const { language } = useSettings();
-  const lang = (['hi', 'ne', 'pt', 'es'].includes(language) ? language : 'en') as Lang;
+  const lang = language as Lang;
+  const { L, vt } = useVedicText();
 
-  const localizePlanet = useCallback((p: string): string => {
-    if (language === 'hi') return planetNameHi(p);
-    if (language === 'ne') return planetNameNe(p);
-    if (language === 'pt') return planetNamePt(p);
-    if (language === 'es') return planetNameEs(p);
-    return p;
-  }, [language]);
-
-  const localizeSign = useCallback((s: string): string => {
-    if (language === 'hi') return SIGN_NAME_HI[s] || s;
-    if (language === 'ne') return SIGN_NAME_NE[s] || s;
-    if (language === 'pt') return SIGN_NAME_PT[s] || s;
-    if (language === 'es') return SIGN_NAME_ES[s] || s;
-    return s;
-  }, [language]);
+  const localizePlanet = useCallback((p: string): string => getPlanetName(p, lang), [lang]);
+  const localizeSign = useCallback((s: string): string => getRashiNameByKey(s, lang), [lang]);
   const TOC = useMemo(() => getTOC(t), [t]);
   const [report, setReport] = useState<FullReport | null>(null);
   const [generating, setGenerating] = useState(false);
@@ -306,7 +292,7 @@ export default function ReportPage() {
           {/* Inline Kundli Chart */}
           <div className="flex justify-center mb-4" data-print-chart>
             <div className="glass-card rounded-2xl p-6">
-              <SouthIndianChart houses={r.chart.houses} ascendantRashi={r.chart.ascendant.rashi} title="D1 Rashi" />
+              <SouthIndianChart houses={r.chart.houses} ascendantRashi={r.chart.ascendant.rashi} title={vt('chart.d1')} />
             </div>
           </div>
           <Card>
@@ -529,10 +515,10 @@ export default function ReportPage() {
               {r.yogas.map((y, i) => (
                 <Card key={i} className="!p-4">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-semibold text-zinc-100">{y.name}</h3>
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${y.type === 'benefic' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>{y.type} · {y.strength}</span>
+                    <h3 className="font-semibold text-zinc-100">{L(y.name)}</h3>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${y.type === 'benefic' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300'}`}>{L(y.type)} · {L(y.strength)}</span>
                   </div>
-                  <Prose text={y.description} />
+                  <Prose text={L(y.description)} />
                   <p className="text-xs text-zinc-500 mt-1">{t('rpt.planets')}: {y.planets.map(localizePlanet).join(', ')} · {t('rpt.houses')}: {y.houses.join(', ')}</p>
                 </Card>
               ))}
@@ -547,11 +533,11 @@ export default function ReportPage() {
               {r.doshas.filter(d => d.isActive).map((d, i) => (
                 <Card key={i} className="!p-4">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="font-semibold text-zinc-100">{d.name}</h3>
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${d.severity === 'severe' ? 'bg-red-500/20 text-red-300' : d.severity === 'moderate' ? 'bg-orange-500/20 text-orange-300' : 'bg-yellow-500/20 text-yellow-300'}`}>{d.severity}</span>
+                    <h3 className="font-semibold text-zinc-100">{L(d.name)}</h3>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${d.severity === 'severe' ? 'bg-red-500/20 text-red-300' : d.severity === 'moderate' ? 'bg-orange-500/20 text-orange-300' : 'bg-yellow-500/20 text-yellow-300'}`}>{L(d.severity)}</span>
                   </div>
-                  <Prose text={d.description} />
-                  {d.cancellation && <p className="text-xs text-emerald-400 mt-1">{t('rpt.cancellation')}: {d.cancellation}</p>}
+                  <Prose text={L(d.description)} />
+                  {d.cancellation && <p className="text-xs text-emerald-400 mt-1">{t('rpt.cancellation')}: {L(d.cancellation)}</p>}
                 </Card>
               ))}
             </div>
@@ -705,7 +691,7 @@ export default function ReportPage() {
           </Card>
           <Card className="mt-4">
             <DataRow label={t('rpt.karakamsha')} value={localizeSign(RASHI_NAMES[r.karakamsha.rashi])} />
-            <DataRow label={t('rpt.amatyaCareer')} value={`${localizePlanet(r.amatyakarakaCareer.planet)}: ${r.amatyakarakaCareer.career}`} />
+            <DataRow label={t('rpt.amatyaCareer')} value={`${localizePlanet(r.amatyakarakaCareer.planet)}: ${L(r.amatyakarakaCareer.career)}`} />
             <DataRow label={t('rpt.brahma')} value={localizePlanet(r.brahmaMaheshwara.brahma)} />
             <DataRow label={t('rpt.maheshwara')} value={localizePlanet(r.brahmaMaheshwara.maheshwara)} />
             <DataRow label={t('rpt.rudra')} value={localizePlanet(r.brahmaMaheshwara.rudra)} />
@@ -717,9 +703,9 @@ export default function ReportPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {r.nadiPoints.map((np, i) => (
               <Card key={i}>
-                <h3 className="font-semibold text-zinc-200">{np.name}</h3>
+                <h3 className="font-semibold text-zinc-200">{L(np.name)}</h3>
                 <p className="text-sm text-violet-400">{localizeSign(np.rashiName)} {(np.longitude % 30).toFixed(1)}°</p>
-                <p className="text-xs text-zinc-400 mt-1">{np.description}</p>
+                <p className="text-xs text-zinc-400 mt-1">{L(np.description)}</p>
               </Card>
             ))}
           </div>
@@ -730,10 +716,10 @@ export default function ReportPage() {
           <Card>
             <div className="flex items-center gap-3 mb-3">
               <span className={`px-3 py-1 rounded-full text-sm font-medium ${r.sadeSati.isActive ? 'bg-red-500/20 text-red-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
-                {r.sadeSati.isActive ? t('rpt.activePhase', { phase: r.sadeSati.phase || '' }) : t('rpt.notActiveSadeSati')}
+                {r.sadeSati.isActive ? t('rpt.activePhase', { phase: L(r.sadeSati.phase || '') }) : t('rpt.notActiveSadeSati')}
               </span>
             </div>
-            <Prose text={r.sadeSati.description} />
+            <Prose text={L(r.sadeSati.description)} />
           </Card>
         </Section>
 
@@ -755,11 +741,11 @@ export default function ReportPage() {
             {r.remedies.map((rem, i) => (
               <Card key={i} className="!p-4" data-print-avoid-break>
                 <div className="flex items-center justify-between mb-1">
-                  <h3 className="font-semibold text-zinc-200">{localizePlanet(rem.planet)} — {rem.recommendation}</h3>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${rem.priority === 'high' ? 'bg-red-500/20 text-red-300' : rem.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-300' : 'bg-zinc-500/20 text-zinc-300'}`}>{rem.priority}</span>
+                  <h3 className="font-semibold text-zinc-200">{localizePlanet(rem.planet)} — {L(rem.recommendation)}</h3>
+                  <span className={`text-xs px-2 py-0.5 rounded-full ${rem.priority === 'high' ? 'bg-red-500/20 text-red-300' : rem.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-300' : 'bg-zinc-500/20 text-zinc-300'}`}>{t(`common.${rem.priority}` as TranslationKey)}</span>
                 </div>
-                <p className="text-sm text-zinc-400">{rem.details}</p>
-                <p className="text-xs text-zinc-500 mt-1 capitalize">{rem.type}</p>
+                <p className="text-sm text-zinc-400">{L(rem.details)}</p>
+                <p className="text-xs text-zinc-500 mt-1 capitalize">{t(('remedies.' + rem.type) as TranslationKey)}</p>
               </Card>
             ))}
           </div>
@@ -905,6 +891,7 @@ function PrintDashboard({ report, t, localizeSign, localizePlanet }: { report: F
   // Current dasha
   const activeDasha = report.vimshottariDasha.find(d => d.isActive);
 
+  const { L } = useVedicText();
   // Top yogas
   const topYogas = report.yogas.filter(y => y.type === 'benefic').slice(0, 3);
 
@@ -976,7 +963,7 @@ function PrintDashboard({ report, t, localizeSign, localizePlanet }: { report: F
           <p style={{ fontSize: '8pt', color: '#888', textTransform: 'uppercase', letterSpacing: '1pt', marginBottom: '8pt' }}>{t('print.keyYogas')}</p>
           {topYogas.map((y, i) => (
             <p key={i} style={{ fontSize: '10pt', color: '#333', lineHeight: '1.8' }}>
-              <span style={{ color: '#059669', fontWeight: 600 }}>✦</span> {y.name} — {y.description.slice(0, 80)}
+              <span style={{ color: '#059669', fontWeight: 600 }}>✦</span> {L(y.name)} — {L(y.description).slice(0, 80)}
             </p>
           ))}
         </div>

@@ -11,6 +11,7 @@ import type { Planet, Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function TransitsPage() {
   const { chart } = useProfileChart();
@@ -20,6 +21,7 @@ export default function TransitsPage() {
   const [clientNow, setClientNow] = useState<Date | null>(null);
 
   const t = useT();
+  const { L } = useVedicText();
   useEffect(() => { setClientNow(new Date()); }, []);
 
   const data = useMemo(() => {
@@ -65,7 +67,7 @@ export default function TransitsPage() {
             <span className="text-xl">{PLANET_GLYPH.Saturn}</span>
             <h2 className="font-semibold text-zinc-100">{t('transits.sadeSati')}</h2>
           </div>
-          <p className="text-sm text-zinc-400 leading-relaxed">{data.sadeSati.description}</p>
+          <p className="text-sm text-zinc-400 leading-relaxed">{L(data.sadeSati.description)}</p>
           <div className="mt-3">
             <span className={`px-3 py-1 rounded-full text-xs font-medium ${
               data.sadeSati.isActive ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' : 'bg-green-500/10 text-green-400 border border-green-500/20'
@@ -96,7 +98,7 @@ export default function TransitsPage() {
                   <span className="text-xs text-zinc-500">{t('transits.fromMoon', { n: tr.houseFromMoon })}</span>
                   <span className={`ml-auto w-2 h-2 rounded-full ${tr.isFavorable ? 'bg-green-400' : 'bg-red-400'}`} />
                 </div>
-                <p className="text-sm text-zinc-400">{tr.effect}</p>
+                <p className="text-sm text-zinc-400">{L(tr.effect)}</p>
               </div>
             </div>
           ))}

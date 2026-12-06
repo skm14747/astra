@@ -8,6 +8,7 @@ import { getPlanetName, getDignityLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function CareerPage() {
   const { chart } = useProfileChart();
@@ -15,6 +16,7 @@ export default function CareerPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L } = useVedicText();
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="💼" title={t('career.title')} description={t('empty.career')}  titleAs="h2" />
@@ -47,8 +49,8 @@ export default function CareerPage() {
           <h2 className="font-semibold text-zinc-100 text-lg mb-4">{t('career.indicators')}</h2>
           <div className="space-y-3 text-sm">
             <div className="flex justify-between"><span className="text-zinc-400">{t('career.amatyakaraka')}</span><span className="text-zinc-200">{PLANET_GLYPH[career.amatyakaraka]} {getPlanetName(career.amatyakaraka, lang)}</span></div>
-            <div className="flex justify-between"><span className="text-zinc-400">{t('career.domain')}</span><span className="text-cyan-400">{career.amatyakarakaCareer}</span></div>
-            <div className="flex justify-between"><span className="text-zinc-400">{t('career.d10Strength')}</span><span className="text-zinc-200">{career.d10Strength}</span></div>
+            <div className="flex justify-between"><span className="text-zinc-400">{t('career.domain')}</span><span className="text-cyan-400">{L(career.amatyakarakaCareer)}</span></div>
+            <div className="flex justify-between"><span className="text-zinc-400">{t('career.d10Strength')}</span><span className="text-zinc-200">{L(career.d10Strength)}</span></div>
           </div>
         </div>
       </div>

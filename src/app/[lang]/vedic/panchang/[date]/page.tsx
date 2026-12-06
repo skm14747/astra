@@ -6,8 +6,12 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import DatePanchangView from '@/components/vedic/DatePanchangView';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import {
-  NE_MONTHS, neNakshatraName, neTime, neTithiName, neWeekdayName, panchangPlace, panchangSeo, toDevanagariDigits,
+  NE_MONTHS, hiTime, neNakshatraName, neTime, neTithiName, neWeekdayName, panchangPlace, panchangSeo, toDevanagariDigits,
 } from '@/lib/seo/panchang-locale';
+import {
+  getAyanaName, getKaranaName, getMasaName, getNakshatraName, getPakshaName, getPanchangYogaName, getRituName,
+  getSamvatsaraName, getTithiName, getWeekdayName,
+} from '@/lib/vedic/domain-i18n';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -75,6 +79,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
 
   let timings = 'Sunrise, sunset and Rahu Kaal for New Delhi (IST).';
   let neTimings = 'काठमाडौंको सूर्योदय, सूर्यास्त र राहुकाल (नेपाल समय)।';
+  let hiTimings = 'नई दिल्ली का सूर्योदय, सूर्यास्त और राहुकाल (IST)।';
   if (panchang.sunrise && panchang.sunset) {
     const prevSunset = new Date(panchang.sunrise.getTime() - 12 * 3600000);
     const muhurtas = getAllMuhurtas(panchang.sunrise, panchang.sunset, prevSunset, panchang.vara.index);
@@ -82,6 +87,7 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
     const abhijit = muhurtas.find((m) => m.name === 'Abhijit Muhurta');
     const tz = place.timeZone;
     neTimings = `काठमाडौं: सूर्योदय ${neTime(panchang.sunrise, tz)}${rahu ? `, राहुकाल ${neTime(rahu.start, tz)}–${neTime(rahu.end, tz)}` : ''}${abhijit ? `, अभिजित ${neTime(abhijit.start, tz)}–${neTime(abhijit.end, tz)}` : ''} (नेपाल समय)।`;
+    hiTimings = `नई दिल्ली: सूर्योदय ${hiTime(panchang.sunrise, tz)}${rahu ? `, राहुकाल ${hiTime(rahu.start, tz)}–${hiTime(rahu.end, tz)}` : ''}${abhijit ? `, अभिजित ${hiTime(abhijit.start, tz)}–${hiTime(abhijit.end, tz)}` : ''} (IST)।`;
     const parts = [
       rahu && `Rahu Kaal ${formatIst(rahu.start)}–${formatIst(rahu.end)}`,
       `sunrise ${formatIst(panchang.sunrise)}`,
@@ -91,12 +97,17 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   }
 
   const ne = locale === 'ne';
+  const hi = locale === 'hi';
   const title = ne
     ? `${toDevanagariDigits(day)} ${NE_MONTHS[d.getUTCMonth()]} ${toDevanagariDigits(year)} को पञ्चाङ्ग — तिथि, नक्षत्र, राहुकाल (काठमाडौं)`
-    : `${day} ${month} ${year} Panchang (पंचांग) — Tithi, Rahu Kaal, Muhurat`;
+    : hi
+      ? `${day} ${MONTH_NAMES_HI[d.getUTCMonth()]} ${year} का पंचांग — तिथि, नक्षत्र, राहुकाल, शुभ मुहूर्त`
+      : `${day} ${month} ${year} Panchang (पंचांग) — Tithi, Rahu Kaal, Muhurat`;
   const description = ne
     ? `${neWeekdayName(d.getUTCDay())}, ${neTithiName(panchang.tithi.index)} तिथि, ${neNakshatraName(panchang.nakshatra.index)} नक्षत्र। ${neTimings}`
-    : `${day} ${MONTH_NAMES_HI[d.getUTCMonth()]} ${year} का पंचांग, ${dayName}: ${panchang.tithi.name} tithi, ${panchang.nakshatra.name} nakshatra. ${timings}`;
+    : hi
+      ? `${getWeekdayName(d.getUTCDay(), 'hi')}, ${getTithiName(panchang.tithi.index, 'hi')} तिथि, ${getNakshatraName(panchang.nakshatra.index, 'hi')} नक्षत्र। ${hiTimings}`
+      : `${day} ${MONTH_NAMES_HI[d.getUTCMonth()]} ${year} का पंचांग, ${dayName}: ${panchang.tithi.name} tithi, ${panchang.nakshatra.name} nakshatra. ${timings}`;
 
   return {
     title,
@@ -130,6 +141,7 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
 
   const locale = await getRequestLocale();
   const ne = locale === 'ne';
+  const hi = locale === 'hi';
   const place = panchangPlace(locale);
   const tz = place.timeZone;
   const panchang = calculatePanchang(targetDate, place.observer, 'lahiri');
@@ -139,10 +151,12 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
     muhurtas = getAllMuhurtas(panchang.sunrise, panchang.sunset, prevSunset, panchang.vara.index);
   }
 
-  const month = (ne ? NE_MONTHS : MONTH_NAMES)[targetDate.getUTCMonth()];
+  const month = (ne ? NE_MONTHS : hi ? MONTH_NAMES_HI : MONTH_NAMES)[targetDate.getUTCMonth()];
   const day = targetDate.getUTCDate();
   const year = targetDate.getUTCFullYear();
-  const dayName = ne ? neWeekdayName(targetDate.getUTCDay()) : DAY_NAMES_LONG[targetDate.getUTCDay()];
+  const dayName = ne
+    ? neWeekdayName(targetDate.getUTCDay())
+    : hi ? getWeekdayName(targetDate.getUTCDay(), 'hi') : DAY_NAMES_LONG[targetDate.getUTCDay()];
   const rahu = muhurtas.find((m) => m.name === 'Rahu Kalam');
   const prevSlug = adjacentDate(slug, -1);
   const nextSlug = adjacentDate(slug, 1);
@@ -158,9 +172,9 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
   return (
     <article className="mx-auto max-w-5xl px-4 sm:px-6 py-8 space-y-10">
       <BreadcrumbJsonLd items={[
-        { name: ne ? 'गृहपृष्ठ' : 'Home', href: '/' },
-        { name: ne ? 'पञ्चाङ्ग' : 'Panchang', href: '/vedic/panchang' },
-        { name: ne ? `${toDevanagariDigits(day)} ${month} ${toDevanagariDigits(year)}` : `${month} ${day}, ${year}`, href: `/vedic/panchang/${slug}` },
+        { name: ne ? 'गृहपृष्ठ' : hi ? 'होम' : 'Home', href: '/' },
+        { name: ne ? 'पञ्चाङ्ग' : hi ? 'पंचांग' : 'Panchang', href: '/vedic/panchang' },
+        { name: ne ? `${toDevanagariDigits(day)} ${month} ${toDevanagariDigits(year)}` : hi ? `${day} ${month} ${year}` : `${month} ${day}, ${year}`, href: `/vedic/panchang/${slug}` },
       ]} />
 
       <DatePanchangView
@@ -175,7 +189,7 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
         nextSlug={nextSlug}
         moonPhase={moonPhase}
         timeZone={tz}
-        placeLabel={ne ? 'काठमाडौं, नेपाल (नेपाल समय)' : undefined}
+        placeLabel={ne ? 'काठमाडौं, नेपाल (नेपाल समय)' : hi ? 'नई दिल्ली, भारत (IST)' : undefined}
       />
 
       {ne ? (
@@ -196,6 +210,31 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
           <p className="text-sm text-zinc-400 leading-relaxed">
             {panchang.karana.name === 'Vishti' ? 'आज विष्टि करण (भद्रा) छ, जुन शुभ कार्य र यात्राका लागि राम्रो मानिँदैन। ' : ''}
             गणना लाहिरी अयनांश र astronomy-engine बाट काठमाडौंको अक्षांश-देशान्तरका लागि गरिएको हो। अर्को सहरका लागि मुख्य पञ्चाङ्ग पृष्ठमा स्थान बदल्नुहोस्।
+          </p>
+        </section>
+      ) : hi ? (
+        <section className="mt-12 border-t border-white/[0.04] pt-8 space-y-4 max-w-3xl">
+          <h2 className="font-display text-lg font-semibold text-zinc-300">
+            {dayName}, {day} {month} {year} का पंचांग
+          </h2>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            नई दिल्ली में इस दिन {getPakshaName(panchang.paksha, 'hi')} पक्ष, {getTithiName(panchang.tithi.index, 'hi')} तिथि और चंद्रमा {getNakshatraName(panchang.nakshatra.index, 'hi')} नक्षत्र में है।
+            योग {getPanchangYogaName(panchang.yoga.index, 'hi')} और करण {getKaranaName(panchang.karana.name, 'hi')} है। चंद्र मास {getMasaName(panchang.masa.index, 'hi', panchang.masa.isAdhika)}, {getRituName(panchang.ritu, 'hi')} ऋतु, {getAyanaName(panchang.ayana, 'hi')}।
+            विक्रम संवत् {panchang.samvat.vikram}, शक संवत् {panchang.samvat.shaka}, संवत्सर {getSamvatsaraName(panchang.samvat.samvatsara, 'hi')}।
+          </p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            सूर्योदय {hiTime(panchang.sunrise, tz)} और सूर्यास्त {hiTime(panchang.sunset, tz)} बजे (IST)।
+            {rahu ? ` राहुकाल ${hiTime(rahu.start, tz)} से ${hiTime(rahu.end, tz)} तक।` : ''}
+            {' '}राहुकाल, गुलिक काल, यमगंड और अभिजित मुहूर्त दिन की लंबाई के हिस्से हैं, इसलिए इनका समय हर दिन और हर शहर में बदलता है।
+            तिथि अक्सर दिन के बीच में बदलती है; व्रत या पूजा के लिए ऊपर दिया गया तिथि समाप्ति समय देखें, केवल कैलेंडर की तारीख नहीं।
+          </p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            {CAUTION_YOGAS.has(panchang.yoga.name)
+              ? `${getPanchangYogaName(panchang.yoga.index, 'hi')} योग उन योगों में है जिन्हें शास्त्रीय मुहूर्त ग्रंथ नए कार्य के आरंभ के लिए सावधानी से देखते हैं। इससे पूरा दिन अशुभ नहीं होता — तिथि के साथ मिलाकर देखें और केवल वही कार्य टालें जिसे मुहूर्त तालिका अशुभ बताती है।`
+              : `${getPanchangYogaName(panchang.yoga.index, 'hi')} योग नए कार्य के लिए सामान्यतः वर्जित योगों में नहीं है। फिर भी कार्य को चौघड़िया और राहुकाल के अनुसार चुनें, केवल योग के नाम से नहीं।`}
+            {' '}
+            {panchang.karana.name === 'Vishti' ? 'आज विष्टि करण (भद्रा) है, जिसे मांगलिक कार्य और यात्रा के लिए अच्छा नहीं माना जाता। ' : ''}
+            गणना लाहिरी अयनांश और astronomy-engine से नई दिल्ली के अक्षांश-देशांतर के लिए की गई है। किसी दूसरे शहर के लिए मुख्य पंचांग पेज पर स्थान बदलें।
           </p>
         </section>
       ) : (
@@ -228,7 +267,7 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
 
       {/* Related links */}
       <nav aria-label="Related tools" className="mt-8 pt-6 border-t border-white/[0.04]">
-        <h2 className="text-sm font-medium text-zinc-400 mb-4">{ne ? 'सम्बन्धित उपकरण' : 'Related Tools'}</h2>
+        <h2 className="text-sm font-medium text-zinc-400 mb-4">{ne ? 'सम्बन्धित उपकरण' : hi ? 'संबंधित टूल' : 'Related Tools'}</h2>
         <div className="flex flex-wrap gap-2">
           {(ne
             ? [
@@ -236,6 +275,13 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
                 { href: '/vedic/nakshatra', label: 'नक्षत्र र नामाक्षर' },
                 { href: '/vedic/choghadiya', label: 'आजको चौघडिया' },
                 { href: '/vedic/kundli', label: 'जन्म कुण्डली' },
+              ]
+            : hi
+            ? [
+                { href: '/vedic/muhurta', label: 'शुभ मुहूर्त' },
+                { href: '/vedic/nakshatra', label: 'नक्षत्र' },
+                { href: '/vedic/choghadiya', label: 'आज का चौघड़िया' },
+                { href: '/vedic/kundli', label: 'जन्म कुंडली' },
               ]
             : [
                 { href: '/vedic/muhurta', label: 'Muhurta Finder' },

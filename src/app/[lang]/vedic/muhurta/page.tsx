@@ -9,6 +9,7 @@ import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 const DEFAULT_LOCATION = { latitude: 28.6139, longitude: 77.209, label: 'New Delhi' };
 
@@ -18,6 +19,7 @@ export default function MuhurtaPage() {
   const { activeProfile } = useProfile();
   const { ayanamsaSystem, language } = useSettings();
   const t = useT();
+  const { L } = useVedicText();
 
   const [now, setNow] = useState<Date | null>(null);
   const [geoLocation, setGeoLocation] = useState<{ latitude: number; longitude: number } | null>(null);
@@ -178,7 +180,7 @@ export default function MuhurtaPage() {
               >
                 <div className="flex items-center gap-3">
                   <span className={`w-2 h-2 rounded-full ${m.isAuspicious ? 'bg-emerald-400' : 'bg-red-400/80'}`} />
-                  <span className={`font-medium text-sm ${isNow ? 'text-white' : 'text-zinc-300'}`}>{m.name}</span>
+                  <span className={`font-medium text-sm ${isNow ? 'text-white' : 'text-zinc-300'}`}>{L(m.name)}</span>
                   {isNow && (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/30">
                       {t('common.now')}

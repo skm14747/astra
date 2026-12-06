@@ -12,6 +12,7 @@ import type { Lang } from '@/lib/vedic/types';
 import { getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 const PHASE_COLORS = {
   rising: { bg: 'bg-yellow-500/10', border: 'border-yellow-500/20', text: 'text-yellow-400' },
@@ -25,6 +26,7 @@ export default function SadeSatiPage() {
   const { ayanamsaSystem, language } = useSettings();
   const [clientNow, setClientNow] = useState<Date | null>(null);
   const t = useT();
+  const { L } = useVedicText();
   const lang = language as Lang;
 
   useEffect(() => { setClientNow(new Date()); }, []);
@@ -73,11 +75,11 @@ export default function SadeSatiPage() {
                 ? `${phaseStyle!.bg} ${phaseStyle!.text} border ${phaseStyle!.border}`
                 : 'bg-green-500/10 text-green-400 border border-green-500/20'
             }`}>
-              {sadeSati.isActive ? `${t('common.active')} — ${sadeSati.phase}` : t('common.notActive')}
+              {sadeSati.isActive ? `${t('common.active')} — ${L(sadeSati.phase)}` : t('common.notActive')}
             </span>
           </div>
         </div>
-        <p className="text-sm text-zinc-400 leading-relaxed">{sadeSati.description}</p>
+        <p className="text-sm text-zinc-400 leading-relaxed">{L(sadeSati.description)}</p>
       </div>
 
       {/* Position Info */}
@@ -119,7 +121,7 @@ export default function SadeSatiPage() {
               <span className={`w-2 h-2 rounded-full ${dhaiya?.isActive ? 'bg-orange-400' : 'bg-green-400'}`} />
               <h3 className="font-semibold text-zinc-100 text-sm">{t('sadeSati.dhaiya')}</h3>
             </div>
-            <p className="text-xs text-zinc-500">{dhaiya?.isActive ? `${t('common.active')} — ${dhaiya.type}` : t('common.notActive')}</p>
+            <p className="text-xs text-zinc-500">{dhaiya?.isActive ? `${t('common.active')} — ${L(dhaiya.type)}` : t('common.notActive')}</p>
           </div>
         </div>
       </div>

@@ -6,11 +6,15 @@ import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
+import { getRashiNameByKey } from '@/lib/vedic/domain-i18n';
+import type { Lang } from '@/lib/vedic/types';
 
 export default function NadiPage() {
   const { chart } = useProfileChart();
   const { language } = useSettings();
   const t = useT();
+  const { L } = useVedicText();
   if (!chart) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🔱" title={t('nadi.title')} description={t('empty.nadi')}  titleAs="h2" />
@@ -35,11 +39,11 @@ export default function NadiPage() {
             <div className="flex items-center gap-3 mb-3">
               <span className="text-2xl text-violet-400">{RASHI_GLYPH[pt.rashiName] ?? '●'}</span>
               <div>
-                <h2 className="text-lg font-semibold text-zinc-100">{pt.name}</h2>
-                <div className="text-sm text-zinc-400">{pt.rashiName} {(pt.longitude % 30).toFixed(2)}°</div>
+                <h2 className="text-lg font-semibold text-zinc-100">{L(pt.name)}</h2>
+                <div className="text-sm text-zinc-400">{getRashiNameByKey(pt.rashiName, language as Lang)} {(pt.longitude % 30).toFixed(2)}°</div>
               </div>
             </div>
-            <p className="text-sm text-zinc-300">{pt.description}</p>
+            <p className="text-sm text-zinc-300">{L(pt.description)}</p>
           </div>
         ))}
       </div>
@@ -53,7 +57,7 @@ export default function NadiPage() {
           </div>
           <div>
             <div className="text-xs text-zinc-500">{t('nadi.deityGroup')}</div>
-            <div className="text-xl text-amber-400 font-bold">{moonAmsha.deityGroup}</div>
+            <div className="text-xl text-amber-400 font-bold">{L(moonAmsha.deityGroup)}</div>
           </div>
         </div>
       </div>

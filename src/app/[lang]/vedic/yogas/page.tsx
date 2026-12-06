@@ -9,6 +9,7 @@ import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName } from '@/lib/vedic/domain-i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function YogasPage() {
   const { chart } = useProfileChart();
@@ -16,6 +17,7 @@ export default function YogasPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L } = useVedicText();
   const { yogas, doshas } = useMemo(() => {
     if (!chart) return { yogas: [], doshas: [] };
     return { yogas: detectAllYogas(chart), doshas: detectAllDoshas(chart) };
@@ -64,10 +66,10 @@ export default function YogasPage() {
                   {group.items.map((y, i) => (
                     <div key={i} className="glass-card rounded-xl p-5 vedic-glow">
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-semibold text-zinc-100">{y.name}</h3>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-500/10 text-green-400 border border-green-500/20">{y.strength}</span>
+                        <h3 className="font-semibold text-zinc-100">{L(y.name)}</h3>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-500/10 text-green-400 border border-green-500/20">{L(y.strength)}</span>
                       </div>
-                      <p className="text-sm text-zinc-400 leading-relaxed">{y.description}</p>
+                      <p className="text-sm text-zinc-400 leading-relaxed">{L(y.description)}</p>
                       <div className="mt-3 flex gap-2 flex-wrap">
                         {y.planets.map(p => (
                           <span key={p} className="px-2 py-0.5 rounded text-[10px] bg-white/[0.04] text-zinc-500">{getPlanetName(p, lang)}</span>
@@ -92,16 +94,16 @@ export default function YogasPage() {
             {doshas.map((d, i) => (
               <div key={i} className={`glass-card rounded-xl p-5 ${d.isActive ? 'vedic-glow border-red-500/20' : ''}`}>
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-semibold text-zinc-100">{d.name}</h3>
+                  <h3 className="font-semibold text-zinc-100">{L(d.name)}</h3>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${
                     d.isActive ? 'bg-red-500/10 text-red-400 border border-red-500/20' : 'bg-green-500/10 text-green-400 border border-green-500/20'
                   }`}>
-                    {d.isActive ? `${t('common.active')} · ${d.severity}` : t('common.notPresent')}
+                    {d.isActive ? `${t('common.active')} · ${L(d.severity)}` : t('common.notPresent')}
                   </span>
                 </div>
-                <p className="text-sm text-zinc-400 leading-relaxed">{d.description}</p>
-                {d.type && <p className="text-xs text-zinc-500 mt-2">{t('common.type')}: {d.type}</p>}
-                {d.cancellation && <p className="text-xs text-green-400/80 mt-1">✦ {t('common.cancellation')}: {d.cancellation}</p>}
+                <p className="text-sm text-zinc-400 leading-relaxed">{L(d.description)}</p>
+                {d.type && <p className="text-xs text-zinc-500 mt-2">{t('common.type')}: {L(d.type)}</p>}
+                {d.cancellation && <p className="text-xs text-green-400/80 mt-1">✦ {t('common.cancellation')}: {L(d.cancellation)}</p>}
               </div>
             ))}
           </div>

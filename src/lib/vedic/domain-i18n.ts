@@ -10,7 +10,9 @@
  */
 
 import type { Lang, Dignity } from './types';
-import { RASHI_NAMES, NAKSHATRA_NAMES } from './constants';
+import {
+  RASHI_NAMES, NAKSHATRA_NAMES, TITHI_NAMES, YOGA_NAMES, MASA_NAMES, AYANA_NAMES, RITU_NAMES, SAMVATSARA_NAMES,
+} from './constants';
 
 // ═══════════════════════════════════════════════════
 // Planet Names
@@ -716,3 +718,119 @@ const ARUDHA_LABELS_I18N: Record<Lang, Record<number, ArudhaLabelData>> = {
 export function getArudhaLabel(house: number, lang: Lang = 'en'): ArudhaLabelData {
   return ARUDHA_LABELS_I18N[lang]?.[house] ?? ARUDHA_LABELS_I18N.en[house] ?? { name: `A${house}`, meaning: '' };
 }
+
+// ═══════════════════════════════════════════════════
+// Panchang element names (tithi, yoga, karana, masa, paksha, ayana, ritu, samvatsara)
+// Latin-script locales keep the Sanskrit transliteration from constants.ts.
+// ═══════════════════════════════════════════════════
+
+type ScriptLang = 'hi' | 'ne' | 'ja' | 'ko';
+const isScript = (lang: Lang): lang is ScriptLang => lang === 'hi' || lang === 'ne' || lang === 'ja' || lang === 'ko';
+
+const TITHI_BASE: Record<ScriptLang, readonly string[]> = {
+  hi: ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी'],
+  ne: ['प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पञ्चमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी'],
+  ja: ['プラティパダー', 'ドヴィティーヤー', 'トリティーヤー', 'チャトゥルティー', 'パンチャミー', 'シャシュティー', 'サプタミー', 'アシュタミー', 'ナヴァミー', 'ダシャミー', 'エーカーダシー', 'ドヴァーダシー', 'トラヨーダシー', 'チャトゥルダシー'],
+  ko: ['프라티파다', '드비티야', '트리티야', '차투르티', '판차미', '샤슈티', '사프타미', '아슈타미', '나바미', '다샤미', '에카다시', '드바다시', '트라요다시', '차투르다시'],
+};
+const PAKSHA_I18N: Record<ScriptLang, { Shukla: string; Krishna: string; full: string; new: string; sep: string }> = {
+  hi: { Shukla: 'शुक्ल', Krishna: 'कृष्ण', full: 'पूर्णिमा', new: 'अमावस्या', sep: ' ' },
+  ne: { Shukla: 'शुक्ल', Krishna: 'कृष्ण', full: 'पूर्णिमा', new: 'औंसी', sep: ' ' },
+  ja: { Shukla: 'シュクラ', Krishna: 'クリシュナ', full: 'プールニマー（満月）', new: 'アマーヴァーシャー（新月）', sep: '・' },
+  ko: { Shukla: '슈클라', Krishna: '크리슈나', full: '푸르니마 (보름)', new: '아마바시아 (그믐)', sep: ' ' },
+};
+
+/** Tithi name by index (0–29). */
+export function getTithiName(index: number, lang: Lang = 'en'): string {
+  if (!isScript(lang)) return TITHI_NAMES[index] ?? '';
+  const p = PAKSHA_I18N[lang];
+  if (index === 14) return p.full;
+  if (index === 29) return p.new;
+  return `${index < 15 ? p.Shukla : p.Krishna}${p.sep}${TITHI_BASE[lang][index % 15]}`;
+}
+
+export function getPakshaName(paksha: string, lang: Lang = 'en'): string {
+  if (!isScript(lang)) return paksha;
+  return PAKSHA_I18N[lang][paksha as 'Shukla' | 'Krishna'] ?? paksha;
+}
+
+const PANCHANG_YOGA_I18N: Record<ScriptLang, readonly string[]> = {
+  hi: ['विष्कुम्भ', 'प्रीति', 'आयुष्मान', 'सौभाग्य', 'शोभन', 'अतिगण्ड', 'सुकर्मा', 'धृति', 'शूल', 'गण्ड', 'वृद्धि', 'ध्रुव', 'व्याघात', 'हर्षण', 'वज्र', 'सिद्धि', 'व्यतीपात', 'वरीयान', 'परिघ', 'शिव', 'सिद्ध', 'साध्य', 'शुभ', 'शुक्ल', 'ब्रह्म', 'इन्द्र', 'वैधृति'],
+  ne: ['विष्कुम्भ', 'प्रीति', 'आयुष्मान', 'सौभाग्य', 'शोभन', 'अतिगण्ड', 'सुकर्मा', 'धृति', 'शूल', 'गण्ड', 'वृद्धि', 'ध्रुव', 'व्याघात', 'हर्षण', 'वज्र', 'सिद्धि', 'व्यतीपात', 'वरीयान', 'परिघ', 'शिव', 'सिद्ध', 'साध्य', 'शुभ', 'शुक्ल', 'ब्रह्म', 'इन्द्र', 'वैधृति'],
+  ja: ['ヴィシュカンバ', 'プリーティ', 'アーユシュマーン', 'サウバーギャ', 'ショーバナ', 'アティガンダ', 'スカルマン', 'ドリティ', 'シューラ', 'ガンダ', 'ヴリッディ', 'ドルヴァ', 'ヴィヤーガータ', 'ハルシャナ', 'ヴァジュラ', 'シッディ', 'ヴィヤティーパータ', 'ヴァリーヤーナ', 'パリガ', 'シヴァ', 'シッダ', 'サーディヤ', 'シュバ', 'シュクラ', 'ブラフマー', 'インドラ', 'ヴァイドリティ'],
+  ko: ['비슈캄바', '프리티', '아유슈만', '사우바갸', '쇼바나', '아티간다', '수카르만', '드리티', '슐라', '간다', '브리디', '드루바', '비야가타', '하르샤나', '바즈라', '시디', '비야티파타', '바리야나', '파리가', '시바', '시다', '사디야', '슈바', '슈클라', '브라마', '인드라', '바이드리티'],
+};
+
+/** Panchang (Nitya) yoga name by index (0–26). */
+export function getPanchangYogaName(index: number, lang: Lang = 'en'): string {
+  return isScript(lang) ? PANCHANG_YOGA_I18N[lang][index] ?? YOGA_NAMES[index] ?? '' : YOGA_NAMES[index] ?? '';
+}
+
+const KARANA_KEYS = ['Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti', 'Kimstughna', 'Shakuni', 'Chatushpada', 'Naga'] as const;
+const KARANA_I18N: Record<ScriptLang, readonly string[]> = {
+  hi: ['बव', 'बालव', 'कौलव', 'तैतिल', 'गर', 'वणिज', 'विष्टि (भद्रा)', 'किंस्तुघ्न', 'शकुनि', 'चतुष्पद', 'नाग'],
+  ne: ['बव', 'बालव', 'कौलव', 'तैतिल', 'गर', 'वणिज', 'विष्टि (भद्रा)', 'किंस्तुघ्न', 'शकुनि', 'चतुष्पद', 'नाग'],
+  ja: ['バヴァ', 'バーラヴァ', 'カウラヴァ', 'タイティラ', 'ガラ', 'ヴァニジャ', 'ヴィシュティ', 'キンストゥグナ', 'シャクニ', 'チャトゥシュパダ', 'ナーガ'],
+  ko: ['바바', '발라바', '카울라바', '타이틸라', '가라', '바니자', '비슈티', '킴스투그나', '샤쿠니', '차투슈파다', '나가'],
+};
+
+/** Karana name from the English transliteration (e.g. "Vishti"). */
+export function getKaranaName(enName: string, lang: Lang = 'en'): string {
+  if (!isScript(lang)) return enName;
+  const i = (KARANA_KEYS as readonly string[]).indexOf(enName);
+  return i === -1 ? enName : KARANA_I18N[lang][i];
+}
+
+const MASA_I18N: Record<ScriptLang, readonly string[]> = {
+  hi: ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'],
+  ne: ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ', 'श्रावण', 'भाद्र', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'],
+  ja: ['チャイトラ', 'ヴァイシャーカ', 'ジェーシュタ', 'アーシャーダ', 'シュラーヴァナ', 'バードラパダ', 'アーシュヴィナ', 'カールッティカ', 'マールガシールシャ', 'パウシャ', 'マーガ', 'パールグナ'],
+  ko: ['차이트라', '바이샤카', '지예슈타', '아샤다', '쉬라바나', '바드라파다', '아슈비나', '카르티카', '마르가시르샤', '파우샤', '마가', '팔구나'],
+};
+const ADHIKA: Record<Lang, string> = { en: 'Adhika', hi: 'अधिक', ne: 'अधिक', pt: 'Adhika', es: 'Adhika', fr: 'Adhika', ja: '閏月', ko: '윤달' };
+
+/** Lunar month name by index (0–11), with the Adhika (leap) marker when needed. */
+export function getMasaName(index: number, lang: Lang = 'en', isAdhika = false): string {
+  const name = isScript(lang) ? MASA_I18N[lang][index] ?? MASA_NAMES[index] : MASA_NAMES[index];
+  return isAdhika ? `${name} (${ADHIKA[lang]})` : name ?? '';
+}
+
+const AYANA_I18N: Record<ScriptLang, readonly [string, string]> = {
+  hi: ['उत्तरायण', 'दक्षिणायन'],
+  ne: ['उत्तरायण', 'दक्षिणायन'],
+  ja: ['ウッタラーヤナ', 'ダクシナーヤナ'],
+  ko: ['우타라야나', '닥시나야나'],
+};
+export function getAyanaName(enName: string, lang: Lang = 'en'): string {
+  if (!isScript(lang)) return enName;
+  const i = (AYANA_NAMES as readonly string[]).indexOf(enName);
+  return i === -1 ? enName : AYANA_I18N[lang][i];
+}
+
+const RITU_I18N: Record<ScriptLang, readonly string[]> = {
+  hi: ['वसंत', 'ग्रीष्म', 'वर्षा', 'शरद', 'हेमंत', 'शिशिर'],
+  ne: ['वसन्त', 'ग्रीष्म', 'वर्षा', 'शरद', 'हेमन्त', 'शिशिर'],
+  ja: ['ヴァサンタ（春）', 'グリーシュマ（夏）', 'ヴァルシャー（雨季）', 'シャラド（秋）', 'ヘーマンタ（初冬）', 'シシラ（冬）'],
+  ko: ['바산타 (봄)', '그리슈마 (여름)', '바르샤 (우기)', '샤라드 (가을)', '헤만타 (초겨울)', '시시라 (겨울)'],
+};
+export function getRituName(enName: string, lang: Lang = 'en'): string {
+  if (!isScript(lang)) return enName;
+  const i = (RITU_NAMES as readonly string[]).indexOf(enName);
+  return i === -1 ? enName : RITU_I18N[lang][i];
+}
+
+const SAMVATSARA_DEVANAGARI = [
+  'प्रभव', 'विभव', 'शुक्ल', 'प्रमोदूत', 'प्रजापति', 'आंगिरस', 'श्रीमुख', 'भाव', 'युवा', 'धाता',
+  'ईश्वर', 'बहुधान्य', 'प्रमाथी', 'विक्रम', 'वृष', 'चित्रभानु', 'स्वभानु', 'तारण', 'पार्थिव', 'व्यय',
+  'सर्वजित्', 'सर्वधारी', 'विरोधी', 'विकृति', 'खर', 'नन्दन', 'विजय', 'जय', 'मन्मथ', 'दुर्मुख',
+  'हेमलम्बी', 'विलम्बी', 'विकारी', 'शार्वरी', 'प्लव', 'शुभकृत्', 'शोभकृत्', 'क्रोधी', 'विश्वावसु', 'पराभव',
+  'प्लवंग', 'कीलक', 'सौम्य', 'साधारण', 'विरोधकृत्', 'परिधावी', 'प्रमादी', 'आनन्द', 'राक्षस', 'नल',
+  'पिंगल', 'कालयुक्त', 'सिद्धार्थी', 'रौद्र', 'दुर्मति', 'दुन्दुभि', 'रुधिरोद्गारी', 'रक्ताक्षी', 'क्रोधन', 'अक्षय',
+];
+export function getSamvatsaraName(enName: string, lang: Lang = 'en'): string {
+  if (lang !== 'hi' && lang !== 'ne') return enName;
+  const i = (SAMVATSARA_NAMES as readonly string[]).indexOf(enName);
+  return i === -1 ? enName : SAMVATSARA_DEVANAGARI[i];
+}
+
+export const SHAKA_LABEL: Record<Lang, string> = { en: 'Shaka', hi: 'शक', ne: 'शक', pt: 'Shaka', es: 'Shaka', fr: 'Shaka', ja: 'シャカ暦', ko: '샤카력' };

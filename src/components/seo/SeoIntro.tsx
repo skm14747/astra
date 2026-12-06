@@ -16,21 +16,27 @@ export default function SeoIntro({
   textKey,
   fallbackHeading,
   fallbackText,
+  heading: headingOverride,
+  text: textOverride,
 }: {
-  headingKey: TranslationKey;
-  textKey: TranslationKey;
+  headingKey?: TranslationKey;
+  textKey?: TranslationKey;
   fallbackHeading?: string;
   fallbackText?: string;
+  /** Already-localized heading; takes precedence over `headingKey`. */
+  heading?: string;
+  /** Already-localized text (paragraphs split on blank lines); takes precedence over `textKey` and publisher guides. */
+  text?: string;
 }) {
   const t = useT();
   const { language } = useSettings();
-  const rawText = t(textKey);
-  const rawHeading = t(headingKey);
-  const dictionaryText = rawText === textKey && fallbackText ? fallbackText : rawText;
-  const dictionaryHeading = rawHeading === headingKey && fallbackHeading ? fallbackHeading : rawHeading;
-  const guide = publisherGuide(textKey, language);
-  const heading = dictionaryHeading;
-  const paragraphs = guide?.paragraphs ?? dictionaryText.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  const rawText = textKey ? t(textKey) : '';
+  const rawHeading = headingKey ? t(headingKey) : '';
+  const dictionaryText = (!textKey || rawText === textKey) && fallbackText ? fallbackText : rawText;
+  const dictionaryHeading = (!headingKey || rawHeading === headingKey) && fallbackHeading ? fallbackHeading : rawHeading;
+  const guide = textOverride === undefined && textKey ? publisherGuide(textKey, language) : null;
+  const heading = headingOverride ?? dictionaryHeading;
+  const paragraphs = guide?.paragraphs ?? (textOverride ?? dictionaryText).split(/\n\n+/).map(p => p.trim()).filter(Boolean);
 
   return (
     <section

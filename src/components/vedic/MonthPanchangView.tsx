@@ -2,9 +2,14 @@
 
 import Link from '@/components/shared/LocaleLink';
 import { useT } from '@/lib/i18n';
+import { useSettings } from '@/lib/settings/context';
+import type { Lang } from '@/lib/vedic/types';
+import { getNakshatraName, getTithiName, getPakshaName, getPanchangYogaName } from '@/lib/vedic/domain-i18n';
 import type { PanchangData } from '@/lib/vedic/types';
 
 const DAY_ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const weekdayShort = (dateStr: string, lang: Lang) =>
+  lang === 'en' ? null : new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(`${dateStr}T00:00:00Z`));
 
 interface DayItem {
   day: number;
@@ -40,6 +45,7 @@ export default function MonthPanchangView({
   placeLabel = 'New Delhi (IST)',
 }: Props) {
   const t = useT();
+  const lang = useSettings().language as Lang;
 
   return (
     <>
@@ -87,13 +93,13 @@ export default function MonthPanchangView({
                       {day}
                     </Link>
                   </td>
-                  <td className="px-3 py-2 text-zinc-500">{DAY_ABBR[weekday]}</td>
-                  <td className="px-3 py-2 text-zinc-300">{panchang.tithi.name}</td>
-                  <td className="px-3 py-2 text-zinc-400">{panchang.nakshatra.name}</td>
-                  <td className="px-3 py-2 text-zinc-500 hidden sm:table-cell">{panchang.yoga.name}</td>
+                  <td className="px-3 py-2 text-zinc-500">{weekdayShort(dateStr, lang) ?? DAY_ABBR[weekday]}</td>
+                  <td className="px-3 py-2 text-zinc-300">{getTithiName(panchang.tithi.index, lang)}</td>
+                  <td className="px-3 py-2 text-zinc-400">{lang === 'en' ? panchang.nakshatra.name : getNakshatraName(panchang.nakshatra.index, lang)}</td>
+                  <td className="px-3 py-2 text-zinc-500 hidden sm:table-cell">{getPanchangYogaName(panchang.yoga.index, lang)}</td>
                   <td className="px-3 py-2 text-zinc-500 hidden md:table-cell">
                     <span className={panchang.paksha === 'Shukla' ? 'text-yellow-400/60' : 'text-zinc-600'}>
-                      {panchang.paksha}
+                      {getPakshaName(panchang.paksha, lang)}
                     </span>
                   </td>
                 </tr>

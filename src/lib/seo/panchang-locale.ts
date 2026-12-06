@@ -6,7 +6,7 @@ import { getNakshatraName, getWeekdayName } from '@/lib/vedic/domain-i18n';
  * Locales whose Panchang date/month pages have native metadata, body text and
  * local timings, and are therefore indexable.
  */
-export const PANCHANG_DATE_LOCALES: readonly SiteLocale[] = ['en', 'ne'];
+export const PANCHANG_DATE_LOCALES: readonly SiteLocale[] = ['en', 'ne', 'hi'];
 
 export interface PanchangPlace {
   observer: { latitude: number; longitude: number };
@@ -67,4 +67,10 @@ export function neTime(d: Date | null, timeZone: string): string {
   if (!d) return '—';
   const t = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
   return toDevanagariDigits(t);
+}
+
+/** `06:52` style 24-hour time in the place's zone. */
+export function hiTime(d: Date | null, timeZone: string): string {
+  if (!d) return '—';
+  return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
 }

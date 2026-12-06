@@ -2,16 +2,19 @@
 
 import LocaleLink from '@/components/shared/LocaleLink';
 import { useT, type TranslationKey } from '@/lib/i18n';
+import { useToolsT, type ToolsKey } from '@/lib/i18n/engine/tools';
+
+type Label = TranslationKey | { tools: ToolsKey };
 
 interface ToolItem {
   href: string;
-  nameKey: TranslationKey;
-  descKey: TranslationKey;
+  nameKey: Label;
+  descKey: Label;
   icon: string;
 }
 
 interface ToolCategory {
-  titleKey: TranslationKey;
+  titleKey: Label;
   tools: ToolItem[];
 }
 
@@ -89,13 +92,13 @@ const TOOL_CATEGORIES: ToolCategory[] = [
     ],
   },
   {
-    titleKey: 'nav.western',
+    titleKey: { tools: 'hub.western.title' },
     tools: [
-      { href: '/tools/western/lilith', nameKey: 'western.lilith.title', descKey: 'western.lilith.subtitle', icon: '🌑' },
-      { href: '/tools/western/chiron', nameKey: 'western.chiron.title', descKey: 'western.chiron.subtitle', icon: '🏥' },
-      { href: '/tools/western/saturn-return', nameKey: 'western.saturnReturn.title', descKey: 'western.saturnReturn.subtitle', icon: '🪐' },
-      { href: '/tools/western/north-node', nameKey: 'western.northNode.title', descKey: 'western.northNode.subtitle', icon: '☊' },
-      { href: '/tools/western/synastry', nameKey: 'western.synastry.title', descKey: 'western.synastry.subtitle', icon: '💞' },
+      { href: '/tools/western/lilith', nameKey: { tools: 'hub.lilith.name' }, descKey: { tools: 'hub.lilith.desc' }, icon: '🌑' },
+      { href: '/tools/western/chiron', nameKey: { tools: 'hub.chiron.name' }, descKey: { tools: 'hub.chiron.desc' }, icon: '🏥' },
+      { href: '/tools/western/saturn-return', nameKey: { tools: 'hub.saturnReturn.name' }, descKey: { tools: 'hub.saturnReturn.desc' }, icon: '🪐' },
+      { href: '/tools/western/north-node', nameKey: { tools: 'hub.northNode.name' }, descKey: { tools: 'hub.northNode.desc' }, icon: '☊' },
+      { href: '/tools/western/synastry', nameKey: { tools: 'hub.synastry.name' }, descKey: { tools: 'hub.synastry.desc' }, icon: '💞' },
     ],
   },
   {
@@ -121,6 +124,8 @@ const TOOL_CATEGORIES: ToolCategory[] = [
 
 export default function ToolsDirectoryPage() {
   const t = useT();
+  const tt = useToolsT();
+  const label = (key: Label) => (typeof key === 'string' ? t(key) : tt(key.tools));
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-10">
@@ -158,8 +163,8 @@ export default function ToolsDirectoryPage() {
 
       {/* Tool categories */}
       {TOOL_CATEGORIES.map(category => (
-        <section key={category.titleKey}>
-          <h2 className="section-title mb-4">{t(category.titleKey)}</h2>
+        <section key={typeof category.titleKey === 'string' ? category.titleKey : category.titleKey.tools}>
+          <h2 className="section-title mb-4">{label(category.titleKey)}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {category.tools.map(tool => (
               <LocaleLink
@@ -171,9 +176,9 @@ export default function ToolsDirectoryPage() {
                   <span className="text-2xl mt-0.5">{tool.icon}</span>
                   <div>
                     <h3 className="font-display font-semibold text-zinc-200 group-hover:text-white transition-colors">
-                      {t(tool.nameKey)}
+                      {label(tool.nameKey)}
                     </h3>
-                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">{t(tool.descKey)}</p>
+                    <p className="text-xs text-zinc-500 mt-1 leading-relaxed">{label(tool.descKey)}</p>
                   </div>
                 </div>
               </LocaleLink>
@@ -184,20 +189,20 @@ export default function ToolsDirectoryPage() {
 
       {/* Nakshatra Guides */}
       <section>
-        <h2 className="section-title mb-4">27 Nakshatras</h2>
-        <p className="text-sm text-zinc-500 mb-4">Deep-dive guides for every Nakshatra (lunar mansion) — personality, deity, compatibility &amp; career.</p>
+        <h2 className="section-title mb-4">{tt('hub.nakshatras.heading')}</h2>
+        <p className="text-sm text-zinc-500 mb-4">{tt('hub.nakshatras.desc')}</p>
         <LocaleLink
           href="/nakshatras"
           className="glass-card rounded-lg px-4 py-3 inline-block text-sm text-violet-400 hover:text-violet-300 hover:border-violet-500/30 transition-colors"
         >
-          ⭐ Explore All 27 Nakshatras →
+          {tt('hub.nakshatras.cta')}
         </LocaleLink>
       </section>
 
       {/* Planet in House Guides */}
       <section>
-        <h2 className="section-title mb-4">Planet in House Guides</h2>
-        <p className="text-sm text-zinc-500 mb-4">Explore how each planet influences the 12 houses of your Vedic birth chart — 108 detailed articles.</p>
+        <h2 className="section-title mb-4">{tt('hub.planetHouse.heading')}</h2>
+        <p className="text-sm text-zinc-500 mb-4">{tt('hub.planetHouse.desc')}</p>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
           {['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].map(planet => (
             <LocaleLink
@@ -205,7 +210,7 @@ export default function ToolsDirectoryPage() {
               href={`/astrology/${planet.toLowerCase()}-in-1st-house`}
               className="glass-card rounded-lg px-3 py-2 text-sm text-zinc-300 hover:text-white hover:border-violet-500/30 transition-colors"
             >
-              🪐 {planet} in Houses →
+              🪐 {tt('hub.planetHouse.link', { p: planet })}
             </LocaleLink>
           ))}
         </div>

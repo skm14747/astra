@@ -7,6 +7,8 @@
  * Master Numbers: 11, 22, 33 are preserved during reduction.
  */
 
+import { TOOLS_EN } from '@/lib/i18n/engine/tools-en';
+
 const MASTER_NUMBERS = [11, 22, 33];
 
 /**
@@ -165,6 +167,7 @@ export interface LoShuGrid {
   missingNumbers: number[];
   presentNumbers: number[];
   planes: {
+    id: LoShuPlaneId;
     name: string;
     numbers: number[];
     present: number;
@@ -179,15 +182,17 @@ export interface LoShuGrid {
 // Row 1 (middle): 3, 5, 7
 // Row 2 (bottom): 8, 1, 6
 
-const LO_SHU_PLANES = [
-  { name: 'Mental Plane', numbers: [4, 9, 2], type: 'row' as const, meaning: 'Thinking, memory, and analytical ability' },
-  { name: 'Emotional Plane', numbers: [3, 5, 7], type: 'row' as const, meaning: 'Feelings, intuition, and spiritual awareness' },
-  { name: 'Practical Plane', numbers: [8, 1, 6], type: 'row' as const, meaning: 'Physical ability, creativity, and business sense' },
-  { name: 'Thought Plane', numbers: [4, 3, 8], type: 'column' as const, meaning: 'Ideas, planning, and organizational ability' },
-  { name: 'Will Plane', numbers: [9, 5, 1], type: 'column' as const, meaning: 'Determination, patience, and persistence' },
-  { name: 'Action Plane', numbers: [2, 7, 6], type: 'column' as const, meaning: 'Activity, accomplishment, and application' },
-  { name: 'Soul Arrow', numbers: [4, 5, 6], type: 'diagonal' as const, meaning: 'Balance and spiritual purpose' },
-  { name: 'Mind Arrow', numbers: [2, 5, 8], type: 'diagonal' as const, meaning: 'Emotional balance and sensitivity' },
+export type LoShuPlaneId = 'mental' | 'emotional' | 'practical' | 'thought' | 'will' | 'action' | 'soul' | 'mind';
+
+const LO_SHU_PLANES: { id: LoShuPlaneId; numbers: number[]; type: 'row' | 'column' | 'diagonal' }[] = [
+  { id: 'mental', numbers: [4, 9, 2], type: 'row' },
+  { id: 'emotional', numbers: [3, 5, 7], type: 'row' },
+  { id: 'practical', numbers: [8, 1, 6], type: 'row' },
+  { id: 'thought', numbers: [4, 3, 8], type: 'column' },
+  { id: 'will', numbers: [9, 5, 1], type: 'column' },
+  { id: 'action', numbers: [2, 7, 6], type: 'column' },
+  { id: 'soul', numbers: [4, 5, 6], type: 'diagonal' },
+  { id: 'mind', numbers: [2, 5, 8], type: 'diagonal' },
 ];
 
 export function calculateLoShuGrid(day: number, month: number, year: number): LoShuGrid {
@@ -214,6 +219,8 @@ export function calculateLoShuGrid(day: number, month: number, year: number): Lo
 
   const planes = LO_SHU_PLANES.map(plane => ({
     ...plane,
+    name: TOOLS_EN[`num.plane.${plane.id}.name`],
+    meaning: TOOLS_EN[`num.plane.${plane.id}.meaning`],
     present: plane.numbers.filter(n => digitCounts[n] > 0).length,
     total: plane.numbers.length,
   }));

@@ -23,6 +23,7 @@ import { getPlanetName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function DashasPage() {
   const { chart, birthData } = useProfileChart();
@@ -30,6 +31,7 @@ export default function DashasPage() {
   const [system, setSystem] = useState<DashaSystem>('vimshottari');
   const { language } = useSettings();
   const t = useT();
+  const { L, vt } = useVedicText();
   const lang = language as Lang;
 
   useEffect(() => { setNow(new Date()); }, []);
@@ -112,9 +114,9 @@ export default function DashasPage() {
                     ? 'bg-white/[0.04] text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.08]'
                     : 'bg-white/[0.02] text-zinc-600 cursor-not-allowed'
               }`}
-              title={!applicable ? 'Not applicable to this chart' : undefined}
+              title={!applicable ? vt('dashas.notApplicable') : undefined}
             >
-              {DASHA_SYSTEM_LABELS[s]}
+              {L(DASHA_SYSTEM_LABELS[s])}
               {isConditional && !applicable && ' ✗'}
             </button>
           );
@@ -157,7 +159,7 @@ export default function DashasPage() {
       {/* Timeline */}
       {now && (
         <div>
-          <div className="section-title mb-4">{DASHA_SYSTEM_LABELS[system]} {t('dashas.title')}</div>
+          <div className="section-title mb-4">{L(DASHA_SYSTEM_LABELS[system])} {t('dashas.title')}</div>
           <div className="glass-card rounded-2xl p-6">
             {system === 'vimshottari' && dasha ? (
               <DashaTimeline dasha={dasha} currentDate={now} />

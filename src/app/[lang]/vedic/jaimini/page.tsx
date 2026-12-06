@@ -9,6 +9,7 @@ import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 import { useSettings } from '@/lib/settings/context';
 
 export default function JaiminiPage() {
@@ -17,6 +18,7 @@ export default function JaiminiPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { vt } = useVedicText();
 
   useEffect(() => { setNow(new Date()); }, []);
 
@@ -68,7 +70,7 @@ export default function JaiminiPage() {
           <p className="text-2xl text-violet-400">
             {RASHI_GLYPH[RASHI_NAMES[jaimini.karakamsha]]} {jaimini.karakamshaName}
           </p>
-          <p className="text-xs text-zinc-500 mt-1">AK sign in Navamsa (D9)</p>
+          <p className="text-xs text-zinc-500 mt-1">{vt('jaimini.akInD9')}</p>
         </div>
         <div className="glass-card rounded-2xl p-6">
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{t('jaimini.amkCareer')}</h2>
@@ -99,7 +101,7 @@ export default function JaiminiPage() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-zinc-600 mt-3">* Parashara exception applied (1st/7th rule → +9 signs)</p>
+        <p className="text-xs text-zinc-600 mt-3">{vt('jaimini.exception')}</p>
       </div>
 
       {/* Chara Dasha */}

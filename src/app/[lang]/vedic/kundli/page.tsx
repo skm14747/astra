@@ -13,12 +13,14 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import { getPlanetName, getRashiName, getRashiNameByKey, getNakshatraName, getDignityLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function KundliPage() {
   const { chart } = useProfileChart();
   const { chartStyle, language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { vt } = useVedicText();
   const chartRef = useRef<HTMLDivElement>(null);
 
   if (!chart) {
@@ -81,12 +83,12 @@ export default function KundliPage() {
       <div ref={chartRef} className="flex gap-6 flex-wrap items-start">
         {(chartStyle === 'south-indian' || chartStyle === 'both') && (
           <div className="glass-card rounded-2xl p-6 vedic-glow">
-            <SouthIndianChart houses={chart.houses} ascendantRashi={chart.ascendant.rashi} title="D1 Rashi (South)" />
+            <SouthIndianChart houses={chart.houses} ascendantRashi={chart.ascendant.rashi} title={vt('chart.d1South')} />
           </div>
         )}
         {(chartStyle === 'north-indian' || chartStyle === 'both') && (
           <div className="glass-card rounded-2xl p-6 vedic-glow">
-            <NorthIndianChart houses={chart.houses} title="D1 Rashi (North)" />
+            <NorthIndianChart houses={chart.houses} title={vt('chart.d1North')} />
           </div>
         )}
       </div>

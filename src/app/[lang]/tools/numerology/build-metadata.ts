@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { withTrailingSlash } from '@/lib/seo/locale-alternates';
-import { NUMEROLOGY_SEO } from './seo';
+import { toolsT } from '@/lib/i18n/engine/tools';
+import { NUMEROLOGY_SEO, numerologySeo, type NumerologySlug } from './seo';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 /**
  * English-hardcoded numerology tool bodies — index English only; locale rewrites stay noindex.
  * Server-only — do not import from Client Components.
- * Pages that need SEO copy should import `NUMEROLOGY_SEO` from `./seo` instead.
+ * Pages that need SEO copy should use `numerologySeo` from `./seo` instead.
  */
 export async function buildNumerologyMetadata(slug: string): Promise<Metadata> {
-  const seo = NUMEROLOGY_SEO[slug];
-  if (!seo) return {};
-  const canonical = withTrailingSlash(seo.canonical);
+  if (!NUMEROLOGY_SEO[slug]) return {};
   const locale = await getRequestLocale();
+  const seo = locale === 'en' ? NUMEROLOGY_SEO[slug] : numerologySeo(slug as NumerologySlug, toolsT(locale));
+  const canonical = withTrailingSlash(seo.canonical);
   return {
     title: seo.title,
     description: seo.description,

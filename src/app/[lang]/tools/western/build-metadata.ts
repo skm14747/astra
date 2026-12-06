@@ -1,20 +1,21 @@
 import type { Metadata } from 'next';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { withTrailingSlash } from '@/lib/seo/locale-alternates';
-import { WESTERN_SEO } from './seo';
+import { toolsT } from '@/lib/i18n/engine/tools';
+import { WESTERN_SEO, westernSeo, type WesternSlug } from './seo';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 /**
  * English-hardcoded Western tool bodies — index English only; locale rewrites stay noindex.
  * Server-only — do not import from Client Components.
- * Pages that need SEO copy should import `WESTERN_SEO` from `./seo` instead.
+ * Pages that need SEO copy should use `westernSeo` from `./seo` instead.
  */
 export async function buildWesternMetadata(slug: string): Promise<Metadata> {
-  const seo = WESTERN_SEO[slug];
-  if (!seo) return {};
-  const canonical = withTrailingSlash(seo.canonical);
+  if (!WESTERN_SEO[slug]) return {};
   const locale = await getRequestLocale();
+  const seo = locale === 'en' ? WESTERN_SEO[slug] : westernSeo(slug as WesternSlug, toolsT(locale));
+  const canonical = withTrailingSlash(seo.canonical);
   return {
     title: seo.title,
     description: seo.description,

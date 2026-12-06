@@ -11,11 +11,13 @@ import { getPlanetName, getRashiNameByKey } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 
 export default function VarshphalPage() {
   const { chart } = useProfileChart();
   const { language } = useSettings();
   const t = useT();
+  const { L } = useVedicText();
   const lang = language as Lang;
   const [currentYear, setCurrentYear] = useState(2026);
   const [year, setYear] = useState(2026);
@@ -118,9 +120,9 @@ export default function VarshphalPage() {
             {data.tajikaYogas.map((y, i) => (
               <div key={i} className="flex items-start gap-3 bg-white/[0.03] rounded-xl px-4 py-3">
                 <span className={`text-xs font-mono px-2 py-0.5 rounded ${y.name === 'Ithasala' ? 'bg-green-600/20 text-green-400' : y.name === 'Ishrafa' ? 'bg-red-600/20 text-red-400' : 'bg-zinc-700/40 text-zinc-400'}`}>
-                  {y.name}
+                  {L(y.name)}
                 </span>
-                <span className="text-zinc-300 text-sm">{y.description}</span>
+                <span className="text-zinc-300 text-sm">{L(y.description)}</span>
               </div>
             ))}
           </div>
@@ -133,7 +135,7 @@ export default function VarshphalPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {data.sahams.map(s => (
             <div key={s.name} className="bg-white/[0.03] rounded-xl p-3">
-              <div className="text-xs text-zinc-500">{s.name}</div>
+              <div className="text-xs text-zinc-500">{L(s.name)}</div>
               <div className="text-zinc-200 font-medium mt-1">
                 {RASHI_GLYPH[s.rashiName]} {getRashiNameByKey(s.rashiName, lang)} {s.degree.toFixed(1)}°
               </div>

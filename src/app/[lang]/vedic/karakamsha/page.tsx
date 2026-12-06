@@ -4,26 +4,22 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { calculateCharaKarakas, getKarakamsha, getSwamsha } from '@/lib/vedic/jaimini';
 import { PLANET_GLYPH, RASHI_GLYPH } from '@/lib/vedic/glyphs';
-import { RASHI_NAMES } from '@/lib/vedic/constants';
+import { RASHI_NAMES, RASHI_LORDS } from '@/lib/vedic/constants';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiNameByKey, getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
 import { getKarakamshaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
+import { useVedicText, type VedicKey } from '@/lib/i18n/engine/vedic';
 import { useSettings } from '@/lib/settings/context';
 
-const ISHTA_DEVATA: Record<string, string> = {
-  Sun: 'Shiva (Rudra)', Moon: 'Gouri (Parvati)', Mars: 'Skanda (Kartikeya)',
-  Mercury: 'Vishnu', Jupiter: 'Samba Shiva (Shiva with family)',
-  Venus: 'Mahalakshmi', Saturn: 'Vishnu (Narayana)',
-  Rahu: 'Durga (Tamasi)', Ketu: 'Ganesha (Ganapati)',
-};
 
 export default function KarakamshaPage() {
   const { chart } = useProfileChart();
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L, vt } = useVedicText();
 
   const data = useMemo(() => {
     if (!chart) return null;
@@ -43,18 +39,17 @@ export default function KarakamshaPage() {
     for (const [planet, info] of Object.entries(chart.planets)) {
       if (info.rashi === twelfthFromKK) planetsIn12th.push(planet);
     }
-    const ishtaDevata = planetsIn12th.length > 0
-      ? planetsIn12th.map(p => ISHTA_DEVATA[p] ?? p).join(' / ')
-      : `Ruled by ${ISHTA_DEVATA[Object.keys(ISHTA_DEVATA).find(k => k === RASHI_NAMES[twelfthFromKK]) ?? 'Sun'] ?? 'the sign lord'}`;
+    const ishtaPlanets = planetsIn12th.length > 0 ? planetsIn12th : [RASHI_LORDS[twelfthFromKK]];
+    const ishtaFromLord = planetsIn12th.length === 0;
 
     const kkInterp = getKarakamshaInterpretation(karakamsha.rashi);
 
-    return { ak, karakamsha, swamsha, twelfthName, tenthName, fifthName, planetsIn12th, ishtaDevata, kkInterp };
+    return { ak, karakamsha, swamsha, twelfthName, tenthName, fifthName, planetsIn12th, ishtaPlanets, ishtaFromLord, kkInterp };
   }, [chart]);
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
-      <EmptyState icon="🕉" title="Karakamsha Calculator" description="Enter your birth details to discover your soul purpose through the Karakamsha."  titleAs="h2" />
+      <EmptyState icon="🕉" title={vt('kk.emptyTitle')} description={vt('kk.emptyDesc')}  titleAs="h2" />
       <SeoIntro headingKey="seo.karakamsha.heading" textKey="seo.karakamsha.text" />
     </div>
   );
@@ -87,7 +82,7 @@ export default function KarakamshaPage() {
       {data.kkInterp && (
         <div className="glass-card rounded-2xl p-6">
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{t('karakamsha.kkMeaning')} — {getRashiNameByKey(data.karakamsha.rashiName, lang)}</h2>
-          <p className="text-zinc-300 text-sm leading-relaxed">{data.kkInterp}</p>
+          <p className="text-zinc-300 text-sm leading-relaxed">{L(data.kkInterp)}</p>
         </div>
       )}
 
@@ -97,7 +92,12 @@ export default function KarakamshaPage() {
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{t('karakamsha.12thFromKK')}</h2>
           <div className="text-xl text-amber-400 mb-2">{RASHI_GLYPH[data.twelfthName]} {getRashiNameByKey(data.twelfthName, lang)}</div>
           <p className="text-sm text-zinc-400">{data.planetsIn12th.length > 0 ? data.planetsIn12th.map(p => `${PLANET_GLYPH[p]} ${getPlanetName(p, lang)}`).join(', ') : t('rpt.none')}</p>
-          <p className="text-sm text-zinc-300 mt-2">Ishta Devata: {data.ishtaDevata}</p>
+          <p className="text-sm text-zinc-300 mt-2">{vt('kk.ishta', {
+            x: (() => {
+              const names = data.ishtaPlanets.map(p => vt(`deity.${p}` as VedicKey)).join(' / ');
+              return data.ishtaFromLord ? vt('kk.ruledBy', { x: names }) : names;
+            })(),
+          })}</p>
         </div>
         <div className="glass-card rounded-2xl p-6">
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{t('karakamsha.10thFromKK')}</h2>

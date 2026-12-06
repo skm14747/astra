@@ -50,6 +50,10 @@ import {
   ordinalPt, houseAreaPt, planetNamePt, SIGN_NAME_PT, PLANET_NAME_PT,
   ordinalEs, houseAreaEs, planetNameEs, SIGN_NAME_ES, PLANET_NAME_ES,
 } from './interpretations';
+import { ordinalFr, houseAreaFr, planetNameFr } from './interpretations/fr';
+import { ordinalJa, houseAreaJa, planetNameJa } from './interpretations/ja';
+import { ordinalKo, houseAreaKo, planetNameKo } from './interpretations/ko';
+import { getRashiNameByKey, getNakshatraName } from './domain-i18n';
 import type {
   NakshatraProfile, MahadashaNarrative,
   CareerReading, MarriageReading, WealthReading, HealthReading, SpiritualReading,
@@ -279,6 +283,27 @@ export function generateFullReport(chart: KundliChart, lang: Lang = 'en'): FullR
         : `Esta casa se encuentra libre de planetas — sus frutos dependen esencialmente de la dignidad cósmica de su regente, ${ph(h.lord)}, y de las miradas planetarias (drishti) que confluyen en ella.`;
       lordText = `El regente de esta ${ordinalEs(i + 1)} casa es ${ph(h.lord)}, posicionado en la ${ordinalEs(lordHouse)} casa natal. Esta conexión entrelaza de forma natural las vivencias de ${houseAreaEs(i + 1)} con el desarrollo de ${houseAreaEs(lordHouse)}.`;
       area = houseAreaEs(i + 1);
+    } else if (lang === 'fr') {
+      const ph = planetNameFr;
+      planetsText = h.planets.length > 0
+        ? `La présence de ${h.planets.map(pp => ph(pp)).join(', ')} dans ce secteur concentre l’énergie et l’attention sur ces domaines de vie, qui deviennent particulièrement actifs.`
+        : `Aucune planète n’occupe directement cette maison — ses résultats dépendent avant tout de la position, de la dignité et des aspects reçus par son maître, ${ph(h.lord)}.`;
+      lordText = `Le maître de votre ${ordinalFr(i + 1)} maison est ${ph(h.lord)}, placé en ${ordinalFr(lordHouse)} maison. Ce lien oriente les affaires de ${houseAreaFr(i + 1)} directement vers ${houseAreaFr(lordHouse)}.`;
+      area = houseAreaFr(i + 1);
+    } else if (lang === 'ja') {
+      const ph = planetNameJa;
+      planetsText = h.planets.length > 0
+        ? `この室には${h.planets.map(pp => ph(pp)).join('、')}が在住しており、これらの人生領域に強いエネルギーと集中力をもたらします。`
+        : `この室に在住する惑星はありません。結果は主に支配星${ph(h.lord)}の配置・品位・受けるアスペクトによって決まります。`;
+      lordText = `${ordinalJa(i + 1)}室の支配星は${ph(h.lord)}で、${ordinalJa(lordHouse)}室に在住しています。このつながりにより、「${houseAreaJa(i + 1)}」の事柄が「${houseAreaJa(lordHouse)}」へと直接結びつきます。`;
+      area = houseAreaJa(i + 1);
+    } else if (lang === 'ko') {
+      const ph = planetNameKo;
+      planetsText = h.planets.length > 0
+        ? `이 하우스에는 ${h.planets.map(pp => ph(pp)).join(', ')}이(가) 자리하여 이 삶의 영역에 강한 에너지와 집중력을 불어넣습니다.`
+        : `이 하우스에는 행성이 없습니다. 결과는 주로 하우스 로드인 ${ph(h.lord)}의 위치, 품위, 받는 어스펙트에 따라 결정됩니다.`;
+      lordText = `${ordinalKo(i + 1)}하우스의 로드는 ${ph(h.lord)}이며, ${ordinalKo(lordHouse)}하우스에 자리하고 있습니다. 이 연결을 통해 ${houseAreaKo(i + 1)}의 일이 ${houseAreaKo(lordHouse)}(으)로 직접 이어집니다.`;
+      area = houseAreaKo(i + 1);
     } else {
       planetsText = h.planets.length > 0
         ? `${h.planets.join(', ')} ${h.planets.length > 1 ? 'occupy' : 'occupies'} this house, bringing vital energy and focus directly into these life dimensions.`
@@ -313,6 +338,12 @@ export function generateFullReport(chart: KundliChart, lang: Lang = 'en'): FullR
       return `Seu Ascendente (Lagna) está no signo sideral de ${SIGN_NAME_PT[ascSign] || ascSign}, delineando a sua presença física e a sua forma de se projetar no mundo. O regente do Ascendente, ${planetNamePt(ascLord)}, ocupa a sua ${ordinalPt(ascLordHouse)} casa natal, ancorando a sua força vital e o seu impulso de autorrealização nos assuntos de ${houseAreaPt(ascLordHouse)}. ${ascText.nature}`;
     if (lang === 'es')
       return `Tu Ascendente (Lagna) se ubica en el signo sideral de ${SIGN_NAME_ES[ascSign] || ascSign}, configurando tu impronta personal y el modo en que te presentas ante la vida. El planeta regente del Ascendente, ${planetNameEs(ascLord)}, se encuentra en tu ${ordinalEs(ascLordHouse)} casa, orientando tu energía vital y tu propósito personal hacia los temas de ${houseAreaEs(ascLordHouse)}. ${ascText.nature}`;
+    if (lang === 'fr')
+      return `Votre Ascendant (Lagna) se lève dans le signe sidéral ${getRashiNameByKey(ascSign, lang)}, qui façonne votre personnalité profonde et votre manière d’aborder le monde. Le maître de l’Ascendant, ${planetNameFr(ascLord)}, siège dans votre ${ordinalFr(ascLordHouse)} maison et ancre votre force vitale et votre expression personnelle dans ${houseAreaFr(ascLordHouse)}. ${ascText.nature}`;
+    if (lang === 'ja')
+      return `あなたのアセンダント（ラグナ）はサイデリアル方式の${getRashiNameByKey(ascSign, lang)}にあり、人格の核と世界への関わり方を形づくります。ラグナの支配星である${planetNameJa(ascLord)}は${ordinalJa(ascLordHouse)}室に在住し、生命力と自己表現を「${houseAreaJa(ascLordHouse)}」に根づかせます。${ascText.nature}`;
+    if (lang === 'ko')
+      return `당신의 어센던트(라그나)는 항성 황도의 ${getRashiNameByKey(ascSign, lang)}에서 떠오르며, 핵심 인격과 세상과 관계 맺는 방식을 형성합니다. 라그나 로드인 ${planetNameKo(ascLord)}은(는) ${ordinalKo(ascLordHouse)}하우스에 자리하여 생명력과 자기표현을 ${houseAreaKo(ascLordHouse)}에 뿌리내리게 합니다. ${ascText.nature}`;
     return `Your Ascendant (Lagna) rises in sidereal ${ascSign}, shaping your core persona and path of worldly engagement. The Ascendant lord, ${ascLord}, is seated in your ${ordinal(ascLordHouse)} house, anchoring your essential life force and self-expression in ${houseArea(ascLordHouse)}. ${ascText.nature}`;
   };
 
@@ -327,15 +358,22 @@ export function generateFullReport(chart: KundliChart, lang: Lang = 'en'): FullR
   const moonPos = chart.planets.Moon;
   const moonSignText = getPlanetInSignText('Moon', moonPos.rashiName, lang);
 
+  const nak = getNakshatraName(moonPos.nakshatra, lang);
   const buildMoonText = (): string => {
     if (lang === 'hi')
-      return `जन्म के समय चंद्रमा ${SIGN_NAME_HI[moonPos.rashiName] || moonPos.rashiName} राशि में संचरण कर रहे थे, अतः आपकी जन्म राशि ${SIGN_NAME_HI[moonPos.rashiName] || moonPos.rashiName} है। आपका जन्म ${moonPos.nakshatraName} नक्षत्र के ${moonPos.pada}वें चरण में हुआ है। ${moonSignText.nature} इस नक्षत्र और चंद्र स्थिति के प्रभाव से आपकी मानसिक सोच, भावनात्मक संवेदनशीलता और अंतःकरण में इसके विशिष्ट गुण स्वाभाविक रूप से परिलक्षित होंगे।`;
+      return `जन्म के समय चंद्रमा ${SIGN_NAME_HI[moonPos.rashiName] || moonPos.rashiName} राशि में संचरण कर रहे थे, अतः आपकी जन्म राशि ${SIGN_NAME_HI[moonPos.rashiName] || moonPos.rashiName} है। आपका जन्म ${nak} नक्षत्र के ${moonPos.pada}वें चरण में हुआ है। ${moonSignText.nature} इस नक्षत्र और चंद्र स्थिति के प्रभाव से आपकी मानसिक सोच, भावनात्मक संवेदनशीलता और अंतःकरण में इसके विशिष्ट गुण स्वाभाविक रूप से परिलक्षित होंगे।`;
     if (lang === 'ne')
-      return `जन्मको समयमा चन्द्रमा ${SIGN_NAME_NE[moonPos.rashiName] || moonPos.rashiName} राशिमा रहेकाले तपाईंको जन्म राशि ${SIGN_NAME_NE[moonPos.rashiName] || moonPos.rashiName} हो। तपाईंको जन्म ${moonPos.nakshatraName} नक्षत्रको ${moonPos.pada}औं चरणमा भएको छ। ${moonSignText.nature} यस नक्षत्र र चन्द्र प्रभावले गर्दा तपाईंको मन, भावना र निर्णय क्षमतामा यसका विशिष्ट लक्षणहरू झल्कनेछन्।`;
+      return `जन्मको समयमा चन्द्रमा ${SIGN_NAME_NE[moonPos.rashiName] || moonPos.rashiName} राशिमा रहेकाले तपाईंको जन्म राशि ${SIGN_NAME_NE[moonPos.rashiName] || moonPos.rashiName} हो। तपाईंको जन्म ${nak} नक्षत्रको ${moonPos.pada}औं चरणमा भएको छ। ${moonSignText.nature} यस नक्षत्र र चन्द्र प्रभावले गर्दा तपाईंको मन, भावना र निर्णय क्षमतामा यसका विशिष्ट लक्षणहरू झल्कनेछन्।`;
     if (lang === 'pt')
-      return `No momento de seu nascimento, a Lua (Chandra) transitava por ${SIGN_NAME_PT[moonPos.rashiName] || moonPos.rashiName}, definindo este como o seu signo lunar de nascimento (Rashi). Você nasceu sob a regência do Nakshatra ${moonPos.nakshatraName} (no ${moonPos.pada}º pada). ${moonSignText.nature} Essa posição confere à sua psique uma sensibilidade intuitiva marcante e molda a maneira como você busca segurança e acolhimento emocional.`;
+      return `No momento de seu nascimento, a Lua (Chandra) transitava por ${SIGN_NAME_PT[moonPos.rashiName] || moonPos.rashiName}, definindo este como o seu signo lunar de nascimento (Rashi). Você nasceu sob a regência do Nakshatra ${nak} (no ${moonPos.pada}º pada). ${moonSignText.nature} Essa posição confere à sua psique uma sensibilidade intuitiva marcante e molda a maneira como você busca segurança e acolhimento emocional.`;
     if (lang === 'es')
-      return `En el instante de tu nacimiento, la Luna (Chandra) transitaba por ${SIGN_NAME_ES[moonPos.rashiName] || moonPos.rashiName}, convirtiéndolo en tu signo lunar (Rashi). Has nacido bajo el influjo del Nakshatra ${moonPos.nakshatraName} (en el pada ${moonPos.pada}). ${moonSignText.nature} Esta constelación nutre tu vida anímica con cualidades intuitivas singulares y modela el modo en que buscas equilibrio y serenidad interior.`;
+      return `En el instante de tu nacimiento, la Luna (Chandra) transitaba por ${SIGN_NAME_ES[moonPos.rashiName] || moonPos.rashiName}, convirtiéndolo en tu signo lunar (Rashi). Has nacido bajo el influjo del Nakshatra ${nak} (en el pada ${moonPos.pada}). ${moonSignText.nature} Esta constelación nutre tu vida anímica con cualidades intuitivas singulares y modela el modo en que buscas equilibrio y serenidad interior.`;
+    if (lang === 'fr')
+      return `Au moment de votre naissance, la Lune (Chandra) traversait ${getRashiNameByKey(moonPos.rashiName, lang)}, qui devient votre Rashi natal (signe lunaire). Vous êtes né(e) sous le Nakshatra ${nak} (pada ${moonPos.pada}). ${moonSignText.nature} Cette position lunaire influence profondément votre rythme émotionnel, vos réactions instinctives et votre refuge intérieur.`;
+    if (lang === 'ja')
+      return `あなたが生まれた瞬間、月（チャンドラ）は${getRashiNameByKey(moonPos.rashiName, lang)}を運行しており、これがあなたの出生ラーシ（月星座）です。ナクシャトラは${nak}（第${moonPos.pada}パーダ）です。${moonSignText.nature}この月の配置は、感情のリズム、本能的な反応、そして心の拠り所に深く影響します。`;
+    if (lang === 'ko')
+      return `당신이 태어난 순간 달(찬드라)은 ${getRashiNameByKey(moonPos.rashiName, lang)}을(를) 지나고 있었으며, 이것이 당신의 출생 라시(달 별자리)입니다. 낙샤트라는 ${nak}(제${moonPos.pada} 파다)입니다. ${moonSignText.nature} 이 달의 배치는 감정의 리듬, 본능적 반응, 내면의 안식처에 깊은 영향을 줍니다.`;
     return `At the moment of your birth, the Moon (Chandra) traversed ${moonPos.rashiName}, making this your natal Rashi (Moon sign). You were born under ${moonPos.nakshatraName} Nakshatra (Pada ${moonPos.pada}). ${moonSignText.nature} This lunar placement deeply influences your emotional rhythm, instinctual responses, and inner sanctuary.`;
   };
 

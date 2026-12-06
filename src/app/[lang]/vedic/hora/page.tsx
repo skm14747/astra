@@ -9,18 +9,19 @@ import SeoIntro from '@/components/seo/SeoIntro';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import type { Lang } from '@/lib/vedic/types';
-import { getPlanetName } from '@/lib/vedic/domain-i18n';
+import { getPlanetName, getWeekdayName } from '@/lib/vedic/domain-i18n';
+import { vedicEngine } from '@/lib/i18n/engine/vedic';
 
 const DEFAULT_LOCATION = { latitude: 28.6139, longitude: 77.209, label: 'New Delhi' };
 
-const HORA_QUALITIES: Record<string, { quality: string; suitable: string; color: string; badge: string }> = {
-  Sun:     { quality: '☀️ Authority',  suitable: 'Government work, leadership, father-related matters', color: 'text-amber-400',   badge: 'bg-amber-500/15 text-amber-400 border-amber-500/25' },
-  Moon:    { quality: '🌙 Public',     suitable: 'Travel, public dealing, mother, water-related work',  color: 'text-blue-300',    badge: 'bg-blue-500/15 text-blue-300 border-blue-500/25' },
-  Mars:    { quality: '🔥 Courage',    suitable: 'Surgery, competition, property, courage, engineering', color: 'text-red-400',     badge: 'bg-red-500/15 text-red-400 border-red-500/25' },
-  Mercury: { quality: '📊 Business',   suitable: 'Trade, communication, education, writing, accounts',  color: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25' },
-  Jupiter: { quality: '🙏 Auspicious', suitable: 'Education, spirituality, marriage, new ventures',     color: 'text-yellow-300',  badge: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/25' },
-  Venus:   { quality: '💎 Creative',   suitable: 'Romance, art, music, luxury, creative pursuits',      color: 'text-pink-400',    badge: 'bg-pink-500/15 text-pink-400 border-pink-500/25' },
-  Saturn:  { quality: '⚙️ Labor',      suitable: 'Iron/oil trade, agriculture, labor, real estate',     color: 'text-zinc-400',    badge: 'bg-zinc-500/15 text-zinc-400 border-zinc-500/25' },
+const HORA_QUALITIES: Record<string, { icon: string; quality: string; suitable: string; color: string; badge: string }> = {
+  Sun:     { icon: '☀️', quality: 'Authority',  suitable: 'Government work, leadership, father-related matters', color: 'text-amber-400',   badge: 'bg-amber-500/15 text-amber-400 border-amber-500/25' },
+  Moon:    { icon: '🌙', quality: 'Public',     suitable: 'Travel, public dealing, mother, water-related work',  color: 'text-blue-300',    badge: 'bg-blue-500/15 text-blue-300 border-blue-500/25' },
+  Mars:    { icon: '🔥', quality: 'Courage',    suitable: 'Surgery, competition, property, courage, engineering', color: 'text-red-400',     badge: 'bg-red-500/15 text-red-400 border-red-500/25' },
+  Mercury: { icon: '📊', quality: 'Business',   suitable: 'Trade, communication, education, writing, accounts',  color: 'text-emerald-400', badge: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25' },
+  Jupiter: { icon: '🙏', quality: 'Auspicious', suitable: 'Education, spirituality, marriage, new ventures',     color: 'text-yellow-300',  badge: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/25' },
+  Venus:   { icon: '💎', quality: 'Creative',   suitable: 'Romance, art, music, luxury, creative pursuits',      color: 'text-pink-400',    badge: 'bg-pink-500/15 text-pink-400 border-pink-500/25' },
+  Saturn:  { icon: '⚙️', quality: 'Labor',      suitable: 'Iron/oil trade, agriculture, labor, real estate',     color: 'text-zinc-400',    badge: 'bg-zinc-500/15 text-zinc-400 border-zinc-500/25' },
 };
 
 function formatTime(d: Date): string {
@@ -38,7 +39,7 @@ function HoraRow({ period, isNow, t, lang }: { period: HoraPeriod; isNow: boolea
         <div className="flex items-center gap-2 mb-0.5">
           <span className={`font-semibold ${info.color}`}>{getPlanetName(period.planet, lang)}</span>
           <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium border ${info.badge}`}>
-            {info.quality}
+            {info.icon} {vedicEngine.localize(info.quality, lang)}
           </span>
           {isNow && (
             <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-violet-500/15 text-violet-400 border border-violet-500/25">
@@ -49,7 +50,7 @@ function HoraRow({ period, isNow, t, lang }: { period: HoraPeriod; isNow: boolea
         <div className="text-sm text-zinc-500 font-mono tabular-nums">
           {formatTime(period.start)} — {formatTime(period.end)}
         </div>
-        <div className="text-xs text-zinc-600 mt-0.5">{info.suitable}</div>
+        <div className="text-xs text-zinc-600 mt-0.5">{vedicEngine.localize(info.suitable, lang)}</div>
       </div>
     </div>
   );
@@ -145,7 +146,7 @@ export default function HoraPage() {
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">{t('hora.title')}</h2>
         <p className="text-zinc-400 mt-1">{t('hora.subtitle')}</p>
         <p className="text-xs text-zinc-600 mt-2">
-          📍 {locationSource} &nbsp;·&nbsp; ☀ {formatTime(data.sunrise)} — {formatTime(data.sunset)} &nbsp;·&nbsp; {data.vara.name}
+          📍 {locationSource} &nbsp;·&nbsp; ☀ {formatTime(data.sunrise)} — {formatTime(data.sunset)} &nbsp;·&nbsp; {getWeekdayName(data.vara.index, (language ?? 'en') as Lang)}
         </p>
       </div>
 
@@ -160,7 +161,7 @@ export default function HoraPage() {
               <div className="text-sm text-zinc-400 font-mono tabular-nums">
                 {formatTime(data.current.start)} — {formatTime(data.current.end)}
               </div>
-              <div className="text-xs text-zinc-500 mt-1">{currentInfo.suitable}</div>
+              <div className="text-xs text-zinc-500 mt-1">{vedicEngine.localize(currentInfo.suitable, (language ?? 'en') as Lang)}</div>
             </div>
           </div>
         </div>

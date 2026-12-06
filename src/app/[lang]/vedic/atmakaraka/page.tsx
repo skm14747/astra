@@ -10,6 +10,7 @@ import { getPlanetName, getRashiName, getRashiNameByKey, getAkLesson } from '@/l
 import SeoIntro from '@/components/seo/SeoIntro';
 import { getAtmakarakaInterpretation, getKarakamshaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 import { useSettings } from '@/lib/settings/context';
 
 export default function AtmakarakaPage() {
@@ -17,6 +18,7 @@ export default function AtmakarakaPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L } = useVedicText();
 
   const data = useMemo(() => {
     if (!chart) return null;
@@ -77,7 +79,7 @@ export default function AtmakarakaPage() {
       {data.akInterp && (
         <div className="glass-card rounded-2xl p-6">
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{getPlanetName(data.ak.planet, lang)} — {t('atmakaraka.title')}</h2>
-          <p className="text-zinc-300 text-sm leading-relaxed">{data.akInterp}</p>
+          <p className="text-zinc-300 text-sm leading-relaxed">{L(data.akInterp)}</p>
         </div>
       )}
 
@@ -90,7 +92,7 @@ export default function AtmakarakaPage() {
           </div>
         </div>
         <p className="text-sm text-zinc-400 mt-2">{getPlanetName(data.ak.planet, lang)} — {getRashiNameByKey(data.karakamsha.rashiName, lang)} (D9)</p>
-        {data.kkInterp && <p className="text-zinc-300 text-sm mt-3 leading-relaxed">{data.kkInterp}</p>}
+        {data.kkInterp && <p className="text-zinc-300 text-sm mt-3 leading-relaxed">{L(data.kkInterp)}</p>}
       </div>
 
       {/* All 7 Chara Karakas */}

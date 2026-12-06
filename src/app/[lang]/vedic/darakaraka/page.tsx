@@ -10,6 +10,7 @@ import { getPlanetName, getRashiNameByKey, getDkSpouse } from '@/lib/vedic/domai
 import SeoIntro from '@/components/seo/SeoIntro';
 import { getDarakarakaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
+import { useVedicText } from '@/lib/i18n/engine/vedic';
 import { useSettings } from '@/lib/settings/context';
 
 export default function DarakarakaPage() {
@@ -17,6 +18,7 @@ export default function DarakarakaPage() {
   const { language } = useSettings();
   const t = useT();
   const lang = language as Lang;
+  const { L } = useVedicText();
 
   const data = useMemo(() => {
     if (!chart) return null;
@@ -82,7 +84,7 @@ export default function DarakarakaPage() {
       {data.dkInterp && (
         <div className="glass-card rounded-2xl p-6">
           <h2 className="font-semibold text-zinc-100 text-lg mb-3">{getPlanetName(data.dk.planet, lang)} — {t('darakaraka.title')}</h2>
-          <p className="text-zinc-300 text-sm leading-relaxed">{data.dkInterp}</p>
+          <p className="text-zinc-300 text-sm leading-relaxed">{L(data.dkInterp)}</p>
         </div>
       )}
 

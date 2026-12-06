@@ -5,20 +5,18 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { detectMangalDosha } from '@/lib/vedic/doshas';
 import { useT } from '@/lib/i18n';
+import { useVedicText, type VedicKey } from '@/lib/i18n/engine/vedic';
+import { getPlanetName } from '@/lib/vedic/domain-i18n';
 
 const MANGLIK_HOUSES = [1, 2, 4, 7, 8, 12];
-const HOUSE_EFFECTS: Record<number, string> = {
-  1: 'Mars in the 1st house (Lagna) makes the native aggressive and dominating in relationships, causing friction with the spouse.',
-  2: 'Mars in the 2nd house affects family harmony and can cause harsh speech, leading to disputes in married life.',
-  4: 'Mars in the 4th house creates domestic unrest, property disputes, and lack of mental peace in married life.',
-  7: 'Mars in the 7th house directly aspects the partner, causing the strongest Mangal Dosha — arguments, ego clashes, and potential separation.',
-  8: 'Mars in the 8th house affects longevity of the spouse and can bring sudden crises, accidents, or health issues related to marriage.',
-  12: 'Mars in the 12th house causes financial losses through the spouse, dissatisfaction in physical intimacy, and possible separation or living apart.',
+const HOUSE_AREAS: Record<number, VedicKey> = {
+  1: 'mangal.area.1', 2: 'mangal.area.2', 4: 'mangal.area.4', 7: 'mangal.area.7', 8: 'mangal.area.8', 12: 'mangal.area.12',
 };
 
 export default function MangalDoshaPage() {
   const { chart } = useProfileChart();
   const t = useT();
+  const { L, vt, lang } = useVedicText();
 
   const result = useMemo(() => {
     if (!chart) return null;
@@ -57,9 +55,9 @@ export default function MangalDoshaPage() {
               <h2 className="text-xl font-display font-bold text-white">
                 {result.isActive ? t('mangalDosha.present') : result.cancellation ? t('mangalDosha.cancelled') : t('mangalDosha.notPresent')}
               </h2>
-              <p className="text-zinc-400 mt-1">{result.description}</p>
+              <p className="text-zinc-400 mt-1">{L(result.description)}</p>
               {result.cancellation && (
-                <p className="text-yellow-400/80 mt-2 text-sm">⚡ {t('mangalDosha.cancellation')}: {result.cancellation}</p>
+                <p className="text-yellow-400/80 mt-2 text-sm">⚡ {t('mangalDosha.cancellation')}: {L(result.cancellation)}</p>
               )}
             </div>
           </div>
@@ -79,9 +77,9 @@ export default function MangalDoshaPage() {
               </div>
             </div>
           </div>
-          {HOUSE_EFFECTS[marsHouse] && (
+          {HOUSE_AREAS[marsHouse] && (
             <p className="text-sm text-zinc-400 leading-relaxed border-t border-white/[0.04] pt-4">
-              {HOUSE_EFFECTS[marsHouse]}
+              {vt(`mangal.effect.${marsHouse}` as VedicKey)}
             </p>
           )}
         </div>
@@ -94,16 +92,11 @@ export default function MangalDoshaPage() {
           {MANGLIK_HOUSES.map(h => (
             <div key={h} className={`glass-card rounded-xl p-4 ${marsHouse === h ? 'ring-1 ring-red-500/40 bg-red-500/5' : ''}`}>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-zinc-300">House {h}</span>
-                {marsHouse === h && <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">♂ Mars</span>}
+                <span className="text-sm font-semibold text-zinc-300">{vt('ks.house', { h })}</span>
+                {marsHouse === h && <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-400">♂ {getPlanetName('Mars', lang)}</span>}
               </div>
               <div className="text-xs text-zinc-500">
-                {h === 1 && 'Personality & Self'}
-                {h === 2 && 'Family & Wealth'}
-                {h === 4 && 'Home & Peace'}
-                {h === 7 && 'Marriage & Partner'}
-                {h === 8 && 'Longevity & Crisis'}
-                {h === 12 && 'Losses & Separation'}
+                {vt(HOUSE_AREAS[h])}
               </div>
             </div>
           ))}
@@ -116,10 +109,10 @@ export default function MangalDoshaPage() {
           <h2 className="section-title mb-4">{t('mangalDosha.remedies')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
-              { icon: '💎', title: 'Gemstone', text: 'Wear a Red Coral (Moonga) in gold ring on the ring finger on Tuesday morning.' },
-              { icon: '🕉️', title: 'Mantra', text: 'Chant "Om Angarakaya Namaha" 108 times daily, especially on Tuesdays.' },
-              { icon: '🪔', title: 'Ritual', text: 'Perform Mangal Shanti Puja or Kumbh Vivah (symbolic marriage to a banana tree or clay pot).' },
-              { icon: '🙏', title: 'Charity', text: 'Donate red lentils (masoor dal), red cloth, and jaggery on Tuesdays at a Hanuman temple.' },
+              { icon: '💎', title: vt('mangal.rem.gem'), text: vt('mangal.rem.gem.d') },
+              { icon: '🕉️', title: vt('mangal.rem.mantra'), text: vt('mangal.rem.mantra.d') },
+              { icon: '🪔', title: vt('mangal.rem.ritual'), text: vt('mangal.rem.ritual.d') },
+              { icon: '🙏', title: vt('mangal.rem.charity'), text: vt('mangal.rem.charity.d') },
             ].map(r => (
               <div key={r.title} className="glass-card rounded-xl p-4">
                 <div className="flex items-center gap-3 mb-2">
