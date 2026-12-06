@@ -121,9 +121,9 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     ],
   },
   dashas: {
-    title: 'Free Dasha Calculator (दशा) — 16 Systems, Mahadasha Dates',
+    title: 'Vimshottari Dasha Calculator (दशा) — Mahadasha & Antardasha Dates',
     description:
-      'Free Dasha calculator — Vimshottari, Yogini, Ashtottari & 13 more systems. Mahadasha, Antardasha & Pratyantardasha dates by date of birth. No signup required.',
+      'Find your current Mahadasha, Antardasha and Pratyantar dasha by date of birth. Free Vimshottari dasha calculator, plus Yogini, Ashtottari and 13 more systems. No signup.',
     canonical: '/vedic/dashas',
     keywords: ['vimshottari dasha calculator', 'mahadasha calculator', 'dasha calculator free', 'antardasha calculator', 'mahadasha dates by date of birth', 'yogini dasha calculator', 'ashtottari dasha', 'current mahadasha', 'free dasha calculator'],
     seoIntro: {
