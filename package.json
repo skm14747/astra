@@ -9,7 +9,9 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "seo:audit": "node scripts/seo/link-audit.mjs",
+    "seo:gsc": "python3 scripts/seo/gsc-by-locale.py"
   },
   "keywords": [],
   "author": "",

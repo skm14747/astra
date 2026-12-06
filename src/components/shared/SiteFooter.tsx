@@ -22,6 +22,9 @@ const POPULAR_TOOLS: { href: string; labelKey: TranslationKey }[] = [
 
 const RESOURCES: { href: string; labelKey: TranslationKey }[] = [
   { href: '/tools', labelKey: 'tools.title' },
+  { href: '/vedic', labelKey: 'footer.vedicHub' },
+  { href: '/horoscope/today', labelKey: 'footer.todayHoroscope' },
+  { href: '/rashifal', labelKey: 'footer.rashifal' },
   { href: '/blog', labelKey: 'footer.guides' },
   { href: '/methodology', labelKey: 'footer.methodology' },
   { href: '/how-it-works', labelKey: 'footer.howItWorks' },

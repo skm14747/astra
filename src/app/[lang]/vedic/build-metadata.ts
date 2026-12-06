@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import type { SiteLocale } from '@/lib/i18n/locales';
-import { multilingualLanguages, withTrailingSlash } from '@/lib/seo/locale-alternates';
+import { withTrailingSlash } from '@/lib/seo/locale-alternates';
+import { localeSeo } from '@/lib/seo/page-metadata';
 import { VEDIC_SEO, VEDIC_SEO_LOCALES } from './seo';
 
 const OG_LOCALE_MAP: Record<SiteLocale, string> = {
@@ -14,12 +15,10 @@ const OG_LOCALE_MAP: Record<SiteLocale, string> = {
  * Reads the `[lang]` root param. Do not import from Client Components —
  * pages that need SEO copy should import `VEDIC_SEO` from `./seo` instead.
  *
- * Honesty note: UI strings are translated via `useT()` for all SITE_LOCALES.
- * Title/description use `VEDIC_SEO_LOCALES` when present and fall back to English
- * metadata otherwise (flagship tools should keep locale entries current as
- * non-EN traffic grows). Hreflang lists UI locales — we do not noindex
- * calculator locale URLs because the body UI is real, not a stub landing.
- * Publisher guides ship for all eight locales on the flagship five.
+ * Title/description use `VEDIC_SEO_LOCALES` when present and fall back to English.
+ * Robots and hreflang come from the page graph's localization gate: locale URLs
+ * below `full` (and not protected by GSC clicks) are noindex and left out of
+ * the hreflang cluster.
  */
 export async function buildVedicMetadata(slug: string): Promise<Metadata> {
   const locale = await getRequestLocale();
@@ -39,10 +38,7 @@ export async function buildVedicMetadata(slug: string): Promise<Metadata> {
     title,
     description,
     keywords: seo.keywords,
-    alternates: {
-      canonical: localeCanonical,
-      languages: multilingualLanguages(canonical),
-    },
+    ...localeSeo(canonical, locale),
     openGraph: {
       title,
       description,

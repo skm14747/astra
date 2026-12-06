@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { localeSeo } from '@/lib/seo/page-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd, HowToJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-export const metadata: Metadata = {
+const BASE_METADATA: Metadata = {
   title: 'Today\'s Rashifal (राशिफल) — Free Daily Horoscope for All 12 Signs',
   description:
     'Get your free daily rashifal (राशिफल) based on Vedic Moon sign transits. Daily horoscope for Aries to Pisces — career, love, health & lucky numbers. Updated daily with astronomy-engine lunar positions.',
@@ -16,20 +18,6 @@ export const metadata: Metadata = {
     'moon sign horoscope', 'vedic horoscope', 'free horoscope',
     'aries horoscope today', 'taurus horoscope today',
   ],
-  alternates: {
-    canonical: '/horoscope/today/',
-    languages: {
-      'en': '/horoscope/today/',
-      'hi': '/hi/horoscope/today/',
-      'ne': '/ne/horoscope/today/',
-      'pt': '/pt/horoscope/today/',
-      'es': '/es/horoscope/today/',
-      'ja': '/ja/horoscope/today/',
-      'fr': '/fr/horoscope/today/',
-      'ko': '/ko/horoscope/today/',
-      'x-default': '/horoscope/today/',
-    },
-  },
   openGraph: {
     title: 'Today\'s Rashifal — Free Daily Horoscope for 12 Signs',
     description: 'Free daily rashifal based on Vedic Moon transits. Career, love, health predictions for all 12 zodiac signs.',
@@ -43,6 +31,10 @@ export const metadata: Metadata = {
     description: 'Free daily rashifal for all 12 signs. Career, love, health, lucky numbers.',
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...BASE_METADATA, ...localeSeo('/horoscope/today/', await getRequestLocale()) };
+}
 
 const faqs = [
   { question: 'What is Rashifal?', answer: 'Rashifal (राशिफल) means "zodiac prediction" in Hindi. It is a daily horoscope based on the Moon\'s transit through the 12 zodiac signs (rashis) in Vedic astrology. Unlike Western horoscopes that use the Sun sign, Vedic rashifal uses your Moon sign (Chandra Rashi) for predictions.' },

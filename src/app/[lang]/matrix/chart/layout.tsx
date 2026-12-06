@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
-import { buildMatrixMetadata, MATRIX_SEO } from '../seo';
+import { MATRIX_SEO } from '../seo';
+import { buildMatrixMetadata } from '../build-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
 import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 import VedicSsrEducation from '@/components/seo/VedicSsrEducation';
 
-export const metadata: Metadata = buildMatrixMetadata('chart');
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMatrixMetadata('chart');
+}
 
 const seo = MATRIX_SEO['chart'];
 

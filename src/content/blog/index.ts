@@ -1,3 +1,5 @@
+import type { SiteLocale } from '@/lib/i18n/locales';
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -94,4 +96,21 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find(p => p.slug === slug);
+}
+
+export interface BlogTranslationMeta {
+  title: string;
+  description: string;
+  readingTime: string;
+  category: string;
+}
+
+/**
+ * Native translations of English posts. A locale URL of a post is indexable only
+ * when it has an entry here and a body in `src/content/blog/<locale>/<slug>.tsx`.
+ */
+export const BLOG_TRANSLATIONS: Partial<Record<SiteLocale, Record<string, BlogTranslationMeta>>> = {};
+
+export function blogTranslation(locale: SiteLocale, slug: string): BlogTranslationMeta | undefined {
+  return BLOG_TRANSLATIONS[locale]?.[slug];
 }

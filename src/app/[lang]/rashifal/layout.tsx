@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { localeSeo } from '@/lib/seo/page-metadata';
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
-export const metadata: Metadata = {
+const BASE_METADATA: Metadata = {
   title: 'राशिफल (Rashifal) — आज का राशिफल | Daily Rashifal for All 12 Rashis',
   description:
     'आज का राशिफल (Today\'s Rashifal) — मेष से मीन तक सभी 12 राशियों का दैनिक राशिफल। करियर, प्रेम, स्वास्थ्य और शुभ अंक। astronomy-engine चंद्र गोचर पर आधारित।',
@@ -15,20 +17,6 @@ export const metadata: Metadata = {
     'rashifal today', 'today rashifal in hindi',
     'mesh rashifal', 'vrishabha rashifal', 'mithun rashifal',
   ],
-  alternates: {
-    canonical: '/rashifal/',
-    languages: {
-      'en': '/horoscope/today/',
-      'hi': '/hi/rashifal/',
-      'ne': '/ne/horoscope/today/',
-      'pt': '/pt/horoscope/today/',
-      'es': '/es/horoscope/today/',
-      'ja': '/ja/horoscope/today/',
-      'fr': '/fr/horoscope/today/',
-      'ko': '/ko/horoscope/today/',
-      'x-default': '/horoscope/today/',
-    },
-  },
   openGraph: {
     title: 'आज का राशिफल — राशिफल Today | All 12 Rashis',
     description: 'मुफ्त दैनिक राशिफल — करियर, प्रेम, स्वास्थ्य और शुभ अंक। चंद्र गोचर पर आधारित।',
@@ -37,6 +25,10 @@ export const metadata: Metadata = {
     images: [{ url: `${BASE_URL}/api/og?tool=rashifal&title=आज%20का%20राशिफल`, width: 1200, height: 630 }],
   },
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { ...BASE_METADATA, ...localeSeo('/rashifal/', await getRequestLocale()) };
+}
 
 const faqs = [
   { question: 'राशिफल क्या है?', answer: 'राशिफल (Rashifal) का अर्थ है राशि का फल — चंद्र राशि के गोचर के आधार पर दैनिक भविष्यवाणी। यह वैदिक ज्योतिष में चंद्रमा की स्थिति पर आधारित होता है।' },

@@ -60,20 +60,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Astra Destiny' }],
   creator: 'Astra Destiny',
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en': '/',
-      'hi': '/hi/',
-      'ne': '/ne/',
-      'pt': '/pt/',
-      'es': '/es/',
-      'ja': '/ja/',
-      'fr': '/fr/',
-      'ko': '/ko/',
-      'x-default': '/',
-    },
-  },
   robots: {
     index: true,
     follow: true,

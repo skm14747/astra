@@ -15,8 +15,9 @@ const BASE_URL = 'https://astradestiny.com';
 const VEDIC_DIR = path.resolve(__dirname, '../app/[lang]/vedic');
 const JSONLD_PATH = path.resolve(__dirname, '../components/seo/JsonLd.tsx');
 const ROOT_LAYOUT_PATH = path.resolve(__dirname, '../app/[lang]/layout.tsx');
-const HOME_PAGE_PATH = path.resolve(__dirname, '../app/[lang]/page.tsx');
-const SITEMAP_PATH = path.resolve(__dirname, '../app/sitemap.ts');
+const HOME_PAGE_PATH = path.resolve(__dirname, '../app/[lang]/(home)/page.tsx');
+const SITEMAP_PATH = path.resolve(__dirname, '../app/sitemaps/sitemap.ts');
+const SITEMAP_INDEX_PATH = path.resolve(__dirname, '../app/sitemap.xml/route.ts');
 
 const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
 
@@ -27,12 +28,10 @@ function getLayoutSlugs(): string[] {
     .map(d => d.name);
 }
 
-/* ─── Helper: extract VEDIC_ROUTES array from sitemap.ts ─────────── */
-function getSitemapRoutes(): string[] {
-  const src = fs.readFileSync(SITEMAP_PATH, 'utf8');
-  const match = src.match(/VEDIC_ROUTES\s*=\s*\[([\s\S]*?)\]\s*as\s*const/);
-  if (!match) return [];
-  return [...match[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+/* ─── Helper: English sitemap paths (locale-free, trailing slash) ─── */
+async function getSitemapPaths(): Promise<string[]> {
+  const { sitemapEntries } = await import('@/lib/seo/sitemap-entries');
+  return sitemapEntries('en').map(e => new URL(e.url).pathname);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -94,7 +93,6 @@ describe('VEDIC_SEO record completeness', () => {
  * ═══════════════════════════════════════════════════════════════════════ */
 describe('Layout / SEO / Sitemap parity', () => {
   const layoutSlugs = getLayoutSlugs();
-  const sitemapRoutes = getSitemapRoutes();
   const seoKeys = Object.keys(VEDIC_SEO);
 
   it('every layout dir has a VEDIC_SEO entry', () => {
@@ -107,13 +105,15 @@ describe('Layout / SEO / Sitemap parity', () => {
     expect(missing).toEqual([]);
   });
 
-  it('every sitemap VEDIC_ROUTE has a VEDIC_SEO entry', () => {
-    const missing = sitemapRoutes.filter(r => !seoKeys.includes(r));
-    expect(missing).toEqual([]);
+  it('every English sitemap /vedic/<tool>/ URL has a VEDIC_SEO entry', async () => {
+    const paths = await getSitemapPaths();
+    const tools = paths.map(p => p.match(/^\/vedic\/([^/]+)\/$/)?.[1]).filter((t): t is string => Boolean(t));
+    expect(tools.filter(t => !seoKeys.includes(t))).toEqual([]);
   });
 
-  it('every VEDIC_SEO entry appears in sitemap VEDIC_ROUTES', () => {
-    const missing = seoKeys.filter(k => !sitemapRoutes.includes(k));
+  it('every VEDIC_SEO entry appears in the English sitemap', async () => {
+    const paths = await getSitemapPaths();
+    const missing = seoKeys.filter(k => !paths.includes(`/vedic/${k}/`));
     expect(missing).toEqual([]);
   });
 });
@@ -272,8 +272,9 @@ describe('Infrastructure basics', () => {
     expect(fs.existsSync(path.resolve(__dirname, '../app/robots.ts'))).toBe(true);
   });
 
-  it('sitemap.ts exists', () => {
+  it('per-locale sitemaps and sitemap index exist', () => {
     expect(fs.existsSync(SITEMAP_PATH)).toBe(true);
+    expect(fs.existsSync(SITEMAP_INDEX_PATH)).toBe(true);
   });
 
   it('not-found.tsx exists', () => {
@@ -304,11 +305,15 @@ describe('Language consistency', () => {
     }
   });
 
-  it('sitemap lists trust/legal pages as EN_ONLY_STATIC', () => {
-    const src = fs.readFileSync(SITEMAP_PATH, 'utf8');
-    expect(src).toContain('EN_ONLY_STATIC');
+  it('English sitemap lists trust/legal pages; locale sitemaps do not', async () => {
+    const { sitemapEntries } = await import('@/lib/seo/sitemap-entries');
+    const paths = await getSitemapPaths();
     for (const page of ENGLISH_ONLY_PAGES) {
-      expect(src).toContain(`'/` + page + `'`);
+      expect(paths).toContain(`/${page}/`);
+    }
+    const hiPaths = sitemapEntries('hi').map(e => new URL(e.url).pathname);
+    for (const page of ENGLISH_ONLY_PAGES) {
+      expect(hiPaths).not.toContain(`/hi/${page}/`);
     }
   });
 
