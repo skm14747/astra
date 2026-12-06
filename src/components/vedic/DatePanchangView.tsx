@@ -1,13 +1,13 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/shared/LocaleLink';
 import { useT } from '@/lib/i18n';
 import type { PanchangData } from '@/lib/vedic/types';
 import type { MuhurtaTime } from '@/lib/vedic/muhurta';
 
-function fmtTime(d: Date | null): string {
+function fmtTime(d: Date | null, timeZone: string): string {
   if (!d) return '—';
-  return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
+  return d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone });
 }
 
 interface Props {
@@ -21,6 +21,8 @@ interface Props {
   prevSlug: string;
   nextSlug: string;
   moonPhase: string;
+  timeZone?: string;
+  placeLabel?: string;
 }
 
 export default function DatePanchangView({
@@ -34,6 +36,8 @@ export default function DatePanchangView({
   prevSlug,
   nextSlug,
   moonPhase,
+  timeZone = 'Asia/Kolkata',
+  placeLabel = 'New Delhi, India (IST)',
 }: Props) {
   const t = useT();
 
@@ -62,7 +66,7 @@ export default function DatePanchangView({
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
               {t('panchang.title')} — {day} {month} {year}
             </h1>
-            <p className="text-zinc-400 mt-1">{dayName} · New Delhi, India (IST)</p>
+            <p className="text-zinc-400 mt-1">{dayName} · {placeLabel}</p>
           </div>
           <div className="text-4xl">{moonPhase}</div>
         </div>
@@ -76,13 +80,13 @@ export default function DatePanchangView({
               <span className="text-2xl">🌅</span>
               <div>
                 <div className="text-xs text-zinc-500 font-medium">{t('panchang.sunrise')}</div>
-                <div className="text-lg text-white font-semibold font-mono tabular-nums">{fmtTime(panchang.sunrise)}</div>
+                <div className="text-lg text-white font-semibold font-mono tabular-nums">{fmtTime(panchang.sunrise, timeZone)}</div>
               </div>
             </div>
             <div className="flex items-center gap-3">
               <div className="text-right">
                 <div className="text-xs text-zinc-500 font-medium">{t('panchang.sunset')}</div>
-                <div className="text-lg text-white font-semibold font-mono tabular-nums">{fmtTime(panchang.sunset)}</div>
+                <div className="text-lg text-white font-semibold font-mono tabular-nums">{fmtTime(panchang.sunset, timeZone)}</div>
               </div>
               <span className="text-2xl">🌇</span>
             </div>
@@ -173,7 +177,7 @@ export default function DatePanchangView({
                   <span className="font-medium text-sm text-zinc-300">{m.name}</span>
                 </div>
                 <span className="text-sm font-mono tabular-nums text-zinc-500">
-                  {fmtTime(m.start)} — {fmtTime(m.end)}
+                  {fmtTime(m.start, timeZone)} — {fmtTime(m.end, timeZone)}
                 </span>
               </div>
             ))}

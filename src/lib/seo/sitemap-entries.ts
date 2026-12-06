@@ -3,6 +3,7 @@ import type { SiteLocale } from '@/lib/i18n/locales';
 import { BLOG_POSTS } from '@/content/blog';
 import { PAGE_NODES, alternates } from '@/lib/seo/page-graph';
 import type { PageNode } from '@/lib/seo/page-graph';
+import { PANCHANG_DATE_LOCALES } from '@/lib/seo/panchang-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 const OG_IMAGE = `${BASE_URL}/og-image.png`;
@@ -52,8 +53,6 @@ export function panchangSitemapSlugs(now: Date): { dates: string[]; months: stri
   return { dates, months };
 }
 
-/** Locales whose Panchang date/month bodies are localized and indexable. */
-export const PANCHANG_DATE_LOCALES: readonly SiteLocale[] = ['en'];
 
 function nodeEntry(node: PageNode, now: Date): Entry {
   const base = TYPE_DEFAULTS[node.type];
@@ -72,6 +71,14 @@ function nodeEntry(node: PageNode, now: Date): Entry {
   };
 }
 
+function panchangAlternates(path: string): { languages: Record<string, string> } | undefined {
+  if (PANCHANG_DATE_LOCALES.length < 2) return undefined;
+  const languages: Record<string, string> = {};
+  for (const l of PANCHANG_DATE_LOCALES) languages[l] = absolute(l === 'en' ? path : `/${l}${path}`);
+  languages['x-default'] = absolute(path);
+  return { languages };
+}
+
 /** Sitemap entries for one locale: indexable graph nodes plus locale-specific extras. */
 export function sitemapEntries(locale: SiteLocale, now: Date = new Date()): MetadataRoute.Sitemap {
   const entries = PAGE_NODES.filter((n) => n.locale === locale && n.indexable).map((n) => nodeEntry(n, now));
@@ -86,10 +93,10 @@ export function sitemapEntries(locale: SiteLocale, now: Date = new Date()): Meta
   if (PANCHANG_DATE_LOCALES.includes(locale)) {
     const { dates, months } = panchangSitemapSlugs(now);
     dates.forEach((slug, i) => {
-      entries.push({ url: absolute(`${prefix}/vedic/panchang/${slug}/`), lastModified: now, changeFrequency: 'daily', priority: i === 0 ? 0.9 : 0.6 });
+      entries.push({ url: absolute(`${prefix}/vedic/panchang/${slug}/`), lastModified: now, changeFrequency: 'daily', priority: i === 0 ? 0.9 : 0.6, alternates: panchangAlternates(`/vedic/panchang/${slug}/`) });
     });
     months.forEach((slug, i) => {
-      entries.push({ url: absolute(`${prefix}/vedic/panchang/month/${slug}/`), lastModified: now, changeFrequency: 'monthly', priority: i === 0 ? 0.8 : 0.5 });
+      entries.push({ url: absolute(`${prefix}/vedic/panchang/month/${slug}/`), lastModified: now, changeFrequency: 'monthly', priority: i === 0 ? 0.8 : 0.5, alternates: panchangAlternates(`/vedic/panchang/month/${slug}/`) });
     });
   }
 

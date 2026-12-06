@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/shared/LocaleLink';
 import { useT } from '@/lib/i18n';
 import type { PanchangData } from '@/lib/vedic/types';
 
@@ -24,6 +24,7 @@ interface Props {
   nextMonthName: string;
   nextMonthYear: number;
   days: DayItem[];
+  placeLabel?: string;
 }
 
 export default function MonthPanchangView({
@@ -36,6 +37,7 @@ export default function MonthPanchangView({
   nextMonthName,
   nextMonthYear,
   days,
+  placeLabel = 'New Delhi (IST)',
 }: Props) {
   const t = useT();
 
@@ -60,7 +62,7 @@ export default function MonthPanchangView({
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">
           {t('panchang.title')} — {monthName} {year}
         </h1>
-        <p className="text-zinc-400 mt-1">{t('panchang.monthCalendar')} · New Delhi (IST)</p>
+        <p className="text-zinc-400 mt-1">{t('panchang.monthCalendar')} · {placeLabel}</p>
       </header>
 
       {/* Monthly table */}

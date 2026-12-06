@@ -11,7 +11,7 @@ Pages in graph: 560 (326 indexable). Links: 2175.
 | Cross-language content links | 0 |
 | Links into noindex pages | 0 |
 | Non-reciprocal hreflang | 0 |
-| Over-used exact anchors (>60% of a target's contextual links) | 5 |
+| Over-used exact anchors (>60% of a target's contextual links) | 0 |
 | Pages below target link ranges | 59 |
 
 ## Localization by language
@@ -20,20 +20,12 @@ Pages in graph: 560 (326 indexable). Links: 2175.
 |---|---|---|---|---|---|
 | en | 209 | 0 | 0 | 209 | 0 |
 | hi | 46 | 0 | 7 | 46 | 0 |
-| ne | 5 | 7 | 37 | 6 | 1 |
+| ne | 5 | 8 | 36 | 6 | 1 |
 | pt | 13 | 4 | 34 | 14 | 1 |
 | es | 13 | 6 | 32 | 17 | 4 |
 | ja | 5 | 11 | 33 | 12 | 7 |
-| fr | 5 | 7 | 37 | 8 | 3 |
+| fr | 5 | 9 | 35 | 8 | 3 |
 | ko | 5 | 11 | 33 | 14 | 9 |
-
-## Anchor over-use
-
-- pt /blog/what-is-kundli-vedic-birth-chart-guide/ "O que é uma kundli? Guia do mapa astral védico" ×8
-- pt /blog/navamsa-d9-chart-marriage/ "Navamsa (D9)" ×7
-- es /blog/what-is-kundli-vedic-birth-chart-guide/ "¿Qué es una kundli? Guía de la carta astral védica" ×9
-- es /blog/sade-sati-saturn-transit-survival-guide/ "Sade Sati de Saturno" ×9
-- es /vedic/sade-sati/ "Sade Sati de Saturno" ×8
 
 ## Below target ranges (inbound / outbound)
 

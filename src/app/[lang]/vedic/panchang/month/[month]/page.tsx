@@ -4,9 +4,9 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import MonthPanchangView from '@/components/vedic/MonthPanchangView';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { NE_MONTHS, neNakshatraName, neTithiName, panchangPlace, panchangSeo, toDevanagariDigits } from '@/lib/seo/panchang-locale';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
-const DEFAULT_OBSERVER = { latitude: 28.6139, longitude: 77.209 };
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -48,23 +48,21 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
   if (!parsed) return { title: 'Monthly Panchang' };
   const name = MONTH_NAMES[parsed.month];
   const nameHi = MONTH_NAMES_HI[parsed.month];
-  const title = `${name} ${parsed.year} Panchang (${nameHi} पंचांग) — Daily Tithi Calendar`;
-  const description = `${nameHi} ${parsed.year} का पंचांग: Hindu calendar for ${name} ${parsed.year} with the Tithi, Nakshatra, Yoga, Karana and Shukla/Krishna Paksha for every day. New Delhi timings.`;
   const locale = await getRequestLocale();
+  const path = `/vedic/panchang/month/${slug}/`;
+  const ne = locale === 'ne';
+  const yearNe = toDevanagariDigits(parsed.year);
+  const title = ne
+    ? `${NE_MONTHS[parsed.month]} ${yearNe} को पञ्चाङ्ग — दैनिक तिथि र नक्षत्र पात्रो`
+    : `${name} ${parsed.year} Panchang (${nameHi} पंचांग) — Daily Tithi Calendar`;
+  const description = ne
+    ? `${NE_MONTHS[parsed.month]} ${yearNe} को पञ्चाङ्ग: हरेक दिनको तिथि, नक्षत्र, योग, करण र पक्ष, साथै पूर्णिमा, औंसी र एकादशीका मिति। काठमाडौंको समय।`
+    : `${nameHi} ${parsed.year} का पंचांग: Hindu calendar for ${name} ${parsed.year} with the Tithi, Nakshatra, Yoga, Karana and Shukla/Krishna Paksha for every day. New Delhi timings.`;
   return {
     title,
     description,
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical: `/vedic/panchang/month/${slug}/`,
-      languages: {
-        'en': `/vedic/panchang/month/${slug}/`,
-        'x-default': `/vedic/panchang/month/${slug}/`,
-      },
-    },
-    openGraph: { title, description, url: `/vedic/panchang/month/${slug}/`, type: 'article' },
+    ...panchangSeo(path, locale),
+    openGraph: { title, description, url: locale === 'en' ? path : `/${locale}${path}`, type: 'article' },
   };
 }
 
@@ -83,12 +81,16 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
   }
 
   const { year, month } = parsed;
-  const monthName = MONTH_NAMES[month];
+  const locale = await getRequestLocale();
+  const ne = locale === 'ne';
+  const place = panchangPlace(locale);
+  const MONTHS = ne ? NE_MONTHS : MONTH_NAMES;
+  const monthName = MONTHS[month];
   const numDays = daysInMonth(year, month);
 
   const days = Array.from({ length: numDays }, (_, i) => {
     const date = new Date(Date.UTC(year, month, i + 1, 6, 0));
-    const panchang = calculatePanchang(date, DEFAULT_OBSERVER, 'lahiri');
+    const panchang = calculatePanchang(date, place.observer, 'lahiri');
     const dateStr = date.toISOString().slice(0, 10);
     return { day: i + 1, dateStr, weekday: date.getUTCDay(), panchang };
   });
@@ -101,16 +103,17 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
   const ekadashi = days.filter(d => d.panchang.tithi.name.includes('Ekadashi'));
   const purnima = days.filter(d => d.panchang.tithi.name === 'Purnima');
   const amavasya = days.filter(d => d.panchang.tithi.name === 'Amavasya');
-  const listDays = (rows: typeof days) => rows.map(d => String(d.day)).join(', ') || 'none';
+  const listDays = (rows: typeof days) =>
+    rows.map(d => (ne ? toDevanagariDigits(d.day) : String(d.day))).join(', ') || (ne ? 'छैन' : 'none');
   const first = days[0];
   const last = days[days.length - 1];
 
   return (
     <article className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-8">
       <BreadcrumbJsonLd items={[
-        { name: 'Home', href: '/' },
-        { name: 'Panchang', href: '/vedic/panchang' },
-        { name: `${monthName} ${year}`, href: `/vedic/panchang/month/${slug}` },
+        { name: ne ? 'गृहपृष्ठ' : 'Home', href: '/' },
+        { name: ne ? 'पञ्चाङ्ग' : 'Panchang', href: '/vedic/panchang' },
+        { name: `${monthName} ${ne ? toDevanagariDigits(year) : year}`, href: `/vedic/panchang/month/${slug}` },
       ]} />
 
       <MonthPanchangView
@@ -119,14 +122,30 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
         slug={slug}
         prevSlug={prevSlug}
         nextSlug={nextSlug}
-        prevMonthName={MONTH_NAMES[prevMonth.getMonth()]}
+        prevMonthName={MONTHS[prevMonth.getMonth()]}
         prevMonthYear={prevMonth.getFullYear()}
-        nextMonthName={MONTH_NAMES[nextMonth.getMonth()]}
+        nextMonthName={MONTHS[nextMonth.getMonth()]}
         nextMonthYear={nextMonth.getFullYear()}
         days={days}
+        placeLabel={ne ? 'काठमाडौं (नेपाल समय)' : undefined}
       />
 
-      {/* SEO text */}
+      {ne ? (
+        <section className="mt-8 border-t border-white/[0.04] pt-8 space-y-4 max-w-3xl">
+          <h2 className="font-display text-lg font-semibold text-zinc-300">
+            {monthName} {toDevanagariDigits(year)} मा के-के छ
+          </h2>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            यो महिना {neTithiName(first.panchang.tithi.index)} तिथि र {neNakshatraName(first.panchang.nakshatra.index)} नक्षत्रबाट सुरु हुन्छ र {neTithiName(last.panchang.tithi.index)} तिथि, {neNakshatraName(last.panchang.nakshatra.index)} नक्षत्रमा सकिन्छ।
+            पूर्णिमा: {listDays(purnima)} तारिख। औंसी: {listDays(amavasya)} तारिख। एकादशी: {listDays(ekadashi)} तारिख।
+            माथिको हरेक पङ्क्ति काठमाडौंको बिहानको समयमा लाहिरी अयनांशबाट निकालिएको हो, त्यसैले सूर्योदयपछि फेरिने तिथि त्यस समयमा चलिरहेको तिथिमा गनिन्छ।
+          </p>
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            सूर्योदय, राहुकाल, गुलिक, यमगण्ड र अभिजित मुहूर्तका लागि मिति खोल्नुहोस्। यी समय दिनको लम्बाइमा भर पर्छन्।
+            पूजा वा व्रतका लागि तिथिको समाप्ति समय चाहिएमा यो सारांश होइन, दैनिक पृष्ठ हेर्नुहोस्।
+          </p>
+        </section>
+      ) : (
       <section className="mt-8 border-t border-white/[0.04] pt-8 space-y-4 max-w-3xl">
         <h2 className="font-display text-lg font-semibold text-zinc-300">
           What {monthName} {year} actually contains
@@ -141,16 +160,25 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
           Use the daily page, not this summary, when a ceremony needs an end time for the tithi.
         </p>
       </section>
+      )}
 
       {/* Related */}
       <nav aria-label="Related tools" className="mt-6 pt-6 border-t border-white/[0.04]">
         <div className="flex flex-wrap gap-2">
-          {[
-            { href: '/vedic/panchang', label: "Today's Panchang" },
-            { href: '/vedic/muhurta', label: 'Muhurta Finder' },
-            { href: '/vedic/choghadiya', label: "Today's Choghadiya" },
-            { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
-          ].map(tool => (
+          {(ne
+            ? [
+                { href: '/vedic/panchang', label: 'आजको पञ्चाङ्ग' },
+                { href: '/vedic/muhurta', label: 'शुभ साइत' },
+                { href: '/vedic/choghadiya', label: 'आजको चौघडिया' },
+                { href: '/vedic/kundli', label: 'जन्म कुण्डली' },
+              ]
+            : [
+                { href: '/vedic/panchang', label: "Today's Panchang" },
+                { href: '/vedic/muhurta', label: 'Muhurta Finder' },
+                { href: '/vedic/choghadiya', label: "Today's Choghadiya" },
+                { href: '/vedic/kundli', label: 'Birth Chart (Kundli)' },
+              ]
+          ).map(tool => (
             <LocaleLink
               key={tool.href}
               href={tool.href}
