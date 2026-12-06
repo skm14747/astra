@@ -8,9 +8,16 @@ import { BLOG_POSTS } from '@/content/blog';
  * runs, so unknown slugs would otherwise ship as 200 soft-404s.
  * Keep these imports free of heavy content modules.
  */
-const ASTROLOGY = new Set(ALL_SLUGS);
-const NAKSHATRAS = new Set(NAKSHATRA_META.map(m => m.slug));
-const BLOG = new Set(BLOG_POSTS.map(p => p.slug));
+/** Static route folders that sit next to a dynamic `[slug]` folder. */
+export const STATIC_SIBLINGS: Record<'astrology' | 'nakshatras' | 'blog', readonly string[]> = {
+  astrology: ['darakaraka-spouse', 'marriage-timing', 'synastry-aspects', 'venus-mars-compatibility'],
+  nakshatras: [],
+  blog: [],
+};
+
+const ASTROLOGY = new Set([...ALL_SLUGS, ...STATIC_SIBLINGS.astrology]);
+const NAKSHATRAS = new Set([...NAKSHATRA_META.map(m => m.slug), ...STATIC_SIBLINGS.nakshatras]);
+const BLOG = new Set([...BLOG_POSTS.map(p => p.slug), ...STATIC_SIBLINGS.blog]);
 
 function isRealDate(slug: string): boolean {
   const m = slug.match(/^(\d{4})-(\d{2})-(\d{2})$/);
