@@ -1,6 +1,6 @@
 # Internal link graph audit — 2026-12-06
 
-Pages in graph: 556 (322 indexable). Links: 2127.
+Pages in graph: 560 (326 indexable). Links: 2175.
 
 ## Summary
 
@@ -11,7 +11,7 @@ Pages in graph: 556 (322 indexable). Links: 2127.
 | Cross-language content links | 0 |
 | Links into noindex pages | 0 |
 | Non-reciprocal hreflang | 0 |
-| Over-used exact anchors (>60% of a target's contextual links) | 0 |
+| Over-used exact anchors (>60% of a target's contextual links) | 5 |
 | Pages below target link ranges | 59 |
 
 ## Localization by language
@@ -21,11 +21,19 @@ Pages in graph: 556 (322 indexable). Links: 2127.
 | en | 209 | 0 | 0 | 209 | 0 |
 | hi | 46 | 0 | 7 | 46 | 0 |
 | ne | 5 | 7 | 37 | 6 | 1 |
-| pt | 5 | 7 | 37 | 12 | 7 |
-| es | 5 | 7 | 37 | 15 | 10 |
-| ja | 5 | 7 | 37 | 12 | 7 |
+| pt | 13 | 4 | 34 | 14 | 1 |
+| es | 13 | 6 | 32 | 17 | 4 |
+| ja | 5 | 11 | 33 | 12 | 7 |
 | fr | 5 | 7 | 37 | 8 | 3 |
-| ko | 5 | 7 | 37 | 14 | 9 |
+| ko | 5 | 11 | 33 | 14 | 9 |
+
+## Anchor over-use
+
+- pt /blog/what-is-kundli-vedic-birth-chart-guide/ "O que é uma kundli? Guia do mapa astral védico" ×8
+- pt /blog/navamsa-d9-chart-marriage/ "Navamsa (D9)" ×7
+- es /blog/what-is-kundli-vedic-birth-chart-guide/ "¿Qué es una kundli? Guía de la carta astral védica" ×9
+- es /blog/sade-sati-saturn-transit-survival-guide/ "Sade Sati de Saturno" ×9
+- es /vedic/sade-sati/ "Sade Sati de Saturno" ×8
 
 ## Below target ranges (inbound / outbound)
 
@@ -53,17 +61,17 @@ Pages in graph: 556 (322 indexable). Links: 2127.
 - pt:/how-it-works/ (hub) in 1, out 0
 - pt:/horoscope/today/ (hub) in 1, out 0
 - pt:/rashifal/ (hub) in 1, out 0
-- pt:/vedic/divisional/ (tool) in 14, out 2
 - pt:/vedic/remedies/ (tool) in 11, out 1
 - pt:/vedic/dashas/ (tool) in 18, out 1
-- pt:/vedic/compatibility/ (tool) in 15, out 2
 - pt:/vedic/nadi/ (tool) in 9, out 2
+- pt:/blog/what-is-kundli-vedic-birth-chart-guide/ (article) in 9, out 3
+- pt:/blog/navamsa-d9-chart-marriage/ (article) in 8, out 3
 - es:/ (home) in 0, out 7
 - es:/how-it-works/ (hub) in 1, out 0
 - es:/horoscope/today/ (hub) in 1, out 0
 - es:/rashifal/ (hub) in 1, out 0
-- es:/vedic/remedies/ (tool) in 11, out 2
 - es:/matrix/chart/ (tool) in 4, out 0
+- es:/blog/what-is-kundli-vedic-birth-chart-guide/ (article) in 10, out 3
 - ja:/ (home) in 0, out 6
 - ja:/how-it-works/ (hub) in 1, out 0
 - ja:/horoscope/today/ (hub) in 1, out 0

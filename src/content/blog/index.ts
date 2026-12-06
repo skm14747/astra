@@ -136,6 +136,34 @@ export const BLOG_TRANSLATIONS: Partial<Record<SiteLocale, Record<string, BlogTr
       category: 'गोचर',
     },
   },
+  es: {
+    'what-is-kundli-vedic-birth-chart-guide': {
+      title: '¿Qué es una kundli? Guía de la carta astral védica',
+      description: 'Qué es la kundli o carta astral védica, por qué tu signo sale distinto al del horóscopo occidental, qué significan las 12 casas y cómo leerla paso a paso.',
+      readingTime: '8 min',
+      category: 'Fundamentos védicos',
+    },
+    'sade-sati-saturn-transit-survival-guide': {
+      title: 'Sade Sati de Saturno: fases, efectos y cómo atravesarlo',
+      description: 'Las tres fases del Sade Sati, por qué se mide desde tu Luna sidérea, cuándo no es negativo, qué es el Dhaiya y consejos prácticos para estos siete años y medio.',
+      readingTime: '9 min',
+      category: 'Tránsitos',
+    },
+  },
+  pt: {
+    'what-is-kundli-vedic-birth-chart-guide': {
+      title: 'O que é uma kundli? Guia do mapa astral védico',
+      description: 'O que é a kundli (mapa astral védico), por que seu signo muda em relação ao horóscopo ocidental, o que significam as 12 casas e como ler o mapa passo a passo.',
+      readingTime: '8 min',
+      category: 'Fundamentos védicos',
+    },
+    'navamsa-d9-chart-marriage': {
+      title: 'Navamsa (D9): o mapa védico do casamento e do propósito',
+      description: 'Como o Navamsa (D9) é calculado, o que são planetas vargottama, como ler o casamento na sétima casa do D9 e os erros mais comuns na interpretação.',
+      readingTime: '9 min',
+      category: 'Mapas divisionais',
+    },
+  },
 };
 
 export function blogTranslation(locale: SiteLocale, slug: string): BlogTranslationMeta | undefined {
@@ -145,6 +173,7 @@ export function blogTranslation(locale: SiteLocale, slug: string): BlogTranslati
 export interface BlogUi {
   blog: string;
   home: string;
+  /** Reading-time label; `{t}` is replaced with the duration. */
   read: string;
   aboutHeading: string;
   aboutBody: string;
@@ -159,7 +188,7 @@ export const BLOG_UI: Partial<Record<SiteLocale, BlogUi>> & { en: BlogUi } = {
   en: {
     blog: 'Blog',
     home: 'Home',
-    read: 'read',
+    read: '{t} read',
     aboutHeading: 'About this article',
     aboutBody: 'Educational material only — not a personal reading. Calculations on this site use Lahiri ayanamsa and run in your browser.',
     ctaHeading: 'Try These Tools Free',
@@ -171,7 +200,7 @@ export const BLOG_UI: Partial<Record<SiteLocale, BlogUi>> & { en: BlogUi } = {
   hi: {
     blog: 'ब्लॉग',
     home: 'होम',
-    read: 'पढ़ने का समय',
+    read: 'पढ़ने का समय: {t}',
     aboutHeading: 'इस लेख के बारे में',
     aboutBody: 'यह केवल शैक्षिक सामग्री है, व्यक्तिगत भविष्यवाणी नहीं। इस साइट की गणनाएँ लाहिरी अयनांश से आपके ब्राउज़र में होती हैं।',
     ctaHeading: 'ये टूल मुफ्त में आज़माएँ',
@@ -179,5 +208,29 @@ export const BLOG_UI: Partial<Record<SiteLocale, BlogUi>> & { en: BlogUi } = {
     topicGuide: 'विषय गाइड:',
     relatedReading: 'संबंधित लेख',
     dateLocale: 'hi-IN',
+  },
+  es: {
+    blog: 'Blog',
+    home: 'Inicio',
+    read: '{t} de lectura',
+    aboutHeading: 'Sobre este artículo',
+    aboutBody: 'Material educativo, no una lectura personal. Los cálculos de este sitio usan ayanamsa Lahiri (zodiaco sidéreo) y se hacen en tu navegador.',
+    ctaHeading: 'Prueba estas herramientas gratis',
+    ctaBody: 'Todos los cálculos de este artículo están disponibles en Astra: gratis, al instante y privados.',
+    topicGuide: 'Guía del tema:',
+    relatedReading: 'Lecturas relacionadas',
+    dateLocale: 'es-ES',
+  },
+  pt: {
+    blog: 'Blog',
+    home: 'Início',
+    read: '{t} de leitura',
+    aboutHeading: 'Sobre este artigo',
+    aboutBody: 'Material educativo, não uma leitura pessoal. Os cálculos deste site usam ayanamsa Lahiri (zodíaco sideral) e rodam no seu navegador.',
+    ctaHeading: 'Experimente estas ferramentas grátis',
+    ctaBody: 'Todos os cálculos citados neste artigo estão disponíveis no Astra: grátis, instantâneos e privados.',
+    topicGuide: 'Guia do tema:',
+    relatedReading: 'Leituras relacionadas',
+    dateLocale: 'pt-BR',
   },
 };

@@ -127,7 +127,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {new Date(post.date + 'T00:00:00').toLocaleDateString(ui.dateLocale, { month: 'long', day: 'numeric', year: 'numeric' })}
           </time>
           <span>·</span>
-          <span>{locale === 'en' ? `${local.readingTime} ${ui.read}` : `${ui.read}: ${local.readingTime}`}</span>
+          <span>{ui.read.replace('{t}', local.readingTime)}</span>
         </div>
       </header>
 

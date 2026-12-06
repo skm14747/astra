@@ -55,10 +55,10 @@ const EXTRA_LABELS: Record<string, Record<SiteLocale, string>> = {
 
 /** Extra natural anchors per target (English paths), so related-link blocks vary their wording. */
 export const ANCHOR_VARIANTS: Record<string, Partial<Record<SiteLocale, string[]>>> = {
-  '/blog/what-is-kundli-vedic-birth-chart-guide/': { en: ['how to read a Kundli', 'Kundli guide', 'what a birth chart shows', 'Janam Kundli explained'], hi: ['कुंडली कैसे पढ़ें', 'कुंडली गाइड', 'जन्म कुंडली क्या बताती है', 'जन्म कुंडली की पूरी जानकारी'] },
-  '/blog/navamsa-d9-chart-marriage/': { en: ['Navamsa and marriage', 'reading the D9 chart', 'D9 chart guide', 'Navamsa guide'] },
+  '/blog/what-is-kundli-vedic-birth-chart-guide/': { en: ['how to read a Kundli', 'Kundli guide', 'what a birth chart shows', 'Janam Kundli explained'], hi: ['कुंडली कैसे पढ़ें', 'कुंडली गाइड', 'जन्म कुंडली क्या बताती है', 'जन्म कुंडली की पूरी जानकारी'], es: ['cómo leer una kundli', 'guía de la carta astral védica', 'qué muestra la carta védica', 'la kundli explicada'], pt: ['como ler uma kundli', 'guia do mapa astral védico', 'o que o mapa védico mostra', 'a kundli explicada'] },
+  '/blog/navamsa-d9-chart-marriage/': { en: ['Navamsa and marriage', 'reading the D9 chart', 'D9 chart guide', 'Navamsa guide'], pt: ['Navamsa e casamento', 'como ler o D9', 'guia do Navamsa', 'o mapa do casamento'] },
   '/blog/mangal-dosha-complete-guide/': { en: ['Mangal Dosha guide', 'Manglik cancellation rules', 'Manglik remedies', 'what Mangal Dosha means'], hi: ['मांगलिक दोष गाइड', 'मंगल दोष के परिहार', 'मंगल दोष के उपाय', 'मांगलिक दोष क्या है'] },
-  '/blog/sade-sati-saturn-transit-survival-guide/': { en: ['Sade Sati guide', 'Saturn’s 7.5-year transit', 'Sade Sati phases', 'surviving Sade Sati'], hi: ['साढ़े साती गाइड', 'शनि का साढ़े सात वर्ष का गोचर', 'साढ़े साती के तीन चरण', 'साढ़े साती के उपाय'] },
+  '/blog/sade-sati-saturn-transit-survival-guide/': { en: ['Sade Sati guide', 'Saturn’s 7.5-year transit', 'Sade Sati phases', 'surviving Sade Sati'], hi: ['साढ़े साती गाइड', 'शनि का साढ़े सात वर्ष का गोचर', 'साढ़े साती के तीन चरण', 'साढ़े साती के उपाय'], es: ['guía del Sade Sati', 'las fases del Sade Sati', 'cómo atravesar el Sade Sati', 'los 7 años y medio de Saturno'] },
   '/blog/vimshottari-dasha-guide/': { en: ['Vimshottari Dasha guide', 'how Mahadasha works', 'Mahadasha and Antardasha', 'dasha timing explained'], hi: ['विंशोत्तरी दशा गाइड', 'महादशा कैसे काम करती है', 'महादशा और अंतर्दशा', 'दशा से समय निर्धारण'] },
   '/blog/mercury-retrograde-march-2026/': { en: ['Mercury retrograde 2026', 'Budh Vakri guide', 'Mercury retrograde survival guide'] },
   '/blog/solar-eclipse-august-2026/': { en: ['August 2026 solar eclipse', 'Surya Grahan 2026', 'eclipse sutak guide'] },
@@ -77,6 +77,7 @@ export const ANCHOR_VARIANTS: Record<string, Partial<Record<SiteLocale, string[]
   '/vedic/nakshatra/': { en: ['nakshatra calculator', 'find your nakshatra', 'birth star analysis'], hi: ['नक्षत्र कैलकुलेटर', 'अपना जन्म नक्षत्र जानें', 'नामाक्षर और नक्षत्र'] },
   '/vedic/divisional/': { en: ['divisional charts', 'Varga chart calculator', 'D1–D60 charts'] },
   '/vedic/yogas/': { en: ['yoga calculator', 'Raj Yoga check', 'yogas in your chart'], hi: ['योग कैलकुलेटर', 'राजयोग जाँच', 'कुंडली के योग'] },
+  '/vedic/sade-sati/': { en: ['Sade Sati calculator', 'Saturn’s 7.5-year transit check', 'your Sade Sati dates'], es: ['calculadora de Sade Sati', 'tus fechas de Sade Sati', 'tránsito de Saturno sobre tu Luna'] },
   '/vedic/transits/': { en: ['planetary transits', 'Gochar today', 'transit calculator'], hi: ['ग्रह गोचर', 'आज का गोचर', 'गोचर कैलकुलेटर'] },
   '/vedic/upapada/': { en: ['Upapada Lagna calculator', 'Upapada for marriage', 'UL calculator'] },
   '/vedic/remedies/': { en: ['Vedic remedies', 'remedy suggestions', 'planetary remedies'] },
