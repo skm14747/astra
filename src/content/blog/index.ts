@@ -109,8 +109,75 @@ export interface BlogTranslationMeta {
  * Native translations of English posts. A locale URL of a post is indexable only
  * when it has an entry here and a body in `src/content/blog/<locale>/<slug>.tsx`.
  */
-export const BLOG_TRANSLATIONS: Partial<Record<SiteLocale, Record<string, BlogTranslationMeta>>> = {};
+export const BLOG_TRANSLATIONS: Partial<Record<SiteLocale, Record<string, BlogTranslationMeta>>> = {
+  hi: {
+    'what-is-kundli-vedic-birth-chart-guide': {
+      title: 'कुंडली क्या है? जन्म कुंडली पढ़ने की पूरी गाइड',
+      description: 'जन्म कुंडली क्या होती है, कैसे बनती है, 12 भाव और 9 ग्रह क्या दर्शाते हैं, और अपनी कुंडली कैसे पढ़ें — सरल हिंदी में पूरी जानकारी।',
+      readingTime: '8 मिनट',
+      category: 'वैदिक मूल बातें',
+    },
+    'mangal-dosha-complete-guide': {
+      title: 'मांगलिक दोष (मंगल दोष): प्रभाव, परिहार और उपाय',
+      description: 'मंगल दोष कैसे बनता है, किन भावों से व्यक्ति मांगलिक होता है, शास्त्रीय परिहार (दोष भंग) क्या हैं और विवाह मिलान में इसे कैसे देखें।',
+      readingTime: '10 मिनट',
+      category: 'दोष',
+    },
+    'vimshottari-dasha-guide': {
+      title: 'विंशोत्तरी दशा: महादशा, अंतर्दशा और समय निर्धारण',
+      description: 'विंशोत्तरी दशा कैसे निकाली जाती है, हर ग्रह की महादशा का अर्थ, अंतर्दशा की गणना और दशा से जीवन की घटनाओं का समय कैसे देखें।',
+      readingTime: '12 मिनट',
+      category: 'दशा',
+    },
+    'sade-sati-saturn-transit-survival-guide': {
+      title: 'शनि की साढ़े साती: तीन चरण, प्रभाव और उपाय',
+      description: 'शनि की साढ़े साती के तीन चरण, हर चंद्र राशि पर प्रभाव, ढैय्या से अंतर, और इस दौर को समझदारी से पार करने के व्यावहारिक उपाय।',
+      readingTime: '11 मिनट',
+      category: 'गोचर',
+    },
+  },
+};
 
 export function blogTranslation(locale: SiteLocale, slug: string): BlogTranslationMeta | undefined {
   return BLOG_TRANSLATIONS[locale]?.[slug];
 }
+
+export interface BlogUi {
+  blog: string;
+  home: string;
+  read: string;
+  aboutHeading: string;
+  aboutBody: string;
+  ctaHeading: string;
+  ctaBody: string;
+  topicGuide: string;
+  relatedReading: string;
+  dateLocale: string;
+}
+
+export const BLOG_UI: Partial<Record<SiteLocale, BlogUi>> & { en: BlogUi } = {
+  en: {
+    blog: 'Blog',
+    home: 'Home',
+    read: 'read',
+    aboutHeading: 'About this article',
+    aboutBody: 'Educational material only — not a personal reading. Calculations on this site use Lahiri ayanamsa and run in your browser.',
+    ctaHeading: 'Try These Tools Free',
+    ctaBody: 'All calculations mentioned in this article are available in Astra — free, instant, and private.',
+    topicGuide: 'Topic guide:',
+    relatedReading: 'Related reading',
+    dateLocale: 'en-US',
+  },
+  hi: {
+    blog: 'ब्लॉग',
+    home: 'होम',
+    read: 'पढ़ने का समय',
+    aboutHeading: 'इस लेख के बारे में',
+    aboutBody: 'यह केवल शैक्षिक सामग्री है, व्यक्तिगत भविष्यवाणी नहीं। इस साइट की गणनाएँ लाहिरी अयनांश से आपके ब्राउज़र में होती हैं।',
+    ctaHeading: 'ये टूल मुफ्त में आज़माएँ',
+    ctaBody: 'इस लेख में बताई गई सभी गणनाएँ Astra पर मुफ्त, तुरंत और निजी रूप से उपलब्ध हैं।',
+    topicGuide: 'विषय गाइड:',
+    relatedReading: 'संबंधित लेख',
+    dateLocale: 'hi-IN',
+  },
+};

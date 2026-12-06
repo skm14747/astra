@@ -1,6 +1,6 @@
 # Internal link graph audit — 2026-12-06
 
-Pages in graph: 552 (283 indexable). Links: 1808.
+Pages in graph: 556 (322 indexable). Links: 2127.
 
 ## Summary
 
@@ -19,7 +19,7 @@ Pages in graph: 552 (283 indexable). Links: 1808.
 | Locale | Full | Partial | None | Indexable | Kept indexed by clicks |
 |---|---|---|---|---|---|
 | en | 209 | 0 | 0 | 209 | 0 |
-| hi | 5 | 34 | 10 | 7 | 2 |
+| hi | 46 | 0 | 7 | 46 | 0 |
 | ne | 5 | 7 | 37 | 6 | 1 |
 | pt | 5 | 7 | 37 | 12 | 7 |
 | es | 5 | 7 | 37 | 15 | 10 |
@@ -36,13 +36,13 @@ Pages in graph: 552 (283 indexable). Links: 1808.
 - en:/tools/western/chiron/ (tool) in 2, out 9
 - en:/tools/western/saturn-return/ (tool) in 2, out 9
 - en:/tools/western/north-node/ (tool) in 2, out 9
-- hi:/ (home) in 0, out 5
-- hi:/tools/ (hub) in 1, out 2
 - hi:/how-it-works/ (hub) in 1, out 0
 - hi:/horoscope/today/ (hub) in 1, out 0
 - hi:/rashifal/ (hub) in 1, out 0
-- hi:/vedic/compatibility/ (tool) in 15, out 0
-- hi:/matrix/chart/ (tool) in 4, out 0
+- hi:/matrix/chart/ (tool) in 4, out 2
+- hi:/matrix/health/ (tool) in 5, out 2
+- hi:/matrix/timeline/ (tool) in 5, out 2
+- hi:/matrix/compatibility/ (tool) in 4, out 2
 - ne:/ (home) in 0, out 4
 - ne:/tools/ (hub) in 1, out 1
 - ne:/how-it-works/ (hub) in 1, out 0

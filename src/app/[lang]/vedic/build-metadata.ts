@@ -3,6 +3,7 @@ import { getRequestLocale } from '@/lib/i18n/request-locale';
 import type { SiteLocale } from '@/lib/i18n/locales';
 import { withTrailingSlash } from '@/lib/seo/locale-alternates';
 import { localeSeo } from '@/lib/seo/page-metadata';
+import { localizedTool } from '@/content/localized-tools';
 import { VEDIC_SEO, VEDIC_SEO_LOCALES } from './seo';
 
 const OG_LOCALE_MAP: Record<SiteLocale, string> = {
@@ -26,9 +27,10 @@ export async function buildVedicMetadata(slug: string): Promise<Metadata> {
   const seo = VEDIC_SEO[slug];
   if (!seo) return {};
 
+  const copy = locale === 'en' ? undefined : localizedTool(locale, slug);
   const localeOverride = VEDIC_SEO_LOCALES[locale]?.[slug];
-  const title = localeOverride?.title ?? seo.title;
-  const description = localeOverride?.description ?? seo.description;
+  const title = copy?.title ?? localeOverride?.title ?? seo.title;
+  const description = copy?.description ?? localeOverride?.description ?? seo.description;
 
   const canonical = withTrailingSlash(seo.canonical);
   const localeCanonical = locale === 'en' ? canonical : `/${locale}${canonical}`;

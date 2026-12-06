@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { MATRIX_SEO } from '../seo';
 import { buildMatrixMetadata } from '../build-metadata';
-import { FAQJsonLd } from '@/components/seo/JsonLd';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
 import ToolBreadcrumbs from '@/components/seo/ToolBreadcrumbs';
 import ClusterLinks from '@/components/seo/ClusterLinks';
+import LocalizedEducation from '@/components/seo/LocalizedEducation';
 import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 import VedicSsrEducation from '@/components/seo/VedicSsrEducation';
 
@@ -44,14 +44,16 @@ const MATRIX_FAQ = [
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <FAQJsonLd faqs={MATRIX_FAQ} />
       <ToolBreadcrumbs path="/matrix/chart/" label="Matrix of Destiny Chart" />
       <ToolSsrHeading
+        toolKey="matrix/chart"
         title={seo.title}
         subtitle={seo.description}
       />
       <PageAdWrapper>{children}</PageAdWrapper>
-      <VedicSsrEducation seo={{ ...seo, faqs: MATRIX_FAQ }} honestyNote="matrix" />
+      <LocalizedEducation toolKey="matrix/chart" faqs={MATRIX_FAQ} honestyNote="matrix">
+        <VedicSsrEducation seo={{ ...seo, faqs: MATRIX_FAQ }} honestyNote="matrix" />
+      </LocalizedEducation>
       <ClusterLinks path="/matrix/chart/" />
     </>
   );

@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { notFound } from 'next/navigation';
-import { BLOG_POSTS, getBlogPost } from '@/content/blog';
+import { BLOG_POSTS, BLOG_UI, blogTranslation, getBlogPost } from '@/content/blog';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import AdSlot from '@/components/ads/AdSlot';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { pillarFor, relatedArticles, relatedTools } from '@/lib/seo/page-graph';
+import { localeSeo } from '@/lib/seo/page-metadata';
+import type { SiteLocale } from '@/lib/i18n/locales';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -13,42 +15,44 @@ export async function generateStaticParams() {
   return BLOG_POSTS.map(post => ({ slug: post.slug }));
 }
 
+function localizedPost(locale: SiteLocale, post: NonNullable<ReturnType<typeof getBlogPost>>) {
+  const tr = locale === 'en' ? undefined : blogTranslation(locale, post.slug);
+  return {
+    translated: Boolean(tr),
+    title: tr?.title ?? post.title,
+    description: tr?.description ?? post.description,
+    readingTime: tr?.readingTime ?? post.readingTime,
+    category: tr?.category ?? post.category,
+  };
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) return { title: 'Not Found' };
 
-  // Posts are English-only — do not advertise fake locale alternates.
   const locale = await getRequestLocale();
   const canonical = `/blog/${post.slug}/`;
+  const { title, description } = localizedPost(locale, post);
 
   return {
-    title: `${post.title} | Astra Blog`,
-    description: post.description,
+    title: `${title} | Astra Blog`,
+    description,
     keywords: post.keywords,
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical,
-      languages: {
-        en: canonical,
-        'x-default': canonical,
-      },
-    },
+    ...localeSeo(canonical, locale),
     openGraph: {
-      title: post.title,
-      description: post.description,
-      url: canonical,
+      title,
+      description,
+      url: locale === 'en' ? canonical : `/${locale}${canonical}`,
       type: 'article',
       publishedTime: post.date,
       authors: [post.author],
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
+      title,
+      description,
     },
   };
 }
@@ -58,13 +62,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getBlogPost(slug);
   if (!post) notFound();
 
-  const ArticleContent = (await import(`@/content/blog/${slug}`)).default;
+  const locale = await getRequestLocale();
+  const ui = BLOG_UI[locale] ?? BLOG_UI.en;
+  const local = localizedPost(locale, post);
+  const ArticleContent = local.translated
+    ? (await import(`@/content/blog/${locale}/${slug}`)).default
+    : (await import(`@/content/blog/${slug}`)).default;
+  const pageUrl = `${BASE_URL}${locale === 'en' ? '' : `/${locale}`}/blog/${post.slug}/`;
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: post.title,
-    description: post.description,
+    headline: local.title,
+    description: local.description,
+    inLanguage: local.translated ? locale : 'en',
     datePublished: post.date,
     author: {
       '@type': 'Organization',
@@ -76,10 +87,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       name: 'Astra Destiny',
       url: BASE_URL,
     },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${BASE_URL}/blog/${post.slug}` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
   };
 
-  const locale = await getRequestLocale();
   const graphPath = `/blog/${post.slug}/`;
   const tools = relatedTools(locale, graphPath);
   const reading = relatedArticles(locale, graphPath);
@@ -89,24 +99,24 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     <article className="mx-auto max-w-3xl px-4 sm:px-6 py-8 space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BreadcrumbJsonLd items={[
-        { name: 'Home', href: '/' },
-        { name: 'Blog', href: '/blog' },
-        { name: post.title, href: `/blog/${post.slug}` },
+        { name: ui.home, href: '/' },
+        ...(locale === 'en' ? [{ name: ui.blog, href: '/blog' }] : []),
+        { name: local.title, href: `/blog/${post.slug}` },
       ]} />
 
       {/* Header */}
       <header>
         <div className="flex items-center gap-3 mb-4">
-          <LocaleLink href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition">
-            ← Blog
+          <LocaleLink href={locale === 'en' ? '/blog' : '/'} className="text-sm text-violet-400 hover:text-violet-300 transition">
+            ← {locale === 'en' ? ui.blog : ui.home}
           </LocaleLink>
           <span className="text-zinc-700">·</span>
           <span className="text-xs px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 border border-violet-500/20">
-            {post.category}
+            {local.category}
           </span>
         </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-          {post.title}
+          {local.title}
         </h1>
         <div className="flex items-center gap-4 mt-4 text-sm text-zinc-500">
           <LocaleLink href="/editorial-team" className="text-violet-400 hover:text-violet-300 transition">
@@ -114,10 +124,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </LocaleLink>
           <span>·</span>
           <time dateTime={post.date}>
-            {new Date(post.date + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            {new Date(post.date + 'T00:00:00').toLocaleDateString(ui.dateLocale, { month: 'long', day: 'numeric', year: 'numeric' })}
           </time>
           <span>·</span>
-          <span>{post.readingTime} read</span>
+          <span>{locale === 'en' ? `${local.readingTime} ${ui.read}` : `${ui.read}: ${local.readingTime}`}</span>
         </div>
       </header>
 
@@ -143,8 +153,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       {/* About this article */}
       <aside className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 space-y-2">
-        <h2 className="font-display text-sm font-semibold text-zinc-200">About this article</h2>
-        <p className="text-sm text-zinc-500 leading-relaxed">
+        <h2 className="font-display text-sm font-semibold text-zinc-200">{ui.aboutHeading}</h2>
+        {locale !== 'en' && <p className="text-sm text-zinc-500 leading-relaxed">{ui.aboutBody}</p>}
+        {locale === 'en' && <p className="text-sm text-zinc-500 leading-relaxed">
           Written by the{' '}
           <LocaleLink href="/editorial-team" className="text-violet-400 hover:text-violet-300 transition">
             Astra Destiny Editorial Team
@@ -163,14 +174,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             contact@astradestiny.com
           </a>
           .
-        </p>
+        </p>}
       </aside>
 
       {/* CTA */}
       <div className="glass-card rounded-2xl p-6 text-center">
-        <h2 className="font-display text-lg font-semibold text-white mb-2">Try These Tools Free</h2>
+        <h2 className="font-display text-lg font-semibold text-white mb-2">{ui.ctaHeading}</h2>
         <p className="text-sm text-zinc-400 mb-4">
-          All calculations mentioned in this article are available in Astra — free, instant, and private.
+          {ui.ctaBody}
         </p>
         <div className="flex flex-wrap gap-2 justify-center">
           {tools.map((l, i) => (
@@ -192,13 +203,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <nav className="mt-8 pt-6 border-t border-white/[0.04]" aria-label="Related reading">
           {pillar && (
             <p className="text-sm text-zinc-500 mb-4">
-              Topic guide:{' '}
+              {ui.topicGuide}{' '}
               <a href={pillar.url} className="text-violet-400 hover:text-violet-300 transition">{pillar.anchor}</a>
             </p>
           )}
           {reading.length > 0 && (
             <>
-              <h2 className="text-sm font-medium text-zinc-400 mb-4">Related reading</h2>
+              <h2 className="text-sm font-medium text-zinc-400 mb-4">{ui.relatedReading}</h2>
               <div className="grid gap-3">
                 {reading.map(l => (
                   <a

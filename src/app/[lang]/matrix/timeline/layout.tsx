@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import { MATRIX_SEO } from '../seo';
 import { buildMatrixMetadata } from '../build-metadata';
-import {} from '@/components/seo/JsonLd';
 import PageAdWrapper from '@/components/ads/PageAdWrapper';
 import ToolBreadcrumbs from '@/components/seo/ToolBreadcrumbs';
 import ClusterLinks from '@/components/seo/ClusterLinks';
+import LocalizedEducation from '@/components/seo/LocalizedEducation';
 import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 import VedicSsrEducation from '@/components/seo/VedicSsrEducation';
 
@@ -19,11 +19,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <>
       <ToolBreadcrumbs path="/matrix/timeline/" label="Life Timeline" />
       <ToolSsrHeading
+        toolKey="matrix/timeline"
         title={seo.title}
         subtitle={seo.description}
       />
       <PageAdWrapper>{children}</PageAdWrapper>
-      <VedicSsrEducation seo={seo} honestyNote="matrix" />
+      <LocalizedEducation toolKey="matrix/timeline" honestyNote="matrix">
+        <VedicSsrEducation seo={seo} honestyNote="matrix" />
+      </LocalizedEducation>
       <ClusterLinks path="/matrix/timeline/" />
     </>
   );

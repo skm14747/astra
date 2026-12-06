@@ -1,6 +1,7 @@
 import type { SiteLocale } from '@/lib/i18n/locales';
 import type { ClusterId } from '@/lib/seo/page-graph/types';
 import { enLearn, enVedicHub } from './en';
+import { hiVedicHub } from './hi';
 
 export interface LearnSection {
   heading: string;
@@ -37,6 +38,7 @@ export interface VedicHubCopy {
 /** Copy for the `/vedic/` hub that lists every cluster. */
 export const VEDIC_HUB_COPY: Partial<Record<SiteLocale, VedicHubCopy>> = {
   en: enVedicHub,
+  hi: hiVedicHub,
 };
 
 export function learnCopy(locale: SiteLocale, cluster: ClusterId): LearnCopy | undefined {
