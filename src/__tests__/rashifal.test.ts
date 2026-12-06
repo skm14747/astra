@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import { RASHI_SLUGS, istDateKey, rashiForecast, rashifalDay } from '@/lib/vedic/rashifal';
+import { RASHIFAL_COPY } from '@/content/rashifal';
+import { isKnownDynamicSlug } from '@/lib/seo/route-slugs';
+
+describe('daily rashifal engine', () => {
+  const day = rashifalDay('2026-12-06');
+
+  it('uses real sidereal positions at Delhi sunrise', () => {
+    expect(day.moonRashi).toBe(6); // Tula
+    expect(day.jupiterRashi).toBe(3); // Karka
+    expect(day.saturnRashi).toBe(11); // Meena
+    expect(day.nakshatraIndex).toBe(14); // Swati
+    expect(day.varaIndex).toBe(0); // Sunday
+  });
+
+  it('counts the Moon house from each sign', () => {
+    expect(rashiForecast(day, 6).moonHouse).toBe(1);
+    expect(rashiForecast(day, 0).moonHouse).toBe(7);
+    expect(rashiForecast(day, 11).chandrashtama).toBe(true);
+  });
+
+  it('marks Sade Sati and Dhaiya from Saturn', () => {
+    expect(rashiForecast(day, 0).saturnPhase).toBe('sade-sati-1');
+    expect(rashiForecast(day, 11).saturnPhase).toBe('sade-sati-2');
+    expect(rashiForecast(day, 10).saturnPhase).toBe('sade-sati-3');
+    expect(rashiForecast(day, 8).saturnPhase).toBe('dhaiya-4');
+    expect(rashiForecast(day, 4).saturnPhase).toBe('dhaiya-8');
+  });
+
+  it('is deterministic and scores within 1–5', () => {
+    const again = rashifalDay('2026-12-06');
+    for (let i = 0; i < 12; i++) {
+      const f = rashiForecast(day, i);
+      expect(f).toEqual(rashiForecast(again, i));
+      expect(f.score).toBeGreaterThanOrEqual(1);
+      expect(f.score).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it('finds the Moon sign change before the next sunrise', () => {
+    for (const key of ['2026-12-07', '2026-12-08', '2026-12-09']) {
+      const d = rashifalDay(key);
+      if (!d.moonIngress) continue;
+      expect(d.moonIngress.rashi).toBe((d.moonRashi + 1) % 12);
+      expect(d.moonIngress.at.getTime()).toBeGreaterThan(d.sunrise.getTime());
+    }
+    expect([7, 8, 9].some((n) => rashifalDay(`2026-12-0${n}`).moonIngress)).toBe(true);
+  });
+
+  it('keys the day in IST', () => {
+    expect(istDateKey(new Date('2026-12-06T19:00:00Z'))).toBe('2026-12-07');
+    expect(istDateKey(new Date('2026-12-06T18:00:00Z'))).toBe('2026-12-06');
+  });
+});
+
+describe('rashifal copy and routes', () => {
+  it('has a reading for every house in every language', () => {
+    for (const copy of Object.values(RASHIFAL_COPY)) {
+      expect(copy.houses).toHaveLength(12);
+      expect(copy.names).toHaveLength(12);
+      for (const h of copy.houses) for (const v of Object.values(h)) expect(v.length).toBeGreaterThan(20);
+    }
+  });
+
+  it('accepts only known rashi slugs', () => {
+    for (const slug of RASHI_SLUGS) expect(isKnownDynamicSlug(`/rashifal/${slug}/`)).toBe(true);
+    expect(isKnownDynamicSlug('/rashifal/aries/')).toBe(false);
+  });
+});

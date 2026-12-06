@@ -2,6 +2,7 @@ import { ALL_SLUGS } from '@/lib/astrology/planet-in-house';
 import { NAKSHATRA_META } from '@/lib/astrology/nakshatra-meta';
 import { BLOG_POSTS } from '@/content/blog';
 import { CLUSTERS } from '@/lib/seo/page-graph/clusters';
+import { RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
 
 /**
  * Slug validation for dynamic routes, run in middleware. With Partial
@@ -19,6 +20,7 @@ export const STATIC_SIBLINGS: Record<'astrology' | 'nakshatras' | 'blog', readon
 const ASTROLOGY = new Set([...ALL_SLUGS, ...STATIC_SIBLINGS.astrology]);
 const NAKSHATRAS = new Set([...NAKSHATRA_META.map(m => m.slug), ...STATIC_SIBLINGS.nakshatras]);
 const LEARN = new Set(CLUSTERS.map(c => c.id) as string[]);
+const RASHIFAL = new Set<string>(RASHI_SLUGS);
 const BLOG = new Set([...BLOG_POSTS.map(p => p.slug), ...STATIC_SIBLINGS.blog]);
 
 function isRealDate(slug: string): boolean {
@@ -43,6 +45,7 @@ export function isKnownDynamicSlug(path: string): boolean {
     if (a === 'astrology') return ASTROLOGY.has(b);
     if (a === 'nakshatras') return NAKSHATRAS.has(b);
     if (a === 'learn') return LEARN.has(b);
+    if (a === 'rashifal') return RASHIFAL.has(b);
     return true;
   }
   if (parts.length === 3 && a === 'vedic' && b === 'panchang') {

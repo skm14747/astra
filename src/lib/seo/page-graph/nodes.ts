@@ -8,6 +8,8 @@ import { LEARN_COPY, VEDIC_HUB_COPY } from '@/content/learn';
 import { NATIVE_REVIEW_REQUIRED, NATIVE_REVIEWED, localizedTool } from '@/content/localized-tools';
 import { ALL_SLUGS as PLANET_IN_HOUSE_SLUGS } from '@/lib/astrology/planet-in-house';
 import { ALL_NAKSHATRA_SLUGS } from '@/lib/astrology/nakshatra-articles';
+import { RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
+import { RASHIFAL_COPY, RASHIFAL_LOCALES, rashifalLocale } from '@/content/rashifal';
 import { CLUSTERS, clusterForPath } from './clusters';
 import { GSC_PROTECTED_URLS, toolKeyForPath, toolLocalization } from './localization';
 import type { Localization, PageNode, PageType } from './types';
@@ -55,7 +57,6 @@ const DICTIONARY_HUBS: { path: string; title: string; type: PageType }[] = [
   { path: '/tools/', title: 'All Astrology Tools', type: 'hub' },
   { path: '/how-it-works/', title: 'How It Works', type: 'hub' },
   { path: '/horoscope/today/', title: "Today's Horoscope", type: 'hub' },
-  { path: '/rashifal/', title: 'Rashifal', type: 'hub' },
 ];
 
 const EN_ONLY_HUBS: { path: string; title: string }[] = [
@@ -75,7 +76,20 @@ function buildNodes(): PageNode[] {
   const nodes: PageNode[] = [];
 
   for (const locale of SITE_LOCALES) {
-    for (const hub of DICTIONARY_HUBS) nodes.push(makeNode(locale, hub.path, hub.type, hub.title, 'full'));
+    for (const hub of DICTIONARY_HUBS) {
+      if (locale === 'hi' && hub.path === '/horoscope/today/') continue;
+      nodes.push(makeNode(locale, hub.path, hub.type, hub.title, 'full'));
+    }
+
+    const rashifal = RASHIFAL_COPY[rashifalLocale(locale)];
+    const rashifalLoc: Localization = RASHIFAL_LOCALES.includes(locale) ? 'full' : 'none';
+    nodes.push(makeNode(locale, '/rashifal/', 'hub', rashifal.hub.title, rashifalLoc, rashifal.hub.description));
+    RASHI_SLUGS.forEach((slug, i) => {
+      const name = rashifal.names[i];
+      nodes.push(
+        makeNode(locale, `/rashifal/${slug}/`, 'programmatic', rashifal.sign.title(name, rashifal.latin[i]), rashifalLoc, rashifal.sign.description(name, rashifal.latin[i])),
+      );
+    });
 
     const vedicHub = VEDIC_HUB_COPY[locale];
     nodes.push(

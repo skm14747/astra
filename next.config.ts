@@ -65,6 +65,16 @@ const nextConfig: NextConfig = {
         destination: '/:locale/vedic/compatibility/',
         permanent: true,
       },
+      {
+        source: '/hi/horoscope/today',
+        destination: '/hi/rashifal/',
+        permanent: true,
+      },
+      {
+        source: '/hi/horoscope/today/',
+        destination: '/hi/rashifal/',
+        permanent: true,
+      },
     ];
   },
   headers() {

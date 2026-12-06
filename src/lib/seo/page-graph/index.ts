@@ -262,7 +262,15 @@ function buildEdges(): LinkEdge[] {
       const posts = PAGE_NODES.filter((n) => n.locale === locale && n.path.startsWith('/blog/') && n.type === 'article').map((n) => n.path);
       for (const l of toLinks(locale, posts, path, Infinity)) edges.push(edge(node, l, 'hub'));
     }
-    if (node.type === 'programmatic') {
+    if (path === '/rashifal/') {
+      const signs = PAGE_NODES.filter((n) => n.locale === locale && n.path.startsWith('/rashifal/') && n.path !== path).map((n) => n.path);
+      for (const l of toLinks(locale, [...signs, '/vedic/kundli/'], path, Infinity)) edges.push(edge(node, l, 'hub'));
+    }
+    if (node.type === 'programmatic' && path.startsWith('/rashifal/')) {
+      for (const l of toLinks(locale, ['/rashifal/', '/vedic/kundli/', '/vedic/sade-sati/'], path, 3)) edges.push(edge(node, l, 'body'));
+      const signs = PAGE_NODES.filter((n) => n.locale === locale && n.type === 'programmatic' && n.path.startsWith('/rashifal/')).map((n) => n.path);
+      for (const l of toLinks(locale, signs, path, Infinity)) edges.push(edge(node, l, 'nav'));
+    } else if (node.type === 'programmatic') {
       const hub = path.startsWith('/astrology/') ? '/astrology/' : '/nakshatras/';
       for (const l of toLinks(locale, [hub, ...PROGRAMMATIC_TOOL_LINKS[hub]], path, 4)) edges.push(edge(node, l, 'body'));
     }

@@ -64,7 +64,7 @@ function nodeEntry(node: PageNode, now: Date): Entry {
   return {
     url: absolute(node.url),
     lastModified: post ? new Date(post.date) : now,
-    changeFrequency: DAILY_HUBS.has(node.path) ? 'daily' : base.changeFrequency,
+    changeFrequency: DAILY_HUBS.has(node.path) || node.path.startsWith('/rashifal/') ? 'daily' : base.changeFrequency,
     priority,
     images: isEn && (node.type === 'home' || node.type === 'tool') ? [OG_IMAGE] : undefined,
     alternates: hasCluster ? { languages } : undefined,

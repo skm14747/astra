@@ -2,6 +2,7 @@
 
 import LocaleLink from './LocaleLink';
 import { useT, type TranslationKey } from '@/lib/i18n';
+import { useSettings } from '@/lib/settings/context';
 
 const POPULAR_TOOLS: { href: string; labelKey: TranslationKey }[] = [
   { href: '/vedic/kundli', labelKey: 'footer.freeKundli' },
@@ -44,6 +45,8 @@ const LEGAL: { href: string; labelKey: TranslationKey }[] = [
 
 export default function SiteFooter() {
   const t = useT();
+  const { language } = useSettings();
+  const resources = language === 'hi' ? RESOURCES.filter((r) => r.href !== '/horoscope/today') : RESOURCES;
 
   return (
     <footer className="relative z-10 border-t border-white/[0.04] bg-black/20 mt-12">
@@ -93,7 +96,7 @@ export default function SiteFooter() {
               {t('footer.about')}
             </h3>
             <nav aria-label="Resources" className="flex flex-col gap-2">
-              {RESOURCES.map(item => (
+              {resources.map(item => (
                 <LocaleLink key={item.href} href={item.href} className="text-[0.9375rem] text-zinc-500 hover:text-zinc-300 transition-colors">
                   {t(item.labelKey)}
                 </LocaleLink>
