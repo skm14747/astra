@@ -78,20 +78,35 @@ import {
 // ── French sources ──
 import {
   DIGNITY_TEXT_FR, RETRO_TEXT_FR, COMBUST_TEXT_FR, ASPECT_RECEIVED_FR,
-  HOUSE_AREA_MAP_FR, ordinalFr, houseAreaFr, planetNameFr,
+  HOUSE_AREA_MAP_FR, ordinalFr, houseAreaFr, planetNameFr, ALL_PLANETS_FR,
 } from './fr';
+import {
+  generateCareerReadingFr, generateMarriageReadingFr,
+  generateWealthReadingFr, generateHealthReadingFr,
+  generateSpiritualReadingFr,
+} from './life-areas-fr';
 
 // ── Japanese sources ──
 import {
   DIGNITY_TEXT_JA, RETRO_TEXT_JA, COMBUST_TEXT_JA, ASPECT_RECEIVED_JA,
-  HOUSE_AREA_MAP_JA, ordinalJa, houseAreaJa, planetNameJa,
+  HOUSE_AREA_MAP_JA, ordinalJa, houseAreaJa, planetNameJa, ALL_PLANETS_JA,
 } from './ja';
+import {
+  generateCareerReadingJa, generateMarriageReadingJa,
+  generateWealthReadingJa, generateHealthReadingJa,
+  generateSpiritualReadingJa,
+} from './life-areas-ja';
 
 // ── Korean sources ──
 import {
   DIGNITY_TEXT_KO, RETRO_TEXT_KO, COMBUST_TEXT_KO, ASPECT_RECEIVED_KO,
-  HOUSE_AREA_MAP_KO, ordinalKo, houseAreaKo, planetNameKo,
+  HOUSE_AREA_MAP_KO, ordinalKo, houseAreaKo, planetNameKo, ALL_PLANETS_KO,
 } from './ko';
+import {
+  generateCareerReadingKo, generateMarriageReadingKo,
+  generateWealthReadingKo, generateHealthReadingKo,
+  generateSpiritualReadingKo,
+} from './life-areas-ko';
 
 // ══════════════════════════════════════════════════
 // Language-aware API
@@ -110,6 +125,9 @@ export function getPlanetInSignText(planet: Planet, sign: string, lang: Lang = '
   if (lang === 'ne') return lookup(ALL_PLANETS_NE) ?? lookup(ALL_PLANETS_HI) ?? getPlanetInSignTextEn(planet, sign);
   if (lang === 'pt') return lookup(ALL_PLANETS_PT) ?? getPlanetInSignTextEn(planet, sign);
   if (lang === 'es') return lookup(ALL_PLANETS_ES) ?? getPlanetInSignTextEn(planet, sign);
+  if (lang === 'fr') return lookup(ALL_PLANETS_FR) ?? getPlanetInSignTextEn(planet, sign);
+  if (lang === 'ja') return lookup(ALL_PLANETS_JA) ?? getPlanetInSignTextEn(planet, sign);
+  if (lang === 'ko') return lookup(ALL_PLANETS_KO) ?? getPlanetInSignTextEn(planet, sign);
   return getPlanetInSignTextEn(planet, sign);
 }
 
@@ -287,6 +305,9 @@ export function generateCareerReading(chart: Parameters<typeof generateCareerRea
   if (lang === 'ne') return generateCareerReadingNe(chart);
   if (lang === 'pt') return generateCareerReadingPt(chart);
   if (lang === 'es') return generateCareerReadingEs(chart);
+  if (lang === 'fr') return generateCareerReadingFr(chart);
+  if (lang === 'ja') return generateCareerReadingJa(chart);
+  if (lang === 'ko') return generateCareerReadingKo(chart);
   return generateCareerReadingEn(chart);
 }
 
@@ -295,6 +316,9 @@ export function generateMarriageReading(chart: Parameters<typeof generateMarriag
   if (lang === 'ne') return generateMarriageReadingNe(chart);
   if (lang === 'pt') return generateMarriageReadingPt(chart);
   if (lang === 'es') return generateMarriageReadingEs(chart);
+  if (lang === 'fr') return generateMarriageReadingFr(chart);
+  if (lang === 'ja') return generateMarriageReadingJa(chart);
+  if (lang === 'ko') return generateMarriageReadingKo(chart);
   return generateMarriageReadingEn(chart);
 }
 
@@ -303,6 +327,9 @@ export function generateWealthReading(chart: Parameters<typeof generateWealthRea
   if (lang === 'ne') return generateWealthReadingNe(chart);
   if (lang === 'pt') return generateWealthReadingPt(chart);
   if (lang === 'es') return generateWealthReadingEs(chart);
+  if (lang === 'fr') return generateWealthReadingFr(chart);
+  if (lang === 'ja') return generateWealthReadingJa(chart);
+  if (lang === 'ko') return generateWealthReadingKo(chart);
   return generateWealthReadingEn(chart);
 }
 
@@ -311,6 +338,9 @@ export function generateHealthReading(chart: Parameters<typeof generateHealthRea
   if (lang === 'ne') return generateHealthReadingNe(chart);
   if (lang === 'pt') return generateHealthReadingPt(chart);
   if (lang === 'es') return generateHealthReadingEs(chart);
+  if (lang === 'fr') return generateHealthReadingFr(chart);
+  if (lang === 'ja') return generateHealthReadingJa(chart);
+  if (lang === 'ko') return generateHealthReadingKo(chart);
   return generateHealthReadingEn(chart);
 }
 
@@ -319,6 +349,9 @@ export function generateSpiritualReading(chart: Parameters<typeof generateSpirit
   if (lang === 'ne') return generateSpiritualReadingNe(chart);
   if (lang === 'pt') return generateSpiritualReadingPt(chart);
   if (lang === 'es') return generateSpiritualReadingEs(chart);
+  if (lang === 'fr') return generateSpiritualReadingFr(chart);
+  if (lang === 'ja') return generateSpiritualReadingJa(chart);
+  if (lang === 'ko') return generateSpiritualReadingKo(chart);
   return generateSpiritualReadingEn(chart);
 }
 
