@@ -85,4 +85,68 @@ export const esTools: LocalizedToolMap = {
       { question: '¿Necesito la hora de nacimiento?', answer: 'No, solo la fecha.' },
     ],
   },
+  divisional: {
+    title: 'Cartas divisionales védicas (Varga) — Navamsa D9, D10 y D1 a D60',
+    description: 'Calcula las 16 cartas divisionales védicas (Shodasha Varga): Navamsa D9 para el matrimonio, Dasamsa D10 para la carrera, D12 y hasta D60, con planetas vargottama.',
+    heading: 'Cartas divisionales védicas (Varga)',
+    introHeading: '¿Qué son las cartas divisionales?',
+    intro: [
+      'Las cartas divisionales (Varga) dividen cada signo de la carta natal en partes más pequeñas para ampliar un área concreta de la vida. Las describe Parashara en el BPHS y se calculan sobre el zodiaco sidéreo con el ayanamsa Lahiri, así que no tienen equivalente en la astrología occidental.',
+      'La Navamsa (D9) divide cada signo en nueve partes de 3°20′ y es la carta del matrimonio, del dharma y de la fuerza real de los planetas. La Dasamsa (D10) se usa para la carrera y la Dwadasamsa (D12) para los padres. El conjunto clásico de 16 cartas (Shodasha Varga) alimenta el cálculo de fuerza Vimsopaka Bala.',
+      'Un planeta que cae en el mismo signo en la carta natal (D1) y en la D9 se llama vargottama y se considera reforzado. Como las divisiones finas cambian en pocos minutos, la hora de nacimiento debe ser exacta para leer bien de la D10 en adelante.',
+    ],
+    faqs: [
+      { question: '¿Qué es la carta Navamsa (D9)?', answer: 'Es la división de cada signo en nueve partes de 3°20′. Es la carta principal para el matrimonio y el dharma, y muestra si un planeta fuerte en la carta natal conserva esa fuerza. Un planeta en el mismo signo en D1 y D9 es vargottama.' },
+      { question: '¿Qué carta divisional se usa para la carrera?', answer: 'La Dasamsa (D10). Se lee junto con la casa 10 de la carta natal y el Amatyakaraka. La D9 y la D12 completan los temas de pareja y de padres.' },
+      { question: '¿Por qué la hora de nacimiento es tan importante aquí?', answer: 'Las divisiones más finas cambian de signo en pocos minutos: la D60 puede variar con un error de dos minutos. Con una hora dudosa, confía más en la D1 y la D9 que en las cartas superiores.' },
+    ],
+  },
+  shadbala: {
+    title: 'Calculadora de Shadbala — Fuerza de los planetas en astrología védica',
+    description: 'Calcula el Shadbala (fuerza séxtuple) de cada planeta: Sthana, Dig, Kala, Cheshta, Naisargika y Drig Bala, con el mínimo clásico y el Ishta/Kashta Phala.',
+    heading: 'Calculadora de Shadbala (fuerza planetaria)',
+    introHeading: '¿Qué es el Shadbala?',
+    intro: [
+      'El Shadbala es el sistema más completo de la astrología védica para medir la fuerza de cada planeta en la carta natal. Lo describe el BPHS en los capítulos 27 y 28 y suma seis fuentes de fuerza: posición (Sthana), dirección (Dig), tiempo (Kala), movimiento (Cheshta), fuerza natural (Naisargika) y aspectos (Drig).',
+      'El resultado se expresa en Shashtiamsas (sesentavos) y en Rupas. Cada planeta tiene un mínimo clásico: por encima de él puede dar con más facilidad lo que promete su casa y sus yogas; por debajo, el resultado llega con más esfuerzo o retraso.',
+      'Esta página muestra las seis partes por separado para que veas de dónde viene la debilidad: no es lo mismo un Sol débil solo en Dig Bala que uno débil en Sthana Bala. Es una medida de capacidad, no de buena o mala suerte.',
+    ],
+    faqs: [
+      { question: '¿Qué mide el Shadbala?', answer: 'Seis tipos de fuerza planetaria del BPHS: posicional, direccional, temporal, de movimiento, natural y por aspectos. Se suman en Shashtiamsas (unidades de 1/60).' },
+      { question: '¿Qué es un buen puntaje de Shadbala?', answer: 'El que supera el mínimo clásico de cada planeta. Un planeta por encima de su umbral cumple mejor lo que promete; uno por debajo necesita el apoyo de yogas, del dasha o de remedios.' },
+      { question: '¿En qué se diferencia del Ashtakavarga?', answer: 'El Shadbala mide la fuerza natal de cada planeta. El Ashtakavarga puntúa cuánto apoya cada signo a los tránsitos. Conviene usar los dos: un planeta fuerte también sufre al transitar un signo con pocos puntos.' },
+    ],
+  },
+  health: {
+    title: 'Astrología védica de la salud — Ayush, Maraka y longevidad',
+    description: 'Analiza la salud en tu carta védica: casas 1, 6 y 8, niveles de Ayush (longevidad), señores Maraka, planetas Badhaka y zonas del cuerpo más sensibles.',
+    heading: 'Salud y longevidad en la carta védica',
+    introHeading: '¿Cómo se lee la salud en la astrología védica?',
+    intro: [
+      'La astrología védica estudia la salud a partir de tres casas: la 1 (constitución y vitalidad), la 6 (enfermedades y desgaste) y la 8 (longevidad y problemas crónicos), junto con sus regentes y el estado de Saturno.',
+      'El Ayush (duración de la vida) se clasifica en niveles clásicos según la casa 8, su señor y Saturno. Los señores Maraka, regentes de las casas 2 y 7, indican momentos sensibles cuando se activan por dasha o tránsito, y los planetas Badhaka señalan obstáculos ocultos. Cada casa corresponde a una zona del cuerpo.',
+      'Estas notas son astrología educativa: sirven para reflexionar sobre los momentos de más cuidado, nunca para diagnosticar. Ante cualquier síntoma, consulta a un profesional de la salud.',
+    ],
+    faqs: [
+      { question: '¿Qué casas tienen que ver con la salud?', answer: 'La casa 1 muestra la constitución, la 6 las enfermedades y la 8 la longevidad y los problemas crónicos. Sus regentes, los aspectos que reciben y el estado de Saturno forman la lectura del Ayush.' },
+      { question: '¿Qué son los señores Maraka?', answer: 'Normalmente los regentes de las casas 2 y 7. En los textos clásicos son indicadores de momento que pueden coincidir con crisis de salud cuando los activa un dasha o un tránsito; no son predicciones automáticas.' },
+      { question: '¿La astrología médica sustituye al médico?', answer: 'No. Las notas de salud de la carta son solo orientación astrológica. Para diagnóstico y tratamiento, acude siempre a un profesional sanitario.' },
+    ],
+  },
+  remedies: {
+    title: 'Remedios de astrología védica — Gemas, mantras y Rudraksha',
+    description: 'Remedios védicos (upaya) para tu carta: gema, mantra, Rudraksha, caridad y ayuno para cada planeta débil, combusto o afligido, según las reglas clásicas del Jyotish.',
+    heading: 'Remedios védicos (upaya) para tu carta',
+    introHeading: '¿Qué son los remedios en la astrología védica?',
+    intro: [
+      'Los remedios (upaya) son prácticas clásicas del Jyotish para reforzar un planeta débil o suavizar una aflicción: llevar una gema en el dedo y metal correctos, recitar el mantra semilla (bija) del planeta, usar el Rudraksha adecuado, hacer caridad en su día de la semana y ayunar.',
+      'Esta página revisa tu carta y detecta planetas debilitados, combustos, débiles en Shadbala o casas con pocos puntos de Ashtakavarga, y propone un remedio para cada caso con su día y número de repeticiones.',
+      'Una gema refuerza al planeta, también si es maléfico funcional para tu ascendente, así que conviene revisar la carta completa antes de usarla. Los mantras y la caridad son la opción más segura. Ningún remedio sustituye el consejo médico, legal o financiero.',
+    ],
+    faqs: [
+      { question: '¿Cuándo recomienda remedios la astrología védica?', answer: 'Cuando un planeta está debilitado, combusto, débil en Shadbala o forma parte de un dosha. El objetivo es reforzar lo favorable y reducir fricciones, no reemplazar el consejo médico o financiero.' },
+      { question: '¿Las gemas son seguras para todos?', answer: 'No. La gema debe corresponder al planeta que necesita apoyo y se usa tras revisar su dignidad, el dasha y las reglas de metal y dedo. Si el planeta es maléfico funcional, reforzarlo puede ser contraproducente.' },
+      { question: '¿Los mantras y la caridad reemplazan el análisis de la carta?', answer: 'No, lo complementan. Mantras, stotras, Rudraksha, ayuno y caridad son upayas clásicas ligadas a planetas y días; úsalas junto con el dasha y los tránsitos, no como solución aislada.' },
+    ],
+  },
 };

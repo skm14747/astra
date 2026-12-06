@@ -71,4 +71,20 @@ export const ptTools: LocalizedToolMap = {
       { question: 'Preciso da hora exata?', answer: 'Sim. Gulika, Mandi, Pranapada e o D150 dependem da hora com precisão de minutos.' },
     ],
   },
+  remedies: {
+    title: 'Remédios da astrologia védica — Gemas, mantras e Rudraksha',
+    description: 'Remédios védicos (upaya) para o seu mapa: gema, mantra, Rudraksha, caridade e jejum para cada planeta fraco, combusto ou aflito, segundo as regras clássicas do Jyotish.',
+    heading: 'Remédios védicos (upaya) para o seu mapa',
+    introHeading: 'O que são os remédios na astrologia védica?',
+    intro: [
+      'Os remédios (upaya) são práticas clássicas do Jyotish para fortalecer um planeta fraco ou suavizar uma aflição: usar uma gema no dedo e no metal certos, recitar o mantra semente (bija) do planeta, usar o Rudraksha adequado, fazer caridade no dia da semana do planeta e jejuar.',
+      'Esta página analisa o seu mapa, encontra planetas debilitados, combustos, fracos em Shadbala ou casas com poucos pontos de Ashtakavarga, e sugere um remédio para cada caso, com dia e número de repetições.',
+      'Uma gema fortalece o planeta mesmo quando ele é maléfico funcional para o seu ascendente, por isso vale revisar o mapa completo antes de usá-la. Mantras e caridade são a opção mais segura. Nenhum remédio substitui orientação médica, jurídica ou financeira.',
+    ],
+    faqs: [
+      { question: 'Quando a astrologia védica recomenda remédios?', answer: 'Quando um planeta está debilitado, combusto, fraco em Shadbala ou envolvido em um dosha. O objetivo é fortalecer o que é favorável e reduzir atritos, não substituir orientação médica ou financeira.' },
+      { question: 'As gemas são seguras para todos?', answer: 'Não. A gema deve corresponder ao planeta que precisa de apoio e é usada depois de verificar a dignidade, o dasha e as regras de metal e dedo. Se o planeta for maléfico funcional, fortalecê-lo pode piorar a situação.' },
+      { question: 'Mantras e caridade substituem a análise do mapa?', answer: 'Não, eles a complementam. Mantras, stotras, Rudraksha, jejum e caridade são upayas clássicas ligadas aos planetas e aos dias da semana; use-as junto com o dasha e os trânsitos, não como solução isolada.' },
+    ],
+  },
 };

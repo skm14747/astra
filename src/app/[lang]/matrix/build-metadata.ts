@@ -3,6 +3,8 @@ import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { localizedTool } from '@/content/localized-tools';
 import { withTrailingSlash } from '@/lib/seo/locale-alternates';
 import { localeSeo } from '@/lib/seo/page-metadata';
+import { HUB_META } from '@/content/hub-meta';
+import { toolAnchor } from '@/lib/seo/page-graph';
 import { MATRIX_SEO } from './seo';
 
 /** Locale-aware Matrix of Destiny metadata; robots/hreflang follow the localization gate. */
@@ -11,9 +13,10 @@ export async function buildMatrixMetadata(slug: string): Promise<Metadata> {
   if (!seo) return {};
   const locale = await getRequestLocale();
   const copy = localizedTool(locale, `matrix/${slug}`);
-  const title = copy?.title ?? seo.title;
-  const description = copy?.description ?? seo.description;
   const canonical = withTrailingSlash(seo.canonical);
+  const nativeLabel = locale === 'en' ? undefined : toolAnchor(locale, canonical);
+  const title = copy?.title ?? nativeLabel ?? seo.title;
+  const description = copy?.description ?? (nativeLabel ? HUB_META[locale].tools.description : seo.description);
   const url = locale === 'en' ? canonical : `/${locale}${canonical}`;
   return {
     title,

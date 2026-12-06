@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SITE_LOCALES, type SiteLocale } from '@/lib/i18n/locales';
 import { isKnownDynamicSlug } from '@/lib/seo/route-slugs';
+import { isEnglishOnlyPath } from '@/lib/seo/english-only';
 
 export const LOCALES = SITE_LOCALES;
 export const DEFAULT_LOCALE = 'en' satisfies SiteLocale;
@@ -66,6 +67,12 @@ export function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = '/en/__not-found__/';
     return NextResponse.rewrite(url);
+  }
+
+  if (isLocalePrefixed && isEnglishOnlyPath(maybeLocale, publicPath)) {
+    const url = request.nextUrl.clone();
+    url.pathname = publicPath;
+    return NextResponse.redirect(url, 308);
   }
 
   // /hi/*, /ne/*, … match the app/[lang] root segment directly.

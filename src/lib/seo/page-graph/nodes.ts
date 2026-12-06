@@ -1,4 +1,5 @@
 import { SITE_LOCALES, type SiteLocale } from '@/lib/i18n/locales';
+import { isEnglishOnlyPath } from '@/lib/seo/english-only';
 import { VEDIC_SEO, VEDIC_SEO_LOCALES } from '@/app/[lang]/vedic/seo';
 import { MATRIX_SEO } from '@/app/[lang]/matrix/seo';
 import { NUMEROLOGY_SEO } from '@/app/[lang]/tools/numerology/seo';
@@ -19,7 +20,7 @@ import { GSC_PROTECTED_URLS, toolKeyForPath, toolLocalization } from './localiza
 import type { Localization, PageNode, PageType } from './types';
 
 export function localeUrl(locale: SiteLocale, path: string): string {
-  return locale === 'en' ? path : `/${locale}${path}`;
+  return locale === 'en' || isEnglishOnlyPath(locale, path) ? path : `/${locale}${path}`;
 }
 
 function reviewed(locale: SiteLocale, key: string): boolean {

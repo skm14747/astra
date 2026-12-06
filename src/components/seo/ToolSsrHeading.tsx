@@ -1,11 +1,18 @@
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { localizedTool } from '@/content/localized-tools';
 import { VEDIC_SEO_LOCALES } from '@/app/[lang]/vedic/seo';
+import { toolAnchor } from '@/lib/seo/page-graph';
+
+/** `sade-sati` → `/vedic/sade-sati/`; `matrix/chart` → `/matrix/chart/`. */
+function toolPath(toolKey: string): string {
+  return toolKey.includes('/') ? `/${toolKey}/` : `/vedic/${toolKey}/`;
+}
 
 /**
  * Always-present document H1 for client-rendered tool pages.
  * Keeps h1_count ≥ 1 in raw HTML for crawlers that do not wait on hydration.
- * With `toolKey`, non-English requests use the localized heading/title and description.
+ * With `toolKey`, non-English requests use the localized heading/title and description,
+ * falling back to the native tool label and no subtitle rather than English copy.
  */
 export default async function ToolSsrHeading({
   title,
@@ -23,8 +30,8 @@ export default async function ToolSsrHeading({
     if (locale !== 'en') {
       const copy = localizedTool(locale, toolKey);
       const meta = VEDIC_SEO_LOCALES[locale]?.[toolKey];
-      heading = copy?.heading ?? copy?.title ?? meta?.title ?? title;
-      sub = copy?.description ?? meta?.description ?? subtitle;
+      heading = copy?.heading ?? copy?.title ?? meta?.title ?? toolAnchor(locale, toolPath(toolKey)) ?? title;
+      sub = copy?.description ?? meta?.description;
     }
   }
   return (

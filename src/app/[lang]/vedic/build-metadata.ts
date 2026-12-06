@@ -4,6 +4,8 @@ import type { SiteLocale } from '@/lib/i18n/locales';
 import { withTrailingSlash } from '@/lib/seo/locale-alternates';
 import { localeSeo } from '@/lib/seo/page-metadata';
 import { localizedTool } from '@/content/localized-tools';
+import { HUB_META } from '@/content/hub-meta';
+import { toolAnchor } from '@/lib/seo/page-graph';
 import { VEDIC_SEO, VEDIC_SEO_LOCALES } from './seo';
 
 const OG_LOCALE_MAP: Record<SiteLocale, string> = {
@@ -16,7 +18,8 @@ const OG_LOCALE_MAP: Record<SiteLocale, string> = {
  * Reads the `[lang]` root param. Do not import from Client Components —
  * pages that need SEO copy should import `VEDIC_SEO` from `./seo` instead.
  *
- * Title/description use `VEDIC_SEO_LOCALES` when present and fall back to English.
+ * Title/description use `VEDIC_SEO_LOCALES` when present, then the native tool label,
+ * and only English for `en`.
  * Robots and hreflang come from the page graph's localization gate: locale URLs
  * below `full` (and not protected by GSC clicks) are noindex and left out of
  * the hreflang cluster.
@@ -29,8 +32,10 @@ export async function buildVedicMetadata(slug: string): Promise<Metadata> {
 
   const copy = locale === 'en' ? undefined : localizedTool(locale, slug);
   const localeOverride = VEDIC_SEO_LOCALES[locale]?.[slug];
-  const title = copy?.title ?? localeOverride?.title ?? seo.title;
-  const description = copy?.description ?? localeOverride?.description ?? seo.description;
+  const nativeLabel = locale === 'en' ? undefined : toolAnchor(locale, withTrailingSlash(seo.canonical));
+  const title = copy?.title ?? localeOverride?.title ?? nativeLabel ?? seo.title;
+  const description =
+    copy?.description ?? localeOverride?.description ?? (nativeLabel ? HUB_META[locale].tools.description : seo.description);
 
   const canonical = withTrailingSlash(seo.canonical);
   const localeCanonical = locale === 'en' ? canonical : `/${locale}${canonical}`;

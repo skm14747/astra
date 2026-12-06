@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useProfile } from '@/lib/profile/context';
 import { useSettings, type FontSize, type Language } from '@/lib/settings/context';
+import { isEnglishOnlyPath } from '@/lib/seo/english-only';
 import { useT } from '@/lib/i18n';
 import ProfileModal from './ProfileModal';
 
@@ -124,6 +125,8 @@ export default function Navbar() {
     const cleanPath = pathname.replace(/^\/(hi|ne|pt|es|ja|fr|ko)/, '') || '/';
     if (lang === 'en') {
       router.push(cleanPath);
+    } else if (isEnglishOnlyPath(lang, cleanPath)) {
+      router.push(`/${lang}/`);
     } else {
       router.push(`/${lang}${cleanPath}`);
     }

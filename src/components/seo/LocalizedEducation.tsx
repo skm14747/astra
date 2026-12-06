@@ -4,8 +4,9 @@ import { LOCALIZED_TOOL_UI, localizedTool } from '@/content/localized-tools';
 
 /**
  * Tool education block plus FAQPage JSON-LD. When the request locale has native
- * copy for `toolKey`, renders that copy instead of the English `children`, so a
- * localized page never mixes an English FAQ into its HTML or structured data.
+ * copy for `toolKey`, renders that copy instead of the English `children`; other
+ * non-English requests render nothing, so a localized page never mixes English
+ * education into its HTML or structured data.
  */
 export default async function LocalizedEducation({
   toolKey,
@@ -23,6 +24,7 @@ export default async function LocalizedEducation({
   const localFaqs = copy?.faqs ?? [];
 
   if (!copy || (!copy.intro?.length && !localFaqs.length)) {
+    if (locale !== 'en') return null;
     return (
       <>
         {faqs?.length ? <FAQJsonLd faqs={faqs} /> : null}

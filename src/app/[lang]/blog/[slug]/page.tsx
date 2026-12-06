@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LocaleLink from '@/components/shared/LocaleLink';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { BLOG_POSTS, BLOG_UI, blogTranslation, getBlogPost } from '@/content/blog';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import AdSlot from '@/components/ads/AdSlot';
@@ -65,6 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const locale = await getRequestLocale();
   const ui = BLOG_UI[locale] ?? BLOG_UI.en;
   const local = localizedPost(locale, post);
+  if (locale !== 'en' && !local.translated) permanentRedirect(`/blog/${post.slug}/`);
   const ArticleContent = local.translated
     ? (await import(`@/content/blog/${locale}/${slug}`)).default
     : (await import(`@/content/blog/${slug}`)).default;
