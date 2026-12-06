@@ -2,13 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { RASHI_SLUGS, istDateKey, rashiForecast, rashifalDay } from '@/lib/vedic/rashifal';
 import { RASHIFAL_COPY } from '@/content/rashifal';
 import { isKnownDynamicSlug } from '@/lib/seo/route-slugs';
+import { getPlanetSpeed, getTropicalLongitude } from '@/lib/astronomy/engine';
+import { getAyanamsa } from '@/lib/astronomy/ayanamsa';
 
 describe('daily rashifal engine', () => {
   const day = rashifalDay('2026-12-06');
 
   it('uses real sidereal positions at Delhi sunrise', () => {
     expect(day.moonRashi).toBe(6); // Tula
-    expect(day.jupiterRashi).toBe(3); // Karka
+    expect(day.jupiterRashi).toBe(4); // Simha
     expect(day.saturnRashi).toBe(11); // Meena
     expect(day.nakshatraIndex).toBe(14); // Swati
     expect(day.varaIndex).toBe(0); // Sunday
@@ -51,6 +53,25 @@ describe('daily rashifal engine', () => {
   it('keys the day in IST', () => {
     expect(istDateKey(new Date('2026-12-06T19:00:00Z'))).toBe('2026-12-07');
     expect(istDateKey(new Date('2026-12-06T18:00:00Z'))).toBe('2026-12-06');
+  });
+});
+
+describe('geocentric planet longitudes', () => {
+  const sid = (p: string, iso: string) => {
+    const d = new Date(iso);
+    return (((getTropicalLongitude(p, d) - getAyanamsa(d, 'lahiri')) % 360) + 360) % 360;
+  };
+
+  it('matches known sidereal ingresses', () => {
+    expect(Math.floor(sid('Saturn', '2025-03-28T12:00:00Z') / 30)).toBe(10);
+    expect(Math.floor(sid('Saturn', '2025-03-30T12:00:00Z') / 30)).toBe(11);
+    expect(Math.floor(sid('Jupiter', '2025-05-13T12:00:00Z') / 30)).toBe(1);
+    expect(Math.floor(sid('Jupiter', '2025-05-15T12:00:00Z') / 30)).toBe(2);
+  });
+
+  it('detects retrograde motion', () => {
+    expect(getPlanetSpeed('Mercury', new Date('2025-03-25T00:00:00Z'))).toBeLessThan(0);
+    expect(getPlanetSpeed('Mercury', new Date('2025-05-01T00:00:00Z'))).toBeGreaterThan(0);
   });
 });
 

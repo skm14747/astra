@@ -2,7 +2,6 @@ import {
   Body,
   GeoVector,
   Ecliptic,
-  EclipticLongitude,
   SearchRiseSet,
   MakeTime,
   Observer as AstroObserver,
@@ -29,9 +28,7 @@ export function makeObserver(obs: Observer): AstroObserver {
 export function getTropicalLongitude(planet: string, date: Date): number {
   if (planet === 'Sun') return getTropicalSunLongitude(date);
   if (planet === 'Moon') return getTropicalMoonLongitude(date);
-  const body = PLANET_BODY_MAP[planet];
-  if (!body) throw new Error(`Unknown planet: ${planet}`);
-  return EclipticLongitude(body, date);
+  return getPlanetEcliptic(planet, date).lon;
 }
 
 export function getTropicalMoonLongitude(date: Date): number {
