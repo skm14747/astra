@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useMemo, useEffect, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
 import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { AyanamsaSystem, ChartStyle } from '@/lib/vedic/types';
@@ -48,7 +48,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   const [ayanamsaSystem, setAyanamsaSystem] = useLocalStorage<AyanamsaSystem>('astra-ayanamsa', 'lahiri');
   const [chartStyle, setChartStyle] = useLocalStorage<ChartStyle | 'both'>('astra-chart-style', 'both');
   const [fontSize, setFontSize] = useLocalStorage<FontSize>('astra-font-size', 'default');
-  const [theme, setTheme] = useLocalStorage<ThemeMode>('astra-theme', 'dark');
+  const [theme, setTheme] = useLocalStorage<ThemeMode>('astra-theme', 'light');
+  const themeApplied = useRef(false);
 
   // Authoritative language: Route prefix has highest priority for crawler & SSR determinism
   const [language, setLanguageState] = useState<Language>(routeLocale || 'en');
@@ -82,6 +83,12 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [fontSize]);
 
   useEffect(() => {
+    // The inline head script already applied the stored theme before paint; the first
+    // run here still holds the default and would flash dark users to light.
+    if (!themeApplied.current) {
+      themeApplied.current = true;
+      return;
+    }
     document.documentElement.setAttribute('data-theme', theme);
     if (theme === 'light') {
       document.documentElement.classList.remove('dark');

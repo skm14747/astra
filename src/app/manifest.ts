@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       'Free Vedic astrology calculator with Kundli, Dasha timelines, Yogas, compatibility matching, and 294 Jyotish algorithms across 46 calculators.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0a1a',
+    background_color: '#f5f3ef',
     theme_color: '#7c5cfc',
     icons: [
       { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

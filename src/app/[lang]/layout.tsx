@@ -102,8 +102,13 @@ export function generateStaticParams() {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={await getRequestLocale()} className="dark">
+    <html lang={await getRequestLocale()} className="light" data-theme="light" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(JSON.parse(localStorage.getItem('astra-theme'))==='dark'){var e=document.documentElement;e.className='dark';e.setAttribute('data-theme','dark')}}catch(_){}`,
+          }}
+        />
         <meta name="google-adsense-account" content="ca-pub-4058029196087745" />
         {/* Google Tag Manager */}
         <Script id="gtm-init" strategy="afterInteractive">
