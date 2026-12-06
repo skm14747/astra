@@ -8,8 +8,6 @@ import { calculateFullCompatibility } from '@/lib/vedic/matching';
 import type { CompatibilityResult, Lang } from '@/lib/vedic/types';
 import { getKootaName, getKootaArea, getCompatibilityDescription, getVerdict } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 export default function CompatibilityPage() {
@@ -41,7 +39,6 @@ export default function CompatibilityPage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
         <EmptyState icon="💫" title={t('compat.title')} description={t('empty.compat')} titleAs="h2" />
         <SeoIntro headingKey="seo.compatibility.heading" textKey="seo.compatibility.text" />
-        {VEDIC_SEO.compatibility.faqs && <ToolFaqs faqs={VEDIC_SEO.compatibility.faqs} />}
       </div>
     );
   }
@@ -122,7 +119,6 @@ export default function CompatibilityPage() {
         </>
       )}
       <SeoIntro headingKey="seo.compatibility.heading" textKey="seo.compatibility.text" />
-      {VEDIC_SEO.compatibility.faqs && <ToolFaqs faqs={VEDIC_SEO.compatibility.faqs} />}
     </div>
   );
 }

@@ -47,9 +47,9 @@ export default function SeoIntro({
           </p>
         ))}
         <p className="text-xs text-zinc-500">
-          How we calculate:{' '}
+          {t('common.howWeCalculate')}{' '}
           <LocaleLink href="/methodology" className="text-violet-400/80 hover:text-violet-300 underline-offset-2 hover:underline">
-            Methodology
+            {t('footer.methodology')}
           </LocaleLink>
         </p>
       </div>

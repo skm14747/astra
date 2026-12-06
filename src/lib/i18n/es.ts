@@ -36,6 +36,8 @@ export const es: Record<TranslationKey, string> = {
   'common.today': 'Hoy',
   'common.years': 'años',
   'common.balance': 'Saldo Restante',
+  'common.faq': 'Preguntas frecuentes',
+  'common.howWeCalculate': 'Cómo calculamos:',
 
   // ─── Aplicación (App) ───
   'app.name': 'Astra',

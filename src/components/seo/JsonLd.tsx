@@ -101,8 +101,10 @@ async function BreadcrumbJsonLdInner({
   items: { name: string; href: string }[];
 }) {
   const { getRequestLocale } = await import('@/lib/i18n/request-locale');
+  const { serverT } = await import('@/lib/i18n/server');
   const locale = await getRequestLocale();
   const prefix = locale === 'en' ? '' : `/${locale}`;
+  const home = serverT(locale)('breadcrumb.home');
 
   return (
     <JsonLd
@@ -112,7 +114,7 @@ async function BreadcrumbJsonLdInner({
         itemListElement: items.map((item, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          name: item.name,
+          name: item.href === '/' && item.name === 'Home' ? home : item.name,
           item: `${BASE_URL}${prefix}${withTrailingSlash(item.href)}`,
         })),
       }}

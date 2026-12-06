@@ -1,3 +1,8 @@
+import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { serverT } from '@/lib/i18n/server';
+import { LOCALIZED_TOOL_UI } from '@/content/localized-tools';
+import { urlFor } from '@/lib/seo/page-graph';
+
 export type ToolSsrEducationSeo = {
   seoIntro: { heading: string; text: string };
   faqs?: { question: string; answer: string }[];
@@ -7,13 +12,16 @@ export type ToolSsrEducationSeo = {
  * Always-on SSR education for tool layouts (Vedic / Matrix).
  * Ensures AdSense/crawler HTML has definitional copy + FAQs without waiting on client trees.
  */
-export default function VedicSsrEducation({
+export default async function VedicSsrEducation({
   seo,
   honestyNote = 'vedic',
 }: {
   seo: ToolSsrEducationSeo;
   honestyNote?: 'vedic' | 'matrix';
 }) {
+  const locale = await getRequestLocale();
+  const t = serverT(locale);
+  const ui = LOCALIZED_TOOL_UI[locale];
   const paragraphs = seo.seoIntro.text
     .split(/\n\n+/)
     .map((p) => p.trim())
@@ -41,7 +49,7 @@ export default function VedicSsrEducation({
         {seo.faqs && seo.faqs.length > 0 ? (
           <div>
             <h2 className="font-display text-lg font-semibold text-zinc-300 mb-4">
-              Frequently asked questions
+              {ui.faqHeading}
             </h2>
             <dl className="max-w-3xl space-y-5">
               {seo.faqs.map((faq) => (
@@ -54,28 +62,15 @@ export default function VedicSsrEducation({
           </div>
         ) : null}
 
-
         <p className="text-xs text-zinc-600 max-w-3xl leading-relaxed">
-          {honestyNote === 'vedic' ? (
-            <>
-              Planetary positions use astronomy-engine (VSOP87 / modern lunar models) with Lahiri Ayanamsa by
-              default — not Swiss Ephemeris and not NASA JPL DE binary files. Calculations run in your browser.
-            </>
-          ) : (
-            <>
-              Matrix of Destiny math runs entirely in your browser from your birth date — no account required and
-              no birth data is uploaded.
-            </>
-          )}{' '}
-          See{' '}
-          <a href="/methodology/" className="text-violet-400 hover:underline">
-            Methodology
-          </a>{' '}
-          and{' '}
-          <a href="/disclaimer/" className="text-violet-400 hover:underline">
-            Disclaimer
+          {honestyNote === 'vedic' ? ui.vedicNote : ui.matrixNote}{' '}
+          <a href={urlFor(locale, '/methodology/')} className="text-violet-400 hover:underline">
+            {t('footer.methodology')}
           </a>
-          .
+          {' · '}
+          <a href={urlFor(locale, '/disclaimer/')} className="text-violet-400 hover:underline">
+            {t('footer.disclaimer')}
+          </a>
         </p>
       </div>
     </section>

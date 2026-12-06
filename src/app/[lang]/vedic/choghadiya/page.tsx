@@ -6,8 +6,6 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { calculateChoghadiya, type ChoghadiyaPeriod } from '@/lib/vedic/muhurta';
 import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 const DEFAULT_LOCATION = { latitude: 28.6139, longitude: 77.209, label: 'New Delhi' };
@@ -113,7 +111,6 @@ export default function ChoghadiyaPage() {
     return { choghadiya, sunrise: panchang.sunrise, sunset: panchang.sunset, vara: panchang.vara };
   }, [now, observer, ayanamsaSystem]);
 
-  const seo = VEDIC_SEO.choghadiya;
 
   const isCurrentPeriod = (period: ChoghadiyaPeriod): boolean => {
     if (!now) return false;
@@ -128,7 +125,6 @@ export default function ChoghadiyaPage() {
         <p className="text-zinc-400">{t('choghadiya.subtitle')}</p>
       </div>
       <SeoIntro headingKey="seo.choghadiya.heading" textKey="seo.choghadiya.text" />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 
@@ -174,7 +170,6 @@ export default function ChoghadiyaPage() {
       </div>
 
       <SeoIntro headingKey="seo.choghadiya.heading" textKey="seo.choghadiya.text" />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 }

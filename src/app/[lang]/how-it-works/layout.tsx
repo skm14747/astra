@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { localeSeo } from '@/lib/seo/page-metadata';
+import { hubMetadata } from '@/content/hub-meta';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
-  return {
-    title: 'How It Works — Calculation Methodology',
-    description:
-      'Learn how Astra Destiny calculates Vedic astrology charts using astronomy-engine (VSOP87), Lahiri Ayanamsa, BPHS rules, and client-side astronomy. 294 algorithms explained.',
-    ...localeSeo('/how-it-works/', locale),
-  };
+  return { ...hubMetadata('howItWorks', locale), ...localeSeo('/how-it-works/', locale) };
 }
 
 export default function HowItWorksLayout({ children }: { children: React.ReactNode }) {

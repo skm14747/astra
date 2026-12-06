@@ -3,8 +3,6 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { analyzeHealth } from '@/lib/vedic/health';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 export default function HealthPage() {
@@ -15,7 +13,6 @@ export default function HealthPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🏥" title={t('health.title')} description={t('empty.health')}  titleAs="h2" />
       <SeoIntro headingKey="seo.health.heading" textKey="seo.health.text" />
-      {VEDIC_SEO.health.faqs && <ToolFaqs faqs={VEDIC_SEO.health.faqs} />}
     </div>
   );
 
@@ -65,7 +62,6 @@ export default function HealthPage() {
       )}
 
       <SeoIntro headingKey="seo.health.heading" textKey="seo.health.text" />
-      {VEDIC_SEO.health.faqs && <ToolFaqs faqs={VEDIC_SEO.health.faqs} />}
     </div>
   );
 }

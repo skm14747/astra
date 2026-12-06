@@ -1,3 +1,5 @@
+import LocaleLink from '@/components/shared/LocaleLink';
+
 /**
  * Server-rendered education + privacy/methodology proof for free kundli SERPs.
  * Crawlers that skip JS still get a definitional answer and honest stack facts.
@@ -19,7 +21,7 @@ export default function KundliSsrContent() {
             using <strong className="text-zinc-400">astronomy-engine (VSOP87 / modern lunar models)</strong> and{' '}
             <strong className="text-zinc-400">Lahiri Ayanamsa</strong> by default. Chart math runs in your browser —
             birth data is not uploaded. Full pipeline:{' '}
-            <a href="/methodology/" className="text-violet-400 hover:underline">Methodology</a>.
+            <LocaleLink href="/methodology/" className="text-violet-400 hover:underline">Methodology</LocaleLink>.
           </p>
         </div>
 
@@ -78,7 +80,7 @@ export default function KundliSsrContent() {
 
         <p className="text-xs text-zinc-600 max-w-3xl leading-relaxed">
           Astra does not use Swiss Ephemeris and does not load NASA JPL DE440 binary files. Educational use only —
-          see <a href="/disclaimer/" className="text-violet-400 hover:underline">Disclaimer</a>.
+          see <LocaleLink href="/disclaimer/" className="text-violet-400 hover:underline">Disclaimer</LocaleLink>.
         </p>
       </div>
     </section>

@@ -8,7 +8,6 @@ import { RASHI_NAMES } from '@/lib/vedic/constants';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName, getRashiNameByKey, getAkLesson } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import { VEDIC_SEO } from '../seo';
 import { getAtmakarakaInterpretation, getKarakamshaInterpretation } from '@/lib/vedic/interpretations/jaimini';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';

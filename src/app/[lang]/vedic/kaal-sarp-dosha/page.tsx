@@ -5,7 +5,6 @@ import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { detectKaalSarpDosha } from '@/lib/vedic/doshas';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
 import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
@@ -48,7 +47,6 @@ export default function KaalSarpDoshaPage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
         <EmptyState icon="🐍" title={t('kaalSarp.title')} description={t('kaalSarp.subtitle')}  titleAs="h2" />
         <SeoIntro headingKey={'seo.yogas.heading'} textKey={'seo.yogas.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
-        {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
       </div>
     );
   }
@@ -188,7 +186,6 @@ export default function KaalSarpDoshaPage() {
       )}
 
       <SeoIntro headingKey={'seo.yogas.heading'} textKey={'seo.yogas.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 }

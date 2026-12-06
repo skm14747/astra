@@ -1,3 +1,5 @@
+import LocaleLink from '@/components/shared/LocaleLink';
+
 /**
  * SSR comparison block for /tools — privacy differentiator for GEO/citability.
  */
@@ -39,7 +41,7 @@ export default function ToolsCompareSsrContent() {
               <tr>
                 <td className="px-4 py-2 text-zinc-300">Stack transparency</td>
                 <td className="px-4 py-2">
-                  <a href="/methodology/" className="text-violet-400 hover:underline">Documented methodology</a>
+                  <LocaleLink href="/methodology/" className="text-violet-400 hover:underline">Documented methodology</LocaleLink>
                 </td>
                 <td className="px-4 py-2">Often unspecified</td>
               </tr>

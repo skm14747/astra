@@ -6,8 +6,6 @@ import ExportButton from '@/components/shared/ExportButton';
 import SouthIndianChart from '@/components/vedic/SouthIndianChart';
 import { getAllVargas } from '@/lib/vedic/vargas';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 const IMPORTANT_VARGAS = ['d1', 'd9', 'd10'];
@@ -27,7 +25,6 @@ export default function DivisionalPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="☉" title={t('divisional.title')} description={t('empty.divisional')}  titleAs="h2" />
       <SeoIntro headingKey="seo.divisional.heading" textKey="seo.divisional.text" />
-      {VEDIC_SEO.divisional.faqs && <ToolFaqs faqs={VEDIC_SEO.divisional.faqs} />}
     </div>
   );
 
@@ -91,7 +88,6 @@ export default function DivisionalPage() {
       )}
 
       <SeoIntro headingKey="seo.divisional.heading" textKey="seo.divisional.text" />
-      {VEDIC_SEO.divisional.faqs && <ToolFaqs faqs={VEDIC_SEO.divisional.faqs} />}
     </div>
   );
 }

@@ -11,8 +11,6 @@ import { PLANET_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getRashiName } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 const PHASE_COLORS = {
@@ -43,13 +41,11 @@ export default function SadeSatiPage() {
     return { sadeSati, kantaka, ashtama, dhaiya, moonRashi, saturnRashi };
   }, [chart, activeProfile, ayanamsaSystem, clientNow]);
 
-  const seo = VEDIC_SEO['sade-sati'];
 
   if (!data) return (
     <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
       <EmptyState icon="🪐" title={t('sadeSati.title')} description={t('empty.sadeSati')}  titleAs="h2" />
       <SeoIntro headingKey="seo.sadeSati.heading" textKey="seo.sadeSati.text" />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 
@@ -144,7 +140,6 @@ export default function SadeSatiPage() {
       )}
 
       <SeoIntro headingKey="seo.sadeSati.heading" textKey="seo.sadeSati.text" />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 }

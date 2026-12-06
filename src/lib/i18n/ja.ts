@@ -36,6 +36,8 @@ export const ja: Record<TranslationKey, string> = {
   'common.today': '今日',
   'common.years': '年',
   'common.balance': '残存期間',
+  'common.faq': 'よくある質問',
+  'common.howWeCalculate': '計算方法:',
 
   // ─── アプリ (App) ───
   'app.name': 'Astra',

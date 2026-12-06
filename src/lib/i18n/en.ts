@@ -34,6 +34,8 @@ export const en = {
   'common.today': 'Today',
   'common.years': 'years',
   'common.balance': 'Balance',
+  'common.faq': 'Frequently asked questions',
+  'common.howWeCalculate': 'How we calculate:',
 
   // ─── App ───
   'app.name': 'Astra',

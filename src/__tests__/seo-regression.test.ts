@@ -167,7 +167,8 @@ describe('Root layout structured data', () => {
   });
 
   it('has skip-to-content link', () => {
-    expect(rootLayout).toContain('Skip to main content');
+    expect(rootLayout).toContain('href="#main-content"');
+    expect(rootLayout).toContain("('app.skip')");
   });
 
   it('has ConsentBanner', () => {
@@ -372,7 +373,9 @@ describe('Valuable content bar (AdSense prose)', () => {
       const src = fs.readFileSync(path.join(VEDIC_DIR, slug, 'page.tsx'), 'utf8');
       const count = (src.match(/<SeoIntro/g) || []).length;
       expect(count).toBeGreaterThanOrEqual(2);
-      expect(src).toContain('ToolFaqs');
+      const layout = fs.readFileSync(path.join(VEDIC_DIR, slug, 'layout.tsx'), 'utf8');
+      expect(layout).toMatch(/<LocalizedEducation[^>]*faqs=/);
+      expect(src).not.toContain('ToolFaqs');
     });
   }
 

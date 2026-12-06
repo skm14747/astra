@@ -36,6 +36,8 @@ export const hi: Record<TranslationKey, string> = {
   'common.today': 'आज',
   'common.years': 'वर्ष',
   'common.balance': 'शेष भुक्त',
+  'common.faq': 'अक्सर पूछे जाने वाले प्रश्न',
+  'common.howWeCalculate': 'गणना कैसे होती है:',
 
   // ─── ऐप परिचय (App) ───
   'app.name': 'एस्ट्रा',

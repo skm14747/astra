@@ -3,30 +3,22 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { localeSeo } from '@/lib/seo/page-metadata';
 import ToolsCompareSsrContent from '@/components/seo/ToolsCompareSsrContent';
+import { hubMetadata } from '@/content/hub-meta';
+import { serverT } from '@/lib/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
-  return {
-    title: 'Free Vedic Astrology Calculators & Tools',
-    description:
-      'Browse all 46 Astra Destiny astrology calculators powered by 294 Jyotish algorithms — Kundli, Dasha, Kundli Milan, Panchang, Nakshatra, Dosha checks, and more.',
-    ...localeSeo('/tools/', locale),
-    openGraph: {
-      title: 'Free Vedic Astrology Calculators & Tools | Astra Destiny',
-      description:
-        'Browse 46 free Vedic astrology calculators with 294 Jyotish algorithms — Kundli, Dasha, Kundli Milan, Panchang, Nakshatra, and more.',
-      url: locale === 'en' ? '/tools/' : `/${locale}/tools/`,
-      type: 'website',
-    },
-  };
+  return { ...hubMetadata('tools', locale), ...localeSeo('/tools/', locale) };
 }
 
-export default function ToolsLayout({ children }: { children: React.ReactNode }) {
+export default async function ToolsLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
+  const t = serverT(locale);
   return (
     <>
-      <BreadcrumbJsonLd items={[{ name: 'Home', href: '/' }, { name: 'Tools', href: '/tools' }]} />
+      <BreadcrumbJsonLd items={[{ name: t('breadcrumb.home'), href: '/' }, { name: t('tab.tools'), href: '/tools/' }]} />
       {children}
-      <ToolsCompareSsrContent />
+      {locale === 'en' && <ToolsCompareSsrContent />}
     </>
   );
 }

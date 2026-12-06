@@ -7,7 +7,6 @@ import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import type { Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiNameByKey, getArudhaLabel } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
 

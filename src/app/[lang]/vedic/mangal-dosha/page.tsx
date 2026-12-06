@@ -4,9 +4,6 @@ import { useMemo } from 'react';
 import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import { detectMangalDosha } from '@/lib/vedic/doshas';
-import SeoIntro from '@/components/seo/SeoIntro';
-import ToolFaqs from '@/components/seo/ToolFaqs';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 
 const MANGLIK_HOUSES = [1, 2, 4, 7, 8, 12];
@@ -18,8 +15,6 @@ const HOUSE_EFFECTS: Record<number, string> = {
   8: 'Mars in the 8th house affects longevity of the spouse and can bring sudden crises, accidents, or health issues related to marriage.',
   12: 'Mars in the 12th house causes financial losses through the spouse, dissatisfaction in physical intimacy, and possible separation or living apart.',
 };
-
-const seo = VEDIC_SEO['mangal-dosha'];
 
 export default function MangalDoshaPage() {
   const { chart } = useProfileChart();
@@ -36,8 +31,6 @@ export default function MangalDoshaPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 sm:px-6 pt-8">
         <EmptyState icon="♂" title={t('mangalDosha.title')} description={t('mangalDosha.subtitle')}  titleAs="h2" />
-        <SeoIntro headingKey={'seo.yogas.heading'} textKey={'seo.yogas.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
-        {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
       </div>
     );
   }
@@ -140,8 +133,6 @@ export default function MangalDoshaPage() {
         </section>
       )}
 
-      <SeoIntro headingKey={'seo.yogas.heading'} textKey={'seo.yogas.text'} fallbackHeading={seo.seoIntro.heading} fallbackText={seo.seoIntro.text} />
-      {seo.faqs && <ToolFaqs faqs={seo.faqs} />}
     </div>
   );
 }

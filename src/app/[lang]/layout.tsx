@@ -13,6 +13,7 @@ import { ConsentBanner } from "@/components/shared/ConsentBanner";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
 import { SITE_LOCALES } from "@/lib/i18n/locales";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
+import { serverT } from "@/lib/i18n/server";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -101,8 +102,9 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = await getRequestLocale();
   return (
-    <html lang={await getRequestLocale()} className="light" data-theme="light" suppressHydrationWarning>
+    <html lang={locale} className="light" data-theme="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -128,7 +130,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <OrganizationJsonLd />
         <WebAppJsonLd />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[300] focus:px-4 focus:py-2 focus:bg-violet-600 focus:text-white focus:rounded focus:text-sm">
-          Skip to main content
+          {serverT(locale)('app.skip')}
         </a>
         <LazyCosmicBackground />
         <ProfileProvider>

@@ -4,7 +4,6 @@ import { useMemo, useState, useRef, useEffect, useCallback } from 'react';
 import { useProfileChart } from '@/hooks/useProfileChart';
 import EmptyState from '@/components/shared/EmptyState';
 import SeoIntro from '@/components/seo/SeoIntro';
-import { VEDIC_SEO } from '../seo';
 import { generateFullReport, type FullReport } from '@/lib/vedic/report';
 import { RASHI_NAMES } from '@/lib/vedic/constants';
 import type { Planet, GrahaPlanet, Lang } from '@/lib/vedic/types';

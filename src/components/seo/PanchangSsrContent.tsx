@@ -1,3 +1,4 @@
+import LocaleLink from '@/components/shared/LocaleLink';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { calculatePanchang } from '@/lib/vedic/panchang';
@@ -192,9 +193,9 @@ export default function PanchangSsrContent() {
             </li>
             <li>
               <strong className="text-zinc-400">Use Choghadiya for quick timing</strong> — the{' '}
-              <a href="/vedic/choghadiya/" className="text-violet-400 hover:text-violet-300 underline">
+              <LocaleLink href="/vedic/choghadiya/" className="text-violet-400 hover:text-violet-300 underline">
                 Choghadiya calculator
-              </a>{' '}
+              </LocaleLink>{' '}
               divides day and night into auspicious/inauspicious windows of
               approximately 1.5 hours each.
             </li>
@@ -202,9 +203,9 @@ export default function PanchangSsrContent() {
               <strong className="text-zinc-400">Cross-reference with Muhurta</strong> — for
               important life events (marriage, griha pravesh, naming ceremony),
               use the{' '}
-              <a href="/vedic/muhurta/" className="text-violet-400 hover:text-violet-300 underline">
+              <LocaleLink href="/vedic/muhurta/" className="text-violet-400 hover:text-violet-300 underline">
                 Shubh Muhurat Finder
-              </a>{' '}
+              </LocaleLink>{' '}
               which analyzes all Panchang elements together.
             </li>
           </ol>

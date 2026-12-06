@@ -9,7 +9,6 @@ import { RASHI_NAMES, RASHI_LORDS } from '@/lib/vedic/constants';
 import type { RashiIndex, Lang } from '@/lib/vedic/types';
 import { getPlanetName, getRashiName, getRashiNameByKey } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
-import { VEDIC_SEO } from '../seo';
 import { useT } from '@/lib/i18n';
 import { useSettings } from '@/lib/settings/context';
 

@@ -1,3 +1,5 @@
+import LocaleLink from '@/components/shared/LocaleLink';
+
 /**
  * Server-rendered educational content for Kundli Milan / compatibility.
  * Ensures crawlers see hybrid tool+education HTML (gun-milan SERP intent).
@@ -95,8 +97,8 @@ export default function CompatibilitySsrContent() {
         <p className="text-xs text-zinc-600 max-w-3xl leading-relaxed">
           Planetary positions use astronomy-engine (VSOP87 / modern lunar models) with Lahiri Ayanamsa
           by default. Matching is educational; it is not medical, legal, or relationship advice.
-          See <a href="/methodology/" className="text-violet-400 hover:underline">Methodology</a> and{' '}
-          <a href="/disclaimer/" className="text-violet-400 hover:underline">Disclaimer</a>.
+          See <LocaleLink href="/methodology/" className="text-violet-400 hover:underline">Methodology</LocaleLink> and{' '}
+          <LocaleLink href="/disclaimer/" className="text-violet-400 hover:underline">Disclaimer</LocaleLink>.
         </p>
       </div>
     </section>
