@@ -12,6 +12,10 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
+const MONTH_NAMES_HI = [
+  'जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+  'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
+];
 
 function parseMonth(slug: string): { year: number; month: number } | null {
   const m = slug.match(/^(\d{4})-(\d{2})$/);
@@ -43,8 +47,9 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
   const parsed = parseMonth(slug);
   if (!parsed) return { title: 'Monthly Panchang' };
   const name = MONTH_NAMES[parsed.month];
-  const title = `Panchang ${name} ${parsed.year} — Monthly Hindu Calendar & Tithi List`;
-  const description = `Complete Hindu Panchang for ${name} ${parsed.year}. Daily Tithi, Nakshatra, Yoga, Karana for every day of the month. New Delhi timings.`;
+  const nameHi = MONTH_NAMES_HI[parsed.month];
+  const title = `${name} ${parsed.year} Panchang (${nameHi} पंचांग) — Daily Tithi Calendar`;
+  const description = `${nameHi} ${parsed.year} का पंचांग: Hindu calendar for ${name} ${parsed.year} with the Tithi, Nakshatra, Yoga, Karana and Shukla/Krishna Paksha for every day. New Delhi timings.`;
   const locale = await getRequestLocale();
   return {
     title,

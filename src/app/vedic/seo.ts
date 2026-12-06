@@ -225,9 +225,9 @@ export const VEDIC_SEO: Record<string, VedicPageSeo> = {
     ],
   },
   panchang: {
-    title: 'Panchang Today (पंचांग) — Tithi & Nakshatra',
+    title: "Today's Panchang (आज का पंचांग) — Tithi, Rahu Kaal",
     description:
-      "Today's Panchang: Tithi, Nakshatra, Yoga, Karana, Vara, Rahu Kalam & Muhurta. Daily Hindu calendar for any location.",
+      "Today's Panchang: Tithi, Nakshatra, Yoga, Karana, Rahu Kaal, Choghadiya and Abhijit Muhurat. Free daily Hindu calendar for any city.",
     canonical: '/vedic/panchang',
     keywords: ['panchang today', 'today panchang', 'today tithi', 'tithi today', 'daily panchang', 'hindu calendar', 'hindu panchang', 'rahu kalam today', 'aaj ka panchang'],
     seoIntro: {

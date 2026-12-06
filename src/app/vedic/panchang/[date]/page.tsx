@@ -13,6 +13,10 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
+const MONTH_NAMES_HI = [
+  'जनवरी', 'फरवरी', 'मार्च', 'अप्रैल', 'मई', 'जून',
+  'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर',
+];
 const DAY_NAMES_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 function parseDate(slug: string): Date | null {
@@ -65,8 +69,22 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
   const panchang = calculatePanchang(d, DEFAULT_OBSERVER, 'lahiri');
   const locale = await getRequestLocale();
 
-  const title = `Panchang ${month} ${day}, ${year} (${dayName}) — ${panchang.tithi.name}, ${panchang.nakshatra.name}`;
-  const description = `Hindu Panchang for ${dayName}, ${month} ${day}, ${year}: Tithi ${panchang.tithi.name} (${panchang.paksha}), Nakshatra ${panchang.nakshatra.name}, Yoga ${panchang.yoga.name}, Karana ${panchang.karana.name}. Sunrise, sunset, Rahu Kaal times for New Delhi.`;
+  let timings = 'Sunrise, sunset and Rahu Kaal for New Delhi (IST).';
+  if (panchang.sunrise && panchang.sunset) {
+    const prevSunset = new Date(panchang.sunrise.getTime() - 12 * 3600000);
+    const muhurtas = getAllMuhurtas(panchang.sunrise, panchang.sunset, prevSunset, panchang.vara.index);
+    const rahu = muhurtas.find((m) => m.name === 'Rahu Kalam');
+    const abhijit = muhurtas.find((m) => m.name === 'Abhijit Muhurta');
+    const parts = [
+      rahu && `Rahu Kaal ${formatIst(rahu.start)}–${formatIst(rahu.end)}`,
+      `sunrise ${formatIst(panchang.sunrise)}`,
+      abhijit && `Abhijit ${formatIst(abhijit.start)}–${formatIst(abhijit.end)}`,
+    ].filter(Boolean);
+    timings = `${parts.join(', ')} (Delhi IST).`;
+  }
+
+  const title = `${day} ${month} ${year} Panchang (पंचांग) — Tithi, Rahu Kaal, Muhurat`;
+  const description = `${day} ${MONTH_NAMES_HI[d.getUTCMonth()]} ${year} का पंचांग, ${dayName}: ${panchang.tithi.name} tithi, ${panchang.nakshatra.name} nakshatra. ${timings}`;
 
   return {
     title,
