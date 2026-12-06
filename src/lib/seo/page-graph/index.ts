@@ -5,6 +5,8 @@ import { CURATED_LINKS } from './links';
 import { ANCHOR_VARIANTS, toolAnchor } from './anchors';
 import { NODE_BY_ID, PAGE_NODES, localeUrl, nodeFor, shortTitle } from './nodes';
 import type { LinkEdge, LinkPlacement, PageNode } from './types';
+import { RASHIFAL_YEAR } from '@/lib/vedic/rashi-slugs';
+import { VIVAH_YEAR } from '@/lib/vedic/vivah-year';
 
 export type { ClusterId, LinkEdge, Localization, PageNode, PageType } from './types';
 export { CLUSTERS, CLUSTER_BY_ID, clusterForPath } from './clusters';
@@ -231,6 +233,19 @@ const PROGRAMMATIC_TOOL_LINKS: Record<string, string[]> = {
   '/nakshatras/': ['/vedic/nakshatra/', '/vedic/compatibility/', '/vedic/kundli/'],
 };
 
+const yearHub = `/rashifal/${RASHIFAL_YEAR}/`;
+const vivahPage = `/vivah-muhurat/${VIVAH_YEAR}/`;
+
+function rashifalKindOf(path: string): 'daily' | 'yearly' | null {
+  if (path.startsWith(yearHub) && path !== yearHub) return 'yearly';
+  if (/^\/rashifal\/[a-z]+\/$/.test(path)) return 'daily';
+  return null;
+}
+
+function rashifalPaths(locale: SiteLocale, kind: 'daily' | 'yearly'): string[] {
+  return PAGE_NODES.filter((n) => n.locale === locale && n.type === 'programmatic' && rashifalKindOf(n.path) === kind).map((n) => n.path);
+}
+
 function buildEdges(): LinkEdge[] {
   const edges: LinkEdge[] = [];
   for (const node of PAGE_NODES) {
@@ -262,14 +277,26 @@ function buildEdges(): LinkEdge[] {
       const posts = PAGE_NODES.filter((n) => n.locale === locale && n.path.startsWith('/blog/') && n.type === 'article').map((n) => n.path);
       for (const l of toLinks(locale, posts, path, Infinity)) edges.push(edge(node, l, 'hub'));
     }
-    if (path === '/rashifal/') {
-      const signs = PAGE_NODES.filter((n) => n.locale === locale && n.path.startsWith('/rashifal/') && n.path !== path).map((n) => n.path);
-      for (const l of toLinks(locale, [...signs, '/vedic/kundli/'], path, Infinity)) edges.push(edge(node, l, 'hub'));
+    if (path === '/rashifal/' || path === '/horoscope/today/') {
+      for (const l of toLinks(locale, [...rashifalPaths(locale, 'daily'), yearHub, '/vedic/kundli/'], path, Infinity)) edges.push(edge(node, l, 'hub'));
     }
-    if (node.type === 'programmatic' && path.startsWith('/rashifal/')) {
-      for (const l of toLinks(locale, ['/rashifal/', '/vedic/kundli/', '/vedic/sade-sati/'], path, 3)) edges.push(edge(node, l, 'body'));
-      const signs = PAGE_NODES.filter((n) => n.locale === locale && n.type === 'programmatic' && n.path.startsWith('/rashifal/')).map((n) => n.path);
-      for (const l of toLinks(locale, signs, path, Infinity)) edges.push(edge(node, l, 'nav'));
+    if (path === yearHub) {
+      for (const l of toLinks(locale, [...rashifalPaths(locale, 'yearly'), '/rashifal/', '/vedic/sade-sati/', vivahPage], path, Infinity)) edges.push(edge(node, l, 'hub'));
+    }
+    if (path === '/vedic/muhurta/') {
+      for (const l of toLinks(locale, [vivahPage], path, 1)) edges.push(edge(node, l, 'body'));
+    }
+    const rashifalKind = node.type === 'programmatic' ? rashifalKindOf(path) : null;
+    if (path === vivahPage) {
+      for (const l of toLinks(locale, ['/vedic/muhurta/', '/vedic/compatibility/', '/vedic/mangal-dosha/', '/vedic/panchang/'], path, 4)) edges.push(edge(node, l, 'body'));
+    } else if (rashifalKind === 'daily') {
+      const slug = path.split('/')[2];
+      for (const l of toLinks(locale, ['/rashifal/', `${yearHub}${slug}/`, '/vedic/kundli/', '/vedic/sade-sati/'], path, 4)) edges.push(edge(node, l, 'body'));
+      for (const l of toLinks(locale, rashifalPaths(locale, 'daily'), path, Infinity)) edges.push(edge(node, l, 'nav'));
+    } else if (rashifalKind === 'yearly') {
+      const slug = path.split('/')[3];
+      for (const l of toLinks(locale, [yearHub, `/rashifal/${slug}/`, '/vedic/sade-sati/', '/vedic/kundli/'], path, 4)) edges.push(edge(node, l, 'body'));
+      for (const l of toLinks(locale, rashifalPaths(locale, 'yearly'), path, Infinity)) edges.push(edge(node, l, 'nav'));
     } else if (node.type === 'programmatic') {
       const hub = path.startsWith('/astrology/') ? '/astrology/' : '/nakshatras/';
       for (const l of toLinks(locale, [hub, ...PROGRAMMATIC_TOOL_LINKS[hub]], path, 4)) edges.push(edge(node, l, 'body'));

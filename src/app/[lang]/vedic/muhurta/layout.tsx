@@ -8,6 +8,7 @@ import ClusterLinks from '@/components/seo/ClusterLinks';
 import LocalizedEducation from '@/components/seo/LocalizedEducation';
 import ToolSsrHeading from '@/components/seo/ToolSsrHeading';
 import VedicSsrEducation from '@/components/seo/VedicSsrEducation';
+import VivahMuhuratCallout from '@/components/seo/VivahMuhuratCallout';
 
 export async function generateMetadata(): Promise<Metadata> { return buildVedicMetadata('muhurta'); }
 
@@ -24,6 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         subtitle={seo.description}
       />
       <PageAdWrapper>{children}</PageAdWrapper>
+      <VivahMuhuratCallout />
       <LocalizedEducation toolKey="muhurta" faqs={seo.faqs}>
         <VedicSsrEducation seo={seo} />
       </LocalizedEducation>

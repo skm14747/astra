@@ -5,6 +5,8 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { RashifalFaq, RashifalHubToday, RashifalMethod } from '@/components/rashifal/Rashifal';
 import { RASHIFAL_COPY, rashifalLocale } from '@/content/rashifal';
+import LocaleLink from '@/components/shared/LocaleLink';
+import { RASHIFAL_YEAR } from '@/lib/vedic/rashi-slugs';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -42,6 +44,9 @@ export default async function RashifalPage() {
           {copy.hub.intro.map((p) => (
             <p key={p.slice(0, 32)} className="text-zinc-400 leading-relaxed max-w-3xl">{p}</p>
           ))}
+          <LocaleLink href={`/rashifal/${RASHIFAL_YEAR}/`} className="inline-block text-amber-300 hover:text-amber-200 font-medium">
+            {lang === 'hi' ? `राशिफल ${RASHIFAL_YEAR}: सभी राशियों का वार्षिक राशिफल` : `Rashifal ${RASHIFAL_YEAR}: yearly horoscope for every sign`} →
+          </LocaleLink>
         </header>
         <RashifalHubToday lang={lang} />
         <div className="border-t border-white/[0.04] pt-8 space-y-10">

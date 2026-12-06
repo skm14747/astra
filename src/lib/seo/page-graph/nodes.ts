@@ -10,6 +10,10 @@ import { ALL_SLUGS as PLANET_IN_HOUSE_SLUGS } from '@/lib/astrology/planet-in-ho
 import { ALL_NAKSHATRA_SLUGS } from '@/lib/astrology/nakshatra-articles';
 import { RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
 import { RASHIFAL_COPY, RASHIFAL_LOCALES, rashifalLocale } from '@/content/rashifal';
+import { YEARLY_COPY } from '@/content/rashifal/yearly';
+import { VIVAH_COPY } from '@/content/vivah';
+import { VIVAH_YEAR } from '@/lib/vedic/vivah-year';
+import { RASHIFAL_YEAR } from '@/lib/vedic/rashi-slugs';
 import { CLUSTERS, clusterForPath } from './clusters';
 import { GSC_PROTECTED_URLS, toolKeyForPath, toolLocalization } from './localization';
 import type { Localization, PageNode, PageType } from './types';
@@ -77,7 +81,10 @@ function buildNodes(): PageNode[] {
 
   for (const locale of SITE_LOCALES) {
     for (const hub of DICTIONARY_HUBS) {
-      if (locale === 'hi' && hub.path === '/horoscope/today/') continue;
+      if (hub.path === '/horoscope/today/') {
+        if (locale !== 'hi') nodes.push(makeNode(locale, hub.path, hub.type, hub.title, locale === 'en' ? 'full' : 'none'));
+        continue;
+      }
       nodes.push(makeNode(locale, hub.path, hub.type, hub.title, 'full'));
     }
 
@@ -90,6 +97,26 @@ function buildNodes(): PageNode[] {
         makeNode(locale, `/rashifal/${slug}/`, 'programmatic', rashifal.sign.title(name, rashifal.latin[i]), rashifalLoc, rashifal.sign.description(name, rashifal.latin[i])),
       );
     });
+
+    const yearly = YEARLY_COPY[rashifalLocale(locale)];
+    const yearPath = `/rashifal/${RASHIFAL_YEAR}/`;
+    nodes.push(makeNode(locale, yearPath, 'hub', yearly.hub.title(RASHIFAL_YEAR), rashifalLoc, yearly.hub.description(RASHIFAL_YEAR)));
+    RASHI_SLUGS.forEach((slug, i) => {
+      const name = rashifal.names[i];
+      nodes.push(
+        makeNode(
+          locale,
+          `${yearPath}${slug}/`,
+          'programmatic',
+          yearly.sign.title(name, rashifal.latin[i], RASHIFAL_YEAR),
+          rashifalLoc,
+          yearly.sign.description(name, rashifal.latin[i], RASHIFAL_YEAR),
+        ),
+      );
+    });
+
+    const vivah = VIVAH_COPY[rashifalLocale(locale)];
+    nodes.push(makeNode(locale, `/vivah-muhurat/${VIVAH_YEAR}/`, 'programmatic', vivah.title(VIVAH_YEAR), rashifalLoc, vivah.description(VIVAH_YEAR)));
 
     const vedicHub = VEDIC_HUB_COPY[locale];
     nodes.push(

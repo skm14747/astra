@@ -7,6 +7,8 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { OtherSigns, RashiAbout, RashiToday, RashifalFaq, RashifalMethod } from '@/components/rashifal/Rashifal';
 import { RASHIFAL_COPY, rashifalLocale } from '@/content/rashifal';
 import { LORD_NUMBER, NAME_SYLLABLES, RASHI_LORDS, RASHI_SLUGS, rashiIndexForSlug } from '@/lib/vedic/rashifal';
+import { RASHIFAL_YEAR } from '@/lib/vedic/rashi-slugs';
+import LocaleLink from '@/components/shared/LocaleLink';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
@@ -76,6 +78,12 @@ export default async function RashiPage({ params }: Props) {
           </h1>
         </header>
         <RashiToday lang={lang} rashi={i} />
+        <LocaleLink
+          href={`/rashifal/${RASHIFAL_YEAR}/${rashi}/`}
+          className="block glass-card rounded-2xl p-5 text-amber-200 hover:text-amber-100 font-medium"
+        >
+          {lang === 'hi' ? `${name} राशिफल ${RASHIFAL_YEAR} — पूरे साल का गुरु, शनि और राहु गोचर` : `${name} Rashifal ${RASHIFAL_YEAR} — the full year of Jupiter, Saturn and Rahu transits`} →
+        </LocaleLink>
         <div className="border-t border-white/[0.04] pt-8 space-y-10">
           <RashiAbout lang={lang} rashi={i} />
           <RashifalFaq faqs={faqs} title={copy.labels.faq} />

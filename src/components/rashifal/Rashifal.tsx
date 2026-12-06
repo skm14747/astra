@@ -16,7 +16,7 @@ const HI_TITHI_BASE = [
   'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी',
 ];
 
-function tithiName(index: number, lang: RashifalLocale): string {
+export function tithiName(index: number, lang: RashifalLocale): string {
   if (lang === 'en') return TITHI_NAMES[index];
   if (index === 14) return 'पूर्णिमा';
   if (index === 29) return 'अमावस्या';
@@ -98,6 +98,55 @@ export async function RashifalHubToday({ lang }: { lang: RashifalLocale }) {
           );
         })}
       </ul>
+      <p className="text-xs text-zinc-600">{copy.labels.timeNote}</p>
+    </section>
+  );
+}
+
+const TONE_RANK = { good: 2, mixed: 1, bad: 0 } as const;
+
+/** English "today's horoscope" ranking: signs ordered by day rating, each linking to its full rashifal. */
+export async function HoroscopeRankingToday() {
+  'use cache';
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+  const copy = RASHIFAL_COPY.en;
+  const day = today();
+  const ranked = RASHI_SLUGS.map((slug, i) => ({ slug, f: rashiForecast(day, i) })).sort(
+    (a, b) =>
+      b.f.score - a.f.score ||
+      TONE_RANK[b.f.tone] - TONE_RANK[a.f.tone] ||
+      Number(b.f.jupiterFavourable) - Number(a.f.jupiterFavourable) ||
+      a.f.rashi - b.f.rashi,
+  );
+
+  return (
+    <section aria-label="Today's horoscope ranking" className="space-y-5">
+      <DayHeader day={day} copy={copy} lang="en" />
+      <ol className="space-y-3">
+        {ranked.map(({ slug, f }, rank) => {
+          const reading = copy.houses[f.moonHouse - 1];
+          return (
+            <li key={slug} className="glass-card rounded-2xl p-5 flex gap-4">
+              <span className="font-display text-2xl font-bold text-zinc-500 w-8 shrink-0 text-right">{rank + 1}</span>
+              <div className="flex-1 min-w-0 space-y-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h2 className="font-display text-lg font-semibold text-white">
+                    <span aria-hidden>{RASHI_GLYPH[RASHI_NAMES[f.rashi]]} </span>
+                    {RASHI_NAMES[f.rashi]}
+                    <span className="text-zinc-500 text-sm font-normal"> ({copy.latin[f.rashi]} · {RASHIFAL_COPY.hi.names[f.rashi]})</span>
+                  </h2>
+                  <Score f={f} copy={copy} />
+                </div>
+                <p className="text-sm text-zinc-300 leading-relaxed">{reading.overview} {reading.career}</p>
+                {f.chandrashtama && <p className="text-xs text-orange-300">{copy.chandrashtama}</p>}
+                <LocaleLink href={`/rashifal/${slug}/`} className="inline-block text-sm text-amber-300 hover:text-amber-200 font-medium">
+                  Full {RASHI_NAMES[f.rashi]} reading: love, health, lucky number, Rahu Kaal →
+                </LocaleLink>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
       <p className="text-xs text-zinc-600">{copy.labels.timeNote}</p>
     </section>
   );

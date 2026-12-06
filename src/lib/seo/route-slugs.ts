@@ -2,7 +2,7 @@ import { ALL_SLUGS } from '@/lib/astrology/planet-in-house';
 import { NAKSHATRA_META } from '@/lib/astrology/nakshatra-meta';
 import { BLOG_POSTS } from '@/content/blog';
 import { CLUSTERS } from '@/lib/seo/page-graph/clusters';
-import { RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
+import { RASHIFAL_YEAR, RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
 
 /**
  * Slug validation for dynamic routes, run in middleware. With Partial
@@ -45,8 +45,11 @@ export function isKnownDynamicSlug(path: string): boolean {
     if (a === 'astrology') return ASTROLOGY.has(b);
     if (a === 'nakshatras') return NAKSHATRAS.has(b);
     if (a === 'learn') return LEARN.has(b);
-    if (a === 'rashifal') return RASHIFAL.has(b);
+    if (a === 'rashifal') return RASHIFAL.has(b) || b === String(RASHIFAL_YEAR);
     return true;
+  }
+  if (parts.length === 3 && a === 'rashifal') {
+    return b === String(RASHIFAL_YEAR) && RASHIFAL.has(c);
   }
   if (parts.length === 3 && a === 'vedic' && b === 'panchang') {
     return c === 'month' || isRealDate(c);
