@@ -1,12 +1,15 @@
-import { headers } from 'next/headers';
+import { lang } from 'next/root-params';
 import { SITE_LOCALES, type SiteLocale } from './locales';
 
 export { SITE_LOCALES, type SiteLocale };
 
-/** Locale of the URL the visitor opened, forwarded by middleware. Server-only. */
+/**
+ * Locale of the public URL, from the `app/[lang]` root segment. Middleware rewrites
+ * unprefixed English URLs to `/en/...`, so this is static per prerendered page.
+ * Server Components only (not Route Handlers or Client Components).
+ */
 export async function getRequestLocale(): Promise<SiteLocale> {
-  const headerList = await headers();
-  const value = headerList.get('x-locale');
+  const value = await lang();
   if (value && (SITE_LOCALES as readonly string[]).includes(value)) return value as SiteLocale;
   return 'en';
 }

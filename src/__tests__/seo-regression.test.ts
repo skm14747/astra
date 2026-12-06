@@ -8,14 +8,14 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { VEDIC_SEO, VEDIC_SEO_LOCALES, type VedicPageSeo } from '@/app/vedic/seo';
+import { VEDIC_SEO, VEDIC_SEO_LOCALES, type VedicPageSeo } from '@/app/[lang]/vedic/seo';
 
 const BASE_URL = 'https://astradestiny.com';
 
-const VEDIC_DIR = path.resolve(__dirname, '../app/vedic');
+const VEDIC_DIR = path.resolve(__dirname, '../app/[lang]/vedic');
 const JSONLD_PATH = path.resolve(__dirname, '../components/seo/JsonLd.tsx');
-const ROOT_LAYOUT_PATH = path.resolve(__dirname, '../app/layout.tsx');
-const HOME_PAGE_PATH = path.resolve(__dirname, '../app/page.tsx');
+const ROOT_LAYOUT_PATH = path.resolve(__dirname, '../app/[lang]/layout.tsx');
+const HOME_PAGE_PATH = path.resolve(__dirname, '../app/[lang]/page.tsx');
 const SITEMAP_PATH = path.resolve(__dirname, '../app/sitemap.ts');
 
 const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
@@ -277,7 +277,7 @@ describe('Infrastructure basics', () => {
   });
 
   it('not-found.tsx exists', () => {
-    expect(fs.existsSync(path.resolve(__dirname, '../app/not-found.tsx'))).toBe(true);
+    expect(fs.existsSync(path.resolve(__dirname, '../app/[lang]/not-found.tsx'))).toBe(true);
   });
 });
 
@@ -297,7 +297,7 @@ describe('Language consistency', () => {
 
   it('english-only trust pages use englishOnlyPageMetadata (no fake locale hreflang)', () => {
     for (const page of ENGLISH_ONLY_PAGES) {
-      const src = fs.readFileSync(path.resolve(__dirname, `../app/${page}/page.tsx`), 'utf8');
+      const src = fs.readFileSync(path.resolve(__dirname, `../app/[lang]/${page}/page.tsx`), 'utf8');
       expect(src).toContain('englishOnlyPageMetadata');
       expect(src).toContain('english-only-metadata');
       expect(src).not.toMatch(/'hi':\s*'\/hi\//);
@@ -319,20 +319,20 @@ describe('Language consistency', () => {
     expect(langs['x-default']).toBe('/tools/');
   });
 
-  it('vedic/seo.ts stays client-safe (no next/headers); metadata lives in build-metadata.ts', () => {
-    const seoSrc = fs.readFileSync(path.resolve(__dirname, '../app/vedic/seo.ts'), 'utf8');
-    const metaSrc = fs.readFileSync(path.resolve(__dirname, '../app/vedic/build-metadata.ts'), 'utf8');
+  it('vedic/seo.ts stays client-safe; metadata lives in build-metadata.ts', () => {
+    const seoSrc = fs.readFileSync(path.resolve(__dirname, '../app/[lang]/vedic/seo.ts'), 'utf8');
+    const metaSrc = fs.readFileSync(path.resolve(__dirname, '../app/[lang]/vedic/build-metadata.ts'), 'utf8');
     expect(seoSrc).not.toMatch(/from ['"]next\/headers['"]/);
     expect(seoSrc).not.toMatch(/request-locale/);
     expect(seoSrc).not.toMatch(/export async function buildVedicMetadata/);
-    expect(metaSrc).toMatch(/from ['"]next\/headers['"]/);
+    expect(metaSrc).toMatch(/request-locale/);
     expect(metaSrc).toMatch(/export async function buildVedicMetadata/);
   });
 
   it('western + numerology seo.ts stay client-safe; metadata lives in build-metadata.ts', () => {
     for (const dir of ['western', 'numerology'] as const) {
-      const seoSrc = fs.readFileSync(path.resolve(__dirname, `../app/tools/${dir}/seo.ts`), 'utf8');
-      const metaSrc = fs.readFileSync(path.resolve(__dirname, `../app/tools/${dir}/build-metadata.ts`), 'utf8');
+      const seoSrc = fs.readFileSync(path.resolve(__dirname, `../app/[lang]/tools/${dir}/seo.ts`), 'utf8');
+      const metaSrc = fs.readFileSync(path.resolve(__dirname, `../app/[lang]/tools/${dir}/build-metadata.ts`), 'utf8');
       expect(seoSrc).not.toMatch(/from ['"]next\/headers['"]/);
       expect(seoSrc).not.toMatch(/request-locale/);
       expect(seoSrc).not.toMatch(/export async function build\w+Metadata/);
@@ -374,7 +374,7 @@ describe('Valuable content bar (AdSense prose)', () => {
   for (const slug of WESTERN_PAGES) {
     it(`/tools/western/${slug} uses SeoIntro + ToolFaqs`, () => {
       const src = fs.readFileSync(
-        path.resolve(__dirname, `../app/tools/western/${slug}/page.tsx`),
+        path.resolve(__dirname, `../app/[lang]/tools/western/${slug}/page.tsx`),
         'utf8',
       );
       expect(src).toContain("from '@/components/seo/SeoIntro'");
@@ -394,7 +394,7 @@ describe('Valuable content bar (AdSense prose)', () => {
   for (const rel of NUMEROLOGY_PAGES) {
     it(`/tools/numerology/${rel.replace('/page.tsx', '').replace('page.tsx', 'hub')} uses SeoIntro`, () => {
       const src = fs.readFileSync(
-        path.resolve(__dirname, `../app/tools/numerology/${rel}`),
+        path.resolve(__dirname, `../app/[lang]/tools/numerology/${rel}`),
         'utf8',
       );
       expect(src).toContain("from '@/components/seo/SeoIntro'");

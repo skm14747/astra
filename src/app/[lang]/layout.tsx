@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Playfair_Display, Inter, Noto_Sans_Devanagari } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { WebAppJsonLd, WebSiteJsonLd, OrganizationJsonLd } from "@/components/seo/JsonLd";
 import Navbar from "@/components/shared/Navbar";
 import BottomTabs from "@/components/shared/BottomTabs";
@@ -11,7 +11,8 @@ import { SettingsProvider } from "@/lib/settings/context";
 import SiteFooter from "@/components/shared/SiteFooter";
 import { ConsentBanner } from "@/components/shared/ConsentBanner";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
-import RuntimeMetadataMarker from "@/components/seo/RuntimeMetadataMarker";
+import { SITE_LOCALES } from "@/lib/i18n/locales";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -109,9 +110,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export function generateStaticParams() {
+  return SITE_LOCALES.map((l) => ({ lang: l }));
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang={await getRequestLocale()} className="dark">
       <head>
         <meta name="google-adsense-account" content="ca-pub-4058029196087745" />
         {/* Google Tag Manager */}
@@ -139,7 +144,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <SettingsProvider>
             <Navbar />
             <main id="main-content" className="relative z-10 min-h-[calc(100vh-4rem)] pb-24 md:pb-8" tabIndex={-1}>
-              <RuntimeMetadataMarker />
               {children}
             </main>
             <SiteFooter />

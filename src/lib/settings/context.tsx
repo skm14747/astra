@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useContext, useMemo, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { AyanamsaSystem, ChartStyle } from '@/lib/vedic/types';
 
@@ -42,7 +42,7 @@ function getLocaleFromPathname(pathname: string | null): Language | null {
 }
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePublicPathname();
   const routeLocale = getLocaleFromPathname(pathname);
 
   const [ayanamsaSystem, setAyanamsaSystem] = useLocalStorage<AyanamsaSystem>('astra-ayanamsa', 'lahiri');

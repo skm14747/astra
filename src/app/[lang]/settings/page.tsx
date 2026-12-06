@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useSettings, type FontSize, type ThemeMode, type Language } from '@/lib/settings/context';
 import { useProfile } from '@/lib/profile/context';
 import { useT } from '@/lib/i18n';
@@ -14,7 +15,7 @@ export default function SettingsPage() {
   const editingProfile = editModal ? profiles.find(p => p.id === editModal) ?? null : null;
   const t = useT();
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePublicPathname();
 
   const handleLanguageChange = (lang: Language) => {
     setLanguage(lang);

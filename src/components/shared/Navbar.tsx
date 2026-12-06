@@ -1,7 +1,8 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import LocaleLink from './LocaleLink';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useProfile } from '@/lib/profile/context';
 import { useSettings, type FontSize, type Language } from '@/lib/settings/context';
 import { useT } from '@/lib/i18n';
@@ -93,7 +94,7 @@ const FONT_SIZES: FontSize[] = ['small', 'default', 'large', 'xl'];
 const FONT_LABELS: Record<FontSize, string> = { small: 'S', default: 'M', large: 'L', xl: 'XL' };
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePublicPathname();
   const { profiles, activeProfile, setActiveProfile } = useProfile();
   const router = useRouter();
   const { fontSize, setFontSize, theme, setTheme, language, setLanguage } = useSettings();

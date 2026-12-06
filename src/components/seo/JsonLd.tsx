@@ -100,9 +100,8 @@ async function BreadcrumbJsonLdInner({
 }: {
   items: { name: string; href: string }[];
 }) {
-  const { headers } = await import('next/headers');
-  const headersList = await headers();
-  const locale = headersList.get('x-locale') || 'en';
+  const { getRequestLocale } = await import('@/lib/i18n/request-locale');
+  const locale = await getRequestLocale();
   const prefix = locale === 'en' ? '' : `/${locale}`;
 
   return (

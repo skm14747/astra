@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { SITE_LOCALES, type SiteLocale } from '@/lib/i18n/locales';
+import { isKnownDynamicSlug } from '@/lib/seo/route-slugs';
 
 export const LOCALES = SITE_LOCALES;
 export const DEFAULT_LOCALE = 'en' satisfies SiteLocale;
@@ -9,8 +10,8 @@ const NON_DEFAULT_LOCALES = SITE_LOCALES.filter((l): l is Exclude<SiteLocale, 'e
 /**
  * Middleware handles locale-prefixed URLs for crawler indexability:
  *
- *   /hi/vedic/kundli → rewrite to /vedic/kundli with locale=hi cookie
- *   /vedic/kundli    → serves as English (default, no prefix)
+ *   /hi/vedic/kundli → app/[lang]=hi, sets locale=hi cookie
+ *   /vedic/kundli    → rewrite to internal /en/vedic/kundli (English has no public prefix)
  *   /en/vedic/kundli → redirect to /vedic/kundli (canonical English has no prefix)
  */
 function localeCookieOpts(request: NextRequest) {
@@ -59,30 +60,29 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 301);
   }
 
-  // /hi/*, /ne/*, … → rewrite to /* and set locale cookie.
-  // Locale is also forwarded as a request header so server components
-  // (metadata, noindex) can see which URL the visitor actually opened.
-  if ((NON_DEFAULT_LOCALES as readonly string[]).includes(maybeLocale)) {
-    const rest = segments.slice(2).join('/');
+  const isLocalePrefixed = (NON_DEFAULT_LOCALES as readonly string[]).includes(maybeLocale);
+  const publicPath = isLocalePrefixed ? `/${segments.slice(2).join('/')}` : pathname;
+  if (!isKnownDynamicSlug(publicPath)) {
     const url = request.nextUrl.clone();
-    url.pathname = rest ? `/${rest}` : '/';
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set('x-locale', maybeLocale);
-    const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+    url.pathname = '/en/__not-found__/';
+    return NextResponse.rewrite(url);
+  }
+
+  // /hi/*, /ne/*, … match the app/[lang] root segment directly.
+  if (isLocalePrefixed) {
+    const response = NextResponse.next();
     response.cookies.set(LOCALE_COOKIE, maybeLocale, localeCookieOpts(request));
-    response.headers.set('x-locale', maybeLocale);
     return response;
   }
 
-  // No locale prefix → English (default)
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-locale', 'en');
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  // No locale prefix → English, served internally from /en/*.
+  const url = request.nextUrl.clone();
+  url.pathname = pathname === '/' ? '/en' : `/en${pathname}`;
+  const response = NextResponse.rewrite(url);
   // Only set cookie if not already set (don't override user's choice from settings)
   if (!request.cookies.get(LOCALE_COOKIE)) {
     response.cookies.set(LOCALE_COOKIE, 'en', localeCookieOpts(request));
   }
-  response.headers.set('x-locale', request.cookies.get(LOCALE_COOKIE)?.value || 'en');
   return response;
 }
 

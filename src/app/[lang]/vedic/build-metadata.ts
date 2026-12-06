@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { getRequestLocale } from '@/lib/i18n/request-locale';
 import type { SiteLocale } from '@/lib/i18n/locales';
 import { multilingualLanguages, withTrailingSlash } from '@/lib/seo/locale-alternates';
 import { VEDIC_SEO, VEDIC_SEO_LOCALES } from './seo';
@@ -11,7 +11,7 @@ const OG_LOCALE_MAP: Record<SiteLocale, string> = {
 
 /**
  * Locale-aware metadata for Vedic tool layouts (server-only).
- * Reads `x-locale` from middleware. Do not import from Client Components —
+ * Reads the `[lang]` root param. Do not import from Client Components —
  * pages that need SEO copy should import `VEDIC_SEO` from `./seo` instead.
  *
  * Honesty note: UI strings are translated via `useT()` for all SITE_LOCALES.
@@ -22,8 +22,7 @@ const OG_LOCALE_MAP: Record<SiteLocale, string> = {
  * Publisher guides ship for all eight locales on the flagship five.
  */
 export async function buildVedicMetadata(slug: string): Promise<Metadata> {
-  const headersList = await headers();
-  const locale = (headersList.get('x-locale') || 'en') as SiteLocale;
+  const locale = await getRequestLocale();
 
   const seo = VEDIC_SEO[slug];
   if (!seo) return {};

@@ -1,6 +1,6 @@
 'use client';
 import LocaleLink from './LocaleLink';
-import { usePathname } from 'next/navigation';
+import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useState } from 'react';
 
 const SECTIONS = [
@@ -53,7 +53,7 @@ const SECTIONS = [
 ];
 
 export default function Sidebar() {
-  const pathname = usePathname();
+  const pathname = usePublicPathname();
   const [collapsed, setCollapsed] = useState(false);
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>(
     Object.fromEntries(SECTIONS.map(s => [s.heading, true])),

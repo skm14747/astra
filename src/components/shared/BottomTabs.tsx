@@ -1,6 +1,6 @@
 'use client';
 import LocaleLink from './LocaleLink';
-import { usePathname } from 'next/navigation';
+import { usePublicPathname } from '@/hooks/usePublicPathname';
 import { useT } from '@/lib/i18n';
 import type { TranslationKey } from '@/lib/i18n';
 import { SITE_LOCALES } from '@/lib/i18n/locales';
@@ -16,7 +16,7 @@ const TABS: { href: string; labelKey: TranslationKey; icon: string }[] = [
 const LOCALE_PREFIX = new RegExp(`^/(${SITE_LOCALES.filter((l) => l !== 'en').join('|')})`);
 
 export default function BottomTabs() {
-  const pathname = usePathname();
+  const pathname = usePublicPathname();
   const t = useT();
 
   return (

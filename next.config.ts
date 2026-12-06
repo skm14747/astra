@@ -27,6 +27,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
+  experimental: {
+    globalNotFound: true,
+  },
   partialPrefetching: true,
   trailingSlash: true,
   images: {
