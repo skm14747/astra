@@ -125,6 +125,65 @@ def query_script(q: str) -> str:
     return "latin"
 
 
+# Day-60 Western-tools gate (see seo/western-gate.md). A language passes when its
+# Western-intent queries clear both thresholds in an export covering >= 8 weeks
+# after the localization deploy.
+WESTERN_GATE_MIN_IMPRESSIONS = 500
+WESTERN_GATE_MIN_SHARE = 0.30
+
+VEDIC_MARKERS = re.compile(
+    r"vedic|v[ée]dic|jyotish|kundl|kundal|nakshatra|naksatra|dasha|dasa|panchang|choghadiya|"
+    r"rashi|lagna|navamsa|varga|shadbala|ashtakavarga|jaimini|karaka|upapada|manglik|mangal|sade ?sati|"
+    r"sideral|sid[ée]r|ayanamsa|"
+    r"[\u0900-\u097F]|インド占星術|シャドバラ|ジャイミニ|ナクシャトラ|베딕|인도 점성|샤드발라|자이미니|다샤|낙샤트라",
+    re.I,
+)
+
+MATRIX_MARKERS = re.compile(r"matri[xz]|matrice|destiny matrix|マトリックス|매트릭스", re.I)
+
+# Order matters: the first matching language wins (pt before es, en before fr).
+WESTERN_MARKERS: dict[str, re.Pattern[str]] = {
+    "pt": re.compile(r"mapa astral|signo (lunar|solar)|compatibilidade|sinastria|hor[óo]scopo (do dia|de hoje)|\bsignos\b", re.I),
+    "es": re.compile(r"carta (natal|astral)|signo (lunar|solar|ascendente)|\bascendente\b|compatibilidad\b|hor[óo]scopo|signos? zodiacal", re.I),
+    "en": re.compile(r"birth chart|natal chart|moon sign|rising sign|\bascendant\b|zodiac compatib|synastry|horoscope|sun sign", re.I),
+    "fr": re.compile(r"th[èe]me astral|carte du ciel|signe (lunaire|solaire|astrologique)|compatibilit[ée]|synastrie|horoscope (du|de|gratuit)|zodiaque", re.I),
+    "ja": re.compile(r"星座|ホロスコープ|アセンダント|相性占い|今日の占い"),
+    "ko": re.compile(r"별자리|호로스코프|오늘의 운세|궁합|상승궁"),
+}
+
+
+def western_gate(queries: list[dict[str, str]]) -> list[str]:
+    western: dict[str, Row] = {l: Row() for l in WESTERN_MARKERS}
+    vedic: dict[str, Row] = {l: Row() for l in WESTERN_MARKERS}
+    samples: dict[str, list[tuple[str, int]]] = {l: [] for l in WESTERN_MARKERS}
+    for q in queries:
+        text = q.get("Top queries") or q.get("Query") or ""
+        c, i, p = int(num(q["Clicks"])), int(num(q["Impressions"])), num(q["Position"])
+        if MATRIX_MARKERS.search(text):
+            continue
+        for lang, pat in WESTERN_MARKERS.items():
+            if not pat.search(text):
+                continue
+            if VEDIC_MARKERS.search(text):
+                vedic[lang].add(c, i, p)
+            else:
+                western[lang].add(c, i, p)
+                samples[lang].append((text, i))
+            break
+    lines = [
+        "| Language | Western-intent impressions | Clicks | Avg position | Share of astrology-term impressions | Verdict | Top Western queries |",
+        "|---|---:|---:|---:|---:|---|---|",
+    ]
+    for lang in WESTERN_MARKERS:
+        w, v = western[lang], vedic[lang]
+        total = w.impressions + v.impressions
+        share = w.impressions / total if total else 0.0
+        verdict = "APPROVE" if w.impressions >= WESTERN_GATE_MIN_IMPRESSIONS and share >= WESTERN_GATE_MIN_SHARE else "HOLD"
+        top = ", ".join(f"{t} ({n})" for t, n in sorted(samples[lang], key=lambda x: -x[1])[:4]) or "—"
+        lines.append(f"| {lang} | {w.impressions} | {w.clicks} | {w.position:.1f} | {pct(share)} | {verdict} | {top} |")
+    return lines
+
+
 def pct(x: float) -> str:
     return f"{x * 100:.2f}%"
 
@@ -251,6 +310,17 @@ def main() -> int:
     candidates.sort(key=lambda r: -num(r["Impressions"]))
     lines += [f"| `{urlparse(r.get('Top pages', '')).path}` | {r['Impressions']} | {r['CTR']} | {r['Position']} |" for r in candidates[:25]]
     lines.append("")
+
+    lines += [
+        "## Western-tools gate (day-60 decision)",
+        "",
+        f"APPROVE needs ≥ {WESTERN_GATE_MIN_IMPRESSIONS} Western-intent impressions and ≥ {pct(WESTERN_GATE_MIN_SHARE)} of that "
+        "language's astrology-term impressions. Queries that also contain a Vedic marker count as Vedic. "
+        "Only decide on an export covering at least 8 weeks after the localization deploy.",
+        "",
+        *western_gate(queries),
+        "",
+    ]
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
