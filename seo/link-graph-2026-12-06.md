@@ -23,9 +23,9 @@ Pages in graph: 560 (326 indexable). Links: 2175.
 | ne | 5 | 8 | 36 | 6 | 1 |
 | pt | 13 | 4 | 34 | 14 | 1 |
 | es | 13 | 6 | 32 | 17 | 4 |
-| ja | 5 | 11 | 33 | 12 | 7 |
+| ja | 5 | 16 | 28 | 12 | 7 |
 | fr | 5 | 9 | 35 | 8 | 3 |
-| ko | 5 | 11 | 33 | 14 | 9 |
+| ko | 5 | 17 | 27 | 14 | 9 |
 
 ## Below target ranges (inbound / outbound)
 
