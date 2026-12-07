@@ -4,7 +4,10 @@ import { calculatePanchang } from '@/lib/vedic/panchang';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import MonthPanchangView from '@/components/vedic/MonthPanchangView';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
-import { NE_MONTHS, neNakshatraName, neTithiName, panchangPlace, panchangSeo, toDevanagariDigits } from '@/lib/seo/panchang-locale';
+import {
+  NE_MONTHS, inPanchangDateWindow, inPanchangMonthWindow, neNakshatraName, neTithiName, panchangPlace, panchangSeo, toDevanagariDigits,
+} from '@/lib/seo/panchang-locale';
+import { panchangNow } from '@/lib/seo/panchang-now';
 import { getNakshatraName, getTithiName } from '@/lib/vedic/domain-i18n';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
@@ -65,10 +68,17 @@ export async function generateMetadata({ params }: { params: Promise<{ month: st
       ? `${nameHi} ${parsed.year} का हिंदू पंचांग: हर दिन की तिथि, नक्षत्र, योग, करण और शुक्ल/कृष्ण पक्ष, साथ में पूर्णिमा, अमावस्या और एकादशी की तारीखें। नई दिल्ली का समय।`
       : `${nameHi} ${parsed.year} का पंचांग: Hindu calendar for ${name} ${parsed.year} with the Tithi, Nakshatra, Yoga, Karana and Shukla/Krishna Paksha for every day. New Delhi timings.`;
   return {
-    title,
+    title: { absolute: title },
     description,
-    ...panchangSeo(path, locale),
-    openGraph: { title, description, url: locale === 'en' ? path : `/${locale}${path}`, type: 'article' },
+    ...panchangSeo(path, locale, inPanchangMonthWindow(slug, await panchangNow())),
+    openGraph: {
+      title,
+      description,
+      url: locale === 'en' ? path : `/${locale}${path}`,
+      type: 'article',
+      siteName: 'Astra Destiny',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
+    },
   };
 }
 
@@ -94,12 +104,13 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
   const MONTHS = ne ? NE_MONTHS : hi ? MONTH_NAMES_HI : MONTH_NAMES;
   const monthName = MONTHS[month];
   const numDays = daysInMonth(year, month);
+  const now = await panchangNow();
 
   const days = Array.from({ length: numDays }, (_, i) => {
     const date = new Date(Date.UTC(year, month, i + 1, 6, 0));
     const panchang = calculatePanchang(date, place.observer, 'lahiri');
     const dateStr = date.toISOString().slice(0, 10);
-    return { day: i + 1, dateStr, weekday: date.getUTCDay(), panchang };
+    return { day: i + 1, dateStr, weekday: date.getUTCDay(), panchang, follow: inPanchangDateWindow(dateStr, now) };
   });
 
   const prevMonth = new Date(year, month - 1, 1);
@@ -129,6 +140,8 @@ export default async function MonthlyPanchangPage({ params }: { params: Promise<
         slug={slug}
         prevSlug={prevSlug}
         nextSlug={nextSlug}
+        prevFollow={inPanchangMonthWindow(prevSlug, now)}
+        nextFollow={inPanchangMonthWindow(nextSlug, now)}
         prevMonthName={MONTHS[prevMonth.getMonth()]}
         prevMonthYear={prevMonth.getFullYear()}
         nextMonthName={MONTHS[nextMonth.getMonth()]}

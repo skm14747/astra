@@ -6,8 +6,10 @@ import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import DatePanchangView from '@/components/vedic/DatePanchangView';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import {
-  NE_MONTHS, hiTime, neNakshatraName, neTime, neTithiName, neWeekdayName, panchangPlace, panchangSeo, toDevanagariDigits,
+  NE_MONTHS, hiTime, inPanchangDateWindow, neNakshatraName, neTime, neTithiName, neWeekdayName, panchangPlace, panchangSeo,
+  toDevanagariDigits,
 } from '@/lib/seo/panchang-locale';
+import { panchangNow } from '@/lib/seo/panchang-now';
 import {
   getAyanaName, getKaranaName, getMasaName, getNakshatraName, getPakshaName, getPanchangYogaName, getRituName,
   getSamvatsaraName, getTithiName, getWeekdayName,
@@ -91,9 +93,8 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
     const parts = [
       rahu && `Rahu Kaal ${formatIst(rahu.start)}–${formatIst(rahu.end)}`,
       `sunrise ${formatIst(panchang.sunrise)}`,
-      abhijit && `Abhijit ${formatIst(abhijit.start)}–${formatIst(abhijit.end)}`,
     ].filter(Boolean);
-    timings = `${parts.join(', ')} (Delhi IST).`;
+    timings = `${parts.join(', ')} (Delhi).`;
   }
 
   const ne = locale === 'ne';
@@ -107,17 +108,19 @@ export async function generateMetadata({ params }: { params: Promise<{ date: str
     ? `${neWeekdayName(d.getUTCDay())}, ${neTithiName(panchang.tithi.index)} तिथि, ${neNakshatraName(panchang.nakshatra.index)} नक्षत्र। ${neTimings}`
     : hi
       ? `${getWeekdayName(d.getUTCDay(), 'hi')}, ${getTithiName(panchang.tithi.index, 'hi')} तिथि, ${getNakshatraName(panchang.nakshatra.index, 'hi')} नक्षत्र। ${hiTimings}`
-      : `${day} ${MONTH_NAMES_HI[d.getUTCMonth()]} ${year} का पंचांग, ${dayName}: ${panchang.tithi.name} tithi, ${panchang.nakshatra.name} nakshatra. ${timings}`;
+      : `Panchang for ${dayName}, ${day} ${month} ${year}: ${panchang.tithi.name} tithi, ${panchang.nakshatra.name} nakshatra. ${timings}`;
+  const inWindow = inPanchangDateWindow(slug, await panchangNow());
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    ...panchangSeo(path, locale),
+    ...panchangSeo(path, locale, inWindow),
     openGraph: {
       title,
       description,
       url: locale === 'en' ? path : `/${locale}${path}`,
       type: 'article',
+      siteName: 'Astra Destiny',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],
     },
   };
@@ -160,6 +163,7 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
   const rahu = muhurtas.find((m) => m.name === 'Rahu Kalam');
   const prevSlug = adjacentDate(slug, -1);
   const nextSlug = adjacentDate(slug, 1);
+  const now = await panchangNow();
 
   const MOON_PHASES = [
     '🌑','🌒','🌒','🌒','🌓','🌓','🌔','🌔',
@@ -187,6 +191,8 @@ export default async function DailyPanchangPage({ params }: { params: Promise<{ 
         dayName={dayName}
         prevSlug={prevSlug}
         nextSlug={nextSlug}
+        prevFollow={inPanchangDateWindow(prevSlug, now)}
+        nextFollow={inPanchangDateWindow(nextSlug, now)}
         moonPhase={moonPhase}
         timeZone={tz}
         placeLabel={ne ? 'काठमाडौं, नेपाल (नेपाल समय)' : hi ? 'नई दिल्ली, भारत (IST)' : undefined}

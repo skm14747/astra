@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: englishPath,
       siteName: 'Astra Destiny',
       type: 'article',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: article.title }],
     },
   };
 }

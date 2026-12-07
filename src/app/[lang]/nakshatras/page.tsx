@@ -3,29 +3,16 @@ import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import type { Metadata } from 'next';
-import { getRequestLocale } from '@/lib/i18n/request-locale';
-
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
 
 export async function generateMetadata(): Promise<Metadata> {
   // Hub body is English-hardcoded — index English only.
-  const locale = await getRequestLocale();
-  const canonical = `${BASE_URL}/nakshatras/`;
-  return {
-    title: '27 Nakshatras — Complete Vedic Astrology Guide | Astra Destiny',
+  return englishOnlyPageMetadata({
+    title: '27 Nakshatras — Complete Vedic Astrology Guide',
     description: 'Explore all 27 Nakshatras (lunar mansions) in Vedic astrology. Personality traits, deity, symbol, compatibility, and career for each Nakshatra.',
     keywords: ['nakshatras', '27 nakshatras', 'nakshatra list', 'vedic astrology nakshatras', 'lunar mansions'],
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical,
-      languages: {
-        en: canonical,
-        'x-default': canonical,
-      },
-    },
-  };
+    path: '/nakshatras/',
+  });
 }
 export default function NakshatrasHubPage() {
   const nakshatras = ALL_NAKSHATRA_SLUGS.map(slug => getNakshatraArticle(slug)!).filter(Boolean);

@@ -82,9 +82,9 @@ export default function HowItWorksPage() {
           <LocaleLink href="/vedic/kundli" className="glass-card px-6 py-2.5 rounded-full text-zinc-300 text-sm font-medium hover:text-white transition">
             {t('hiw.cta.generateKundli')}
           </LocaleLink>
-          <LocaleLink href="/llms-full.txt" className="glass-card px-6 py-2.5 rounded-full text-zinc-300 text-sm font-medium hover:text-white transition">
+          <a href="/llms-full.txt" className="glass-card px-6 py-2.5 rounded-full text-zinc-300 text-sm font-medium hover:text-white transition">
             {t('hiw.cta.viewInventory')}
-          </LocaleLink>
+          </a>
         </div>
       </div>
     </div>

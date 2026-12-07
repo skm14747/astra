@@ -1,30 +1,18 @@
 import type { Metadata } from 'next';
-import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   // English-only body — locale rewrites stay noindex.
-  const locale = await getRequestLocale();
-  const canonical = `${BASE_URL}/horoscope/love/`;
-  return {
-    title: 'Love Horoscope — Vedic Astrology Romance & Relationship Guide | Astra Destiny',
+  return englishOnlyPageMetadata({
+    title: 'Love Horoscope — Vedic Astrology Romance & Relationship Guide',
     description: 'Discover your love potential through Vedic astrology. Venus-Mars compatibility, Darakaraka spouse analysis, marriage timing, synastry aspects, and Kundli matching — all in one place.',
     keywords: ['love horoscope', 'vedic love astrology', 'marriage astrology', 'venus mars compatibility', 'darakaraka spouse', 'kundli matching', 'synastry'],
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical,
-      languages: {
-        en: canonical,
-        'x-default': canonical,
-      },
-    },
-  };
+    path: '/horoscope/love/',
+  });
 }
 
 const LOVE_TOOLS = [

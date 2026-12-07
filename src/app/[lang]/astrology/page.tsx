@@ -1,30 +1,18 @@
 import type { Metadata } from 'next';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
-import { getRequestLocale } from '@/lib/i18n/request-locale';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   // Hub body is English-hardcoded — index English only.
-  const locale = await getRequestLocale();
-  const canonical = `${BASE_URL}/astrology/`;
-  return {
-    title: 'Astrology Guides & Planet in House Meanings | Astra Destiny',
+  return englishOnlyPageMetadata({
+    title: 'Astrology Guides & Planet in House Meanings',
     description: 'Explore all 108 planet-in-house interpretations in Vedic astrology, along with comprehensive guides to relationship compatibility, marriage timing, and synastry.',
     keywords: ['astrology guides', 'planet in house', 'vedic astrology interpretations', 'planet in houses meaning', 'astrology articles'],
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical,
-      languages: {
-        en: canonical,
-        'x-default': canonical,
-      },
-    },
-  };
+    path: '/astrology/',
+  });
 }
 
 const PLANETS = [

@@ -36,6 +36,7 @@ export async function buildWesternMetadata(slug: string): Promise<Metadata> {
       url: `${BASE_URL}${canonical}`,
       siteName: 'Astra Destiny',
       type: 'website',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: seo.title }],
     },
   };
 }

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Today\'s Panchang Widget | Astra Destiny',
+  title: 'Today\'s Panchang Widget',
   robots: {
     index: false,
     follow: true,

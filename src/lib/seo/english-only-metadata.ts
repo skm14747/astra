@@ -20,13 +20,10 @@ export async function englishOnlyPageMetadata(opts: {
   const path = withTrailingSlash(opts.path);
 
   return {
-    title: opts.title,
+    title: opts.title.includes(BRAND) ? { absolute: opts.title } : opts.title,
     description: opts.description,
     keywords: opts.keywords,
-    robots:
-      locale === 'en'
-        ? { index: true, follow: true }
-        : { index: false, follow: true },
+    robots: locale === 'en' ? INDEX_ROBOTS : { index: false, follow: true },
     alternates: {
       canonical: path,
       languages: {
@@ -36,6 +33,8 @@ export async function englishOnlyPageMetadata(opts: {
     },
     openGraph: {
       type: 'website',
+      siteName: BRAND,
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: opts.title }],
       ...opts.openGraph,
       title: opts.title,
       description: opts.description,
@@ -43,3 +42,12 @@ export async function englishOnlyPageMetadata(opts: {
     },
   };
 }
+
+const BRAND = 'Astra Destiny';
+
+/** Child `robots` replaces the root layout's object, so repeat the googleBot directives. */
+const INDEX_ROBOTS: Metadata['robots'] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+};

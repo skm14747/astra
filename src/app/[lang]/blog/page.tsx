@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const canonical = '/blog/';
   return {
-    title: 'Vedic Astrology Blog — Jyotish Guides & Tutorials | Astra',
+    title: 'Vedic Astrology Blog — Jyotish Guides & Tutorials',
     description: 'Learn Vedic astrology with in-depth guides on Kundli reading, Dasha interpretation, Dosha analysis, Nakshatra wisdom, and practical Jyotish techniques.',
     keywords: ['vedic astrology blog', 'jyotish guide', 'astrology tutorial', 'learn vedic astrology', 'kundli reading guide'],
     robots: locale === 'en'
@@ -28,6 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
       description: 'Learn Vedic astrology with in-depth guides on Kundli reading, Dasha interpretation, Dosha analysis, and practical Jyotish techniques.',
       url: canonical,
       type: 'website',
+      siteName: 'Astra Destiny',
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Vedic Astrology Blog' }],
     },
   };
 }

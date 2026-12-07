@@ -52,6 +52,7 @@ export async function buildVedicMetadata(slug: string): Promise<Metadata> {
       url: localeCanonical,
       type: 'website',
       locale: OG_LOCALE_MAP[locale],
+      siteName: 'Astra Destiny',
       images: [{ url: ogUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seo:audit": "node scripts/seo/link-audit.mjs",
-    "seo:gsc": "python3 scripts/seo/gsc-by-locale.py"
+    "seo:gsc": "python3 scripts/seo/gsc-by-locale.py",
+    "seo:lastmod": "node scripts/seo/gen-lastmod.mjs"
   },
   "keywords": [],
   "author": "",

@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { title, description } = localizedPost(locale, post);
 
   return {
-    title: `${title} | Astra Blog`,
+    title,
     description,
     keywords: post.keywords,
     ...localeSeo(canonical, locale),
@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: locale === 'en' ? canonical : `/${locale}${canonical}`,
       type: 'article',
+      siteName: 'Astra Destiny',
       publishedTime: post.date,
       authors: [post.author],
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: title }],

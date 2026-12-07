@@ -1,30 +1,18 @@
 import type { Metadata } from 'next';
-import { getRequestLocale } from '@/lib/i18n/request-locale';
+import { englishOnlyPageMetadata } from '@/lib/seo/english-only-metadata';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 
 export async function generateMetadata(): Promise<Metadata> {
   // English-only body — locale rewrites stay noindex.
-  const locale = await getRequestLocale();
-  const canonical = `${BASE_URL}/astrology/synastry-aspects/`;
-  return {
-    title: 'Synastry Aspects — Key Relationship Aspects in Astrology | Astra Destiny',
+  return englishOnlyPageMetadata({
+    title: 'Synastry Aspects — Key Relationship Aspects in Astrology',
     description: 'Complete guide to synastry aspects: conjunctions, trines, squares, and oppositions between two birth charts. Discover which aspects indicate lasting love, sexual attraction, and karmic bonds.',
     keywords: ['synastry aspects', 'relationship astrology aspects', 'venus conjunct mars synastry', 'moon conjunct venus synastry', 'sun conjunct moon synastry'],
-    robots: locale === 'en'
-      ? { index: true, follow: true }
-      : { index: false, follow: true },
-    alternates: {
-      canonical,
-      languages: {
-        en: canonical,
-        'x-default': canonical,
-      },
-    },
-  };
+    path: '/astrology/synastry-aspects/',
+  });
 }
 
 const ASPECT_TYPES = [

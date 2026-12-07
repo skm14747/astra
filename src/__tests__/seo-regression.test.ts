@@ -21,10 +21,17 @@ const SITEMAP_INDEX_PATH = path.resolve(__dirname, '../app/sitemap.xml/route.ts'
 
 const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
 
-/* ─── Helper: slugs that have a physical layout.tsx ──────────────────── */
+/* ─── Helper: tool layout, either at the slug root or in a `(hub)` route group ─── */
+function toolLayoutPath(slug: string): string | null {
+  for (const p of [path.join(VEDIC_DIR, slug, 'layout.tsx'), path.join(VEDIC_DIR, slug, '(hub)', 'layout.tsx')]) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
 function getLayoutSlugs(): string[] {
   return fs.readdirSync(VEDIC_DIR, { withFileTypes: true })
-    .filter(d => d.isDirectory() && fs.existsSync(path.join(VEDIC_DIR, d.name, 'layout.tsx')))
+    .filter(d => d.isDirectory() && toolLayoutPath(d.name))
     .map(d => d.name);
 }
 
@@ -126,7 +133,7 @@ describe('Per-tool WebApplicationJsonLd', () => {
 
   for (const slug of layoutSlugs) {
     it(`${slug}/layout.tsx imports and renders WebApplicationJsonLd`, () => {
-      const src = fs.readFileSync(path.join(VEDIC_DIR, slug, 'layout.tsx'), 'utf8');
+      const src = fs.readFileSync(toolLayoutPath(slug)!, 'utf8');
       expect(src).toContain('WebApplicationJsonLd');
       expect(src).toContain('<WebApplicationJsonLd');
     });
@@ -141,7 +148,7 @@ describe('Per-tool BreadcrumbJsonLd', () => {
 
   for (const slug of layoutSlugs) {
     it(`${slug}/layout.tsx renders breadcrumbs (BreadcrumbList JSON-LD via ToolBreadcrumbs)`, () => {
-      const src = fs.readFileSync(path.join(VEDIC_DIR, slug, 'layout.tsx'), 'utf8');
+      const src = fs.readFileSync(toolLayoutPath(slug)!, 'utf8');
       expect(src).toMatch(/<ToolBreadcrumbs path="\/vedic\/[^"]+\/"|<BreadcrumbJsonLd/);
       expect(src).toContain('<ClusterLinks');
     });

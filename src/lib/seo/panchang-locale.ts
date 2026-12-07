@@ -26,10 +26,48 @@ const INDEX_ROBOTS = {
   googleBot: { index: true, follow: true, 'max-image-preview': 'large' as const, 'max-snippet': -1 },
 };
 
-/** Self-canonical; indexable with reciprocal hreflang only for PANCHANG_DATE_LOCALES. */
-export function panchangSeo(path: string, locale: SiteLocale): Pick<Metadata, 'alternates' | 'robots'> {
+/**
+ * Date and month pages render for any slug, but only this window is indexable,
+ * listed in the sitemap and linked with followable prev/next links. Without it
+ * the prev/next chain exposes an unbounded set of indexable URLs.
+ */
+const DATE_WINDOW = { past: 7, future: 60 };
+const MONTH_WINDOW = { past: 1, future: 12 };
+
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+const isoMonth = (y: number, m: number) => {
+  const d = new Date(Date.UTC(y, m, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+};
+
+export function panchangWindowDates(now: Date): string[] {
+  const out: string[] = [];
+  for (let i = -DATE_WINDOW.past; i <= DATE_WINDOW.future; i++) {
+    out.push(isoDay(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i))));
+  }
+  return out;
+}
+
+export function panchangWindowMonths(now: Date): string[] {
+  const out: string[] = [];
+  for (let i = -MONTH_WINDOW.past; i <= MONTH_WINDOW.future; i++) out.push(isoMonth(now.getUTCFullYear(), now.getUTCMonth() + i));
+  return out;
+}
+
+export function inPanchangDateWindow(slug: string, now: Date): boolean {
+  const dates = panchangWindowDates(now);
+  return slug >= dates[0] && slug <= dates[dates.length - 1];
+}
+
+export function inPanchangMonthWindow(slug: string, now: Date): boolean {
+  const months = panchangWindowMonths(now);
+  return slug >= months[0] && slug <= months[months.length - 1];
+}
+
+/** Self-canonical; indexable with reciprocal hreflang only for PANCHANG_DATE_LOCALES inside the window. */
+export function panchangSeo(path: string, locale: SiteLocale, inWindow = true): Pick<Metadata, 'alternates' | 'robots'> {
   const canonical = locale === 'en' ? path : `/${locale}${path}`;
-  if (!PANCHANG_DATE_LOCALES.includes(locale)) {
+  if (!PANCHANG_DATE_LOCALES.includes(locale) || !inWindow) {
     return { alternates: { canonical }, robots: { index: false, follow: true } };
   }
   const languages: Record<string, string> = {};

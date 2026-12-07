@@ -16,6 +16,7 @@ interface DayItem {
   dateStr: string;
   weekday: number;
   panchang: PanchangData;
+  follow?: boolean;
 }
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
   slug: string;
   prevSlug: string;
   nextSlug: string;
+  prevFollow?: boolean;
+  nextFollow?: boolean;
   prevMonthName: string;
   prevMonthYear: number;
   nextMonthName: string;
@@ -37,6 +40,8 @@ export default function MonthPanchangView({
   year,
   prevSlug,
   nextSlug,
+  prevFollow = true,
+  nextFollow = true,
   prevMonthName,
   prevMonthYear,
   nextMonthName,
@@ -50,13 +55,13 @@ export default function MonthPanchangView({
   return (
     <>
       <nav className="flex items-center justify-between" aria-label="Month navigation">
-        <Link href={`/vedic/panchang/month/${prevSlug}`} className="text-sm text-violet-400 hover:text-violet-300 transition">
+        <Link href={`/vedic/panchang/month/${prevSlug}`} rel={prevFollow ? undefined : 'nofollow'} className="text-sm text-violet-400 hover:text-violet-300 transition">
           ← {prevMonthName} {prevMonthYear}
         </Link>
         <Link href="/vedic/panchang" className="text-sm text-zinc-500 hover:text-zinc-300 transition">
           {t('common.today')}
         </Link>
-        <Link href={`/vedic/panchang/month/${nextSlug}`} className="text-sm text-violet-400 hover:text-violet-300 transition">
+        <Link href={`/vedic/panchang/month/${nextSlug}`} rel={nextFollow ? undefined : 'nofollow'} className="text-sm text-violet-400 hover:text-violet-300 transition">
           {nextMonthName} {nextMonthYear} →
         </Link>
       </nav>
@@ -86,10 +91,10 @@ export default function MonthPanchangView({
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.04]">
-              {days.map(({ day, dateStr, weekday, panchang }) => (
+              {days.map(({ day, dateStr, weekday, panchang, follow = true }) => (
                 <tr key={day} className={weekday === 0 ? 'bg-red-500/[0.03]' : ''}>
                   <td className="px-3 py-2">
-                    <Link href={`/vedic/panchang/${dateStr}`} className="text-violet-400 hover:text-violet-300 font-medium">
+                    <Link href={`/vedic/panchang/${dateStr}`} rel={follow ? undefined : 'nofollow'} className="text-violet-400 hover:text-violet-300 font-medium">
                       {day}
                     </Link>
                   </td>

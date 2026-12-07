@@ -3,7 +3,8 @@ import type { SiteLocale } from '@/lib/i18n/locales';
 import { BLOG_POSTS } from '@/content/blog';
 import { PAGE_NODES, alternates } from '@/lib/seo/page-graph';
 import type { PageNode } from '@/lib/seo/page-graph';
-import { PANCHANG_DATE_LOCALES } from '@/lib/seo/panchang-locale';
+import { PANCHANG_DATE_LOCALES, panchangWindowDates, panchangWindowMonths } from '@/lib/seo/panchang-locale';
+import LASTMOD from './lastmod.json';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://astradestiny.com';
 const OG_IMAGE = `${BASE_URL}/og-image.png`;
@@ -22,7 +23,33 @@ const TYPE_DEFAULTS: Record<PageNode['type'], { priority: number; changeFrequenc
   programmatic: { priority: 0.6, changeFrequency: 'monthly' },
 };
 
-const DAILY_HUBS = new Set(['/horoscope/today/', '/rashifal/']);
+const DAILY_HUBS = new Set(['/horoscope/today/', '/rashifal/', '/vedic/panchang/']);
+const isDaily = (p: string) => DAILY_HUBS.has(p) || /^\/rashifal\/[a-z]+\/$/.test(p);
+
+const LASTMOD_ROUTES = Object.entries(LASTMOD as Record<string, string>).map(([route, date]) => ({
+  parts: route.split('/').filter(Boolean),
+  date: new Date(`${date}T00:00:00Z`),
+}));
+
+/**
+ * Last content change for a locale-free path, from `lastmod.json`
+ * (regenerate with `npm run seo:lastmod`). Literal route folders win over `[param]` ones.
+ */
+export function lastModifiedFor(path: string): Date | undefined {
+  const parts = path.split('/').filter(Boolean);
+  let best: Date | undefined;
+  let bestDynamic = Infinity;
+  for (const route of LASTMOD_ROUTES) {
+    if (route.parts.length !== parts.length) continue;
+    if (!route.parts.every((seg, i) => seg === parts[i] || /^\[.+\]$/.test(seg))) continue;
+    const dynamic = route.parts.filter((seg, i) => seg !== parts[i]).length;
+    if (dynamic < bestDynamic) {
+      best = route.date;
+      bestDynamic = dynamic;
+    }
+  }
+  return best;
+}
 
 /** English-only pages outside the link graph (trust/legal, love editorial). */
 const EN_EXTRAS: { path: string; priority: number; changeFrequency: Freq }[] = [
@@ -37,20 +64,9 @@ const EN_EXTRAS: { path: string; priority: number; changeFrequency: Freq }[] = [
   { path: '/disclaimer/', priority: 0.3, changeFrequency: 'yearly' },
 ];
 
-/** Daily Panchang dates (today + 30) and month pages (current + 6) that are in the sitemap. */
+/** Daily Panchang dates and month pages in the sitemap: exactly the indexable window. */
 export function panchangSitemapSlugs(now: Date): { dates: string[]; months: string[] } {
-  const dates: string[] = [];
-  for (let i = 0; i <= 30; i++) {
-    const d = new Date(now);
-    d.setDate(d.getDate() + i);
-    dates.push(d.toISOString().slice(0, 10));
-  }
-  const months: string[] = [];
-  for (let offset = 0; offset <= 6; offset++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
-    months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
-  }
-  return { dates, months };
+  return { dates: panchangWindowDates(now), months: panchangWindowMonths(now) };
 }
 
 
@@ -63,8 +79,8 @@ function nodeEntry(node: PageNode, now: Date): Entry {
   const hasCluster = Object.keys(languages).filter((l) => l !== 'x-default').length > 1;
   return {
     url: absolute(node.url),
-    lastModified: post ? new Date(post.date) : now,
-    changeFrequency: DAILY_HUBS.has(node.path) || /^\/rashifal\/[a-z]+\/$/.test(node.path) ? 'daily' : base.changeFrequency,
+    lastModified: post ? new Date(post.date) : isDaily(node.path) ? now : lastModifiedFor(node.path) ?? now,
+    changeFrequency: isDaily(node.path) ? 'daily' : base.changeFrequency,
     priority,
     images: isEn && (node.type === 'home' || node.type === 'tool') ? [OG_IMAGE] : undefined,
     alternates: hasCluster ? { languages } : undefined,
@@ -86,18 +102,22 @@ export function sitemapEntries(locale: SiteLocale, now: Date = new Date()): Meta
 
   if (locale === 'en') {
     for (const e of EN_EXTRAS) {
-      entries.push({ url: absolute(e.path), lastModified: now, changeFrequency: e.changeFrequency, priority: e.priority });
+      entries.push({ url: absolute(e.path), lastModified: lastModifiedFor(e.path) ?? now, changeFrequency: e.changeFrequency, priority: e.priority });
     }
   }
 
   if (PANCHANG_DATE_LOCALES.includes(locale)) {
     const { dates, months } = panchangSitemapSlugs(now);
-    dates.forEach((slug, i) => {
-      entries.push({ url: absolute(`${prefix}/vedic/panchang/${slug}/`), lastModified: now, changeFrequency: 'daily', priority: i === 0 ? 0.9 : 0.6, alternates: panchangAlternates(`/vedic/panchang/${slug}/`) });
-    });
-    months.forEach((slug, i) => {
-      entries.push({ url: absolute(`${prefix}/vedic/panchang/month/${slug}/`), lastModified: now, changeFrequency: 'monthly', priority: i === 0 ? 0.8 : 0.5, alternates: panchangAlternates(`/vedic/panchang/month/${slug}/`) });
-    });
+    const today = now.toISOString().slice(0, 10);
+    const thisMonth = today.slice(0, 7);
+    const dateTemplate = lastModifiedFor('/vedic/panchang/[date]/') ?? now;
+    const monthTemplate = lastModifiedFor('/vedic/panchang/month/[month]/') ?? now;
+    for (const slug of dates) {
+      entries.push({ url: absolute(`${prefix}/vedic/panchang/${slug}/`), lastModified: dateTemplate, changeFrequency: 'daily', priority: slug === today ? 0.9 : 0.6, alternates: panchangAlternates(`/vedic/panchang/${slug}/`) });
+    }
+    for (const slug of months) {
+      entries.push({ url: absolute(`${prefix}/vedic/panchang/month/${slug}/`), lastModified: monthTemplate, changeFrequency: 'monthly', priority: slug === thisMonth ? 0.8 : 0.5, alternates: panchangAlternates(`/vedic/panchang/month/${slug}/`) });
+    }
   }
 
   return entries;

@@ -27,6 +27,8 @@ interface Props {
   dayName: string;
   prevSlug: string;
   nextSlug: string;
+  prevFollow?: boolean;
+  nextFollow?: boolean;
   moonPhase: string;
   timeZone?: string;
   placeLabel?: string;
@@ -42,6 +44,8 @@ export default function DatePanchangView({
   dayName,
   prevSlug,
   nextSlug,
+  prevFollow = true,
+  nextFollow = true,
   moonPhase,
   timeZone = 'Asia/Kolkata',
   placeLabel = 'New Delhi, India (IST)',
@@ -55,13 +59,13 @@ export default function DatePanchangView({
     <>
       {/* Navigation */}
       <nav className="flex items-center justify-between" aria-label="Date navigation">
-        <Link href={`/vedic/panchang/${prevSlug}`} className="text-sm text-violet-400 hover:text-violet-300 transition">
+        <Link href={`/vedic/panchang/${prevSlug}`} rel={prevFollow ? undefined : 'nofollow'} className="text-sm text-violet-400 hover:text-violet-300 transition">
           ← {prevSlug}
         </Link>
         <Link href="/vedic/panchang" className="text-sm text-zinc-500 hover:text-zinc-300 transition">
           {t('common.today')}
         </Link>
-        <Link href={`/vedic/panchang/${nextSlug}`} className="text-sm text-violet-400 hover:text-violet-300 transition">
+        <Link href={`/vedic/panchang/${nextSlug}`} rel={nextFollow ? undefined : 'nofollow'} className="text-sm text-violet-400 hover:text-violet-300 transition">
           {nextSlug} →
         </Link>
       </nav>
