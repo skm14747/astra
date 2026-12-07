@@ -1,8 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import CitySearch from './CitySearch';
 import { useProfile } from '@/lib/profile/context';
 import { useT } from '@/lib/i18n';
+import { PROFILE_SCHEMA_VERSION } from '@/lib/profile/schema';
+import { browserTimeZone, isValidTimeZone, timeZoneForCoordinates, zonedWallTimeToUtc, zoneLabel } from '@/lib/time/zoned';
 import type { BirthProfile } from '@/lib/profile/types';
 
 interface Props {
@@ -20,32 +22,62 @@ export default function ProfileModal({ open, onClose, editProfile }: Props) {
   const [city, setCity] = useState(editProfile?.city ?? '');
   const [latitude, setLatitude] = useState(editProfile?.latitude ?? 0);
   const [longitude, setLongitude] = useState(editProfile?.longitude ?? 0);
+  const [birthTimeZone, setBirthTimeZone] = useState<string | null>(editProfile?.birthTimeZone ?? null);
+  const [resolvingZone, setResolvingZone] = useState(false);
+  const zoneRequest = useRef(0);
 
   if (!open) return null;
 
-  const handleSave = () => {
+  const resolveZone = async (lat: number, lon: number): Promise<string> => {
+    const request = ++zoneRequest.current;
+    setResolvingZone(true);
+    const zone = (await timeZoneForCoordinates(lat, lon)) ?? browserTimeZone();
+    if (request === zoneRequest.current) {
+      setBirthTimeZone(zone);
+      setResolvingZone(false);
+    }
+    return zone;
+  };
+
+  const handleSave = async () => {
     if (!name.trim() || !city) return;
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const zone = isValidTimeZone(birthTimeZone) ? birthTimeZone : await resolveZone(latitude, longitude);
+    const birth = {
+      name: name.trim(),
+      dateOfBirth,
+      timeOfBirth,
+      city,
+      latitude,
+      longitude,
+      birthTimeZone: zone,
+      timeKnown: true,
+      schemaVersion: PROFILE_SCHEMA_VERSION,
+    };
     if (editProfile) {
-      updateProfile(editProfile.id, { name, dateOfBirth, timeOfBirth, city, latitude, longitude, timezone: tz });
+      updateProfile(editProfile.id, { ...birth, needsReview: false });
     } else {
-      const profile: BirthProfile = {
+      addProfile({
+        ...birth,
         id: typeof crypto !== 'undefined' && crypto.randomUUID
           ? crypto.randomUUID()
           : `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`,
-        name: name.trim(),
-        dateOfBirth,
-        timeOfBirth,
-        city,
-        latitude,
-        longitude,
-        timezone: tz,
+        timezone: browserTimeZone(),
         createdAt: Date.now(),
-      };
-      addProfile(profile);
+      });
     }
     onClose();
   };
+
+  let zoneText: string | null = null;
+  if (resolvingZone) {
+    zoneText = t('profile.timeZoneResolving');
+  } else if (isValidTimeZone(birthTimeZone) && dateOfBirth) {
+    try {
+      zoneText = `${t('profile.timeZone')}: ${zoneLabel(birthTimeZone, zonedWallTimeToUtc(dateOfBirth, timeOfBirth || '12:00', birthTimeZone))}`;
+    } catch {
+      zoneText = null;
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm" onClick={onClose}>
@@ -78,10 +110,16 @@ export default function ProfileModal({ open, onClose, editProfile }: Props) {
           <label className="block text-xs text-zinc-400 mb-1.5">{t('profile.city')}</label>
           <CitySearch
             initialValue={city}
-            onSelect={r => { setCity(r.city); setLatitude(r.latitude); setLongitude(r.longitude); }}
+            onSelect={r => {
+              setCity(r.city);
+              setLatitude(r.latitude);
+              setLongitude(r.longitude);
+              setBirthTimeZone(null);
+              void resolveZone(r.latitude, r.longitude);
+            }}
           />
-          {latitude !== 0 && (
-            <p className="text-[10px] text-zinc-500 mt-1">{latitude.toFixed(4)}°N, {longitude.toFixed(4)}°E</p>
+          {zoneText && (
+            <p className="text-[11px] text-zinc-500 mt-1" aria-live="polite">{zoneText}</p>
           )}
         </div>
 

@@ -113,6 +113,11 @@ export const en = {
   'profile.city': 'Birth City',
   'profile.noneYet': 'No profiles saved yet. Create one from the navigation bar.',
   'profile.createCta': '✦ Create Birth Profile',
+  'profile.timeZone': 'Birth time zone',
+  'profile.timeZoneResolving': 'Finding time zone…',
+  'profile.reviewNotice': 'We now read {name}\'s birth time in the birth city\'s time zone instead of this device\'s. This changed the ascendant (lagna), so please confirm the birth details.',
+  'profile.reviewCheck': 'Check details',
+  'profile.reviewDismiss': 'Dismiss',
 
   // ─── Settings ───
   'settings.title': 'Settings',

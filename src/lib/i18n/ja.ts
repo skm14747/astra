@@ -115,6 +115,11 @@ export const ja: Record<TranslationKey, string> = {
   'profile.city': '出生地',
   'profile.noneYet': 'プロフィールがまだありません。ナビゲーションバーから作成してください。',
   'profile.createCta': '✦ 出生データを登録',
+  'profile.timeZone': '出生地のタイムゾーン',
+  'profile.timeZoneResolving': 'タイムゾーンを検索中…',
+  'profile.reviewNotice': '{name}さんの出生時刻を、この端末ではなく出生地のタイムゾーンで計算するよう修正しました。アセンダント（ラグナ）が変わったため、出生データをご確認ください。',
+  'profile.reviewCheck': 'データを確認',
+  'profile.reviewDismiss': '閉じる',
 
   // ─── 設定 (Settings) ───
   'settings.title': '設定',

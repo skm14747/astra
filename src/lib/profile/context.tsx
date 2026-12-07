@@ -1,6 +1,8 @@
 'use client';
-import { createContext, useContext, useMemo, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useCallback, type ReactNode } from 'react';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
+import { browserTimeZone, loadTzLookup } from '@/lib/time/zoned';
+import { needsMigration } from './schema';
 import type { BirthProfile } from './types';
 
 interface ProfileContextValue {
@@ -18,6 +20,25 @@ const ProfileContext = createContext<ProfileContextValue | null>(null);
 export function ProfileProvider({ children }: { children: ReactNode }) {
   const [profiles, setProfiles] = useLocalStorage<BirthProfile[]>('astra-profiles', []);
   const [activeProfileId, setActiveProfileId] = useLocalStorage<string | null>('astra-active-profile', null);
+
+  const hasLegacyProfiles = profiles.some(needsMigration);
+  useEffect(() => {
+    if (!hasLegacyProfiles) return;
+    let cancelled = false;
+    Promise.all([
+      loadTzLookup().catch((): ((lat: number, lon: number) => string | null) => () => null),
+      import('./instant'),
+    ])
+      .then(([lookup, { migrateProfile }]) => {
+        if (cancelled) return;
+        const viewerZone = browserTimeZone();
+        setProfiles(prev => prev.map(p => migrateProfile(p, (lat, lon) => {
+          try { return lookup(lat, lon); } catch { return null; }
+        }, viewerZone)));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [hasLegacyProfiles, setProfiles]);
 
   const activeProfile = useMemo(
     () => profiles.find(p => p.id === activeProfileId) ?? null,

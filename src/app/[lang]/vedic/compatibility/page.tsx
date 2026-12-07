@@ -5,6 +5,7 @@ import { useSettings } from '@/lib/settings/context';
 import EmptyState from '@/components/shared/EmptyState';
 import { generateKundli } from '@/lib/vedic/core';
 import { calculateFullCompatibility } from '@/lib/vedic/matching';
+import { profileInstant } from '@/lib/profile/instant';
 import type { CompatibilityResult, Lang } from '@/lib/vedic/types';
 import { getKootaName, getKootaArea, getCompatibilityDescription, getVerdict } from '@/lib/vedic/domain-i18n';
 import SeoIntro from '@/components/seo/SeoIntro';
@@ -25,12 +26,8 @@ export default function CompatibilityPage() {
     const pr1 = profiles.find(p => p.id === p1);
     const pr2 = profiles.find(p => p.id === p2);
     if (!pr1 || !pr2) return null;
-    const [y1, m1, d1] = pr1.dateOfBirth.split('-').map(Number);
-    const [h1, min1] = pr1.timeOfBirth.split(':').map(Number);
-    const [y2, m2, d2] = pr2.dateOfBirth.split('-').map(Number);
-    const [h2, min2] = pr2.timeOfBirth.split(':').map(Number);
-    const chart1 = generateKundli({ date: new Date(y1, m1 - 1, d1, h1, min1), observer: { latitude: pr1.latitude, longitude: pr1.longitude } }, ayanamsaSystem);
-    const chart2 = generateKundli({ date: new Date(y2, m2 - 1, d2, h2, min2), observer: { latitude: pr2.latitude, longitude: pr2.longitude } }, ayanamsaSystem);
+    const chart1 = generateKundli({ date: profileInstant(pr1), observer: { latitude: pr1.latitude, longitude: pr1.longitude } }, ayanamsaSystem);
+    const chart2 = generateKundli({ date: profileInstant(pr2), observer: { latitude: pr2.latitude, longitude: pr2.longitude } }, ayanamsaSystem);
     return calculateFullCompatibility(chart1, chart2);
   }, [p1, p2, profiles, ayanamsaSystem]);
 

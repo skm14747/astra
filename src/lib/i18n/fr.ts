@@ -115,6 +115,11 @@ export const fr: Record<TranslationKey, string> = {
   'profile.city': 'Ville de naissance',
   'profile.noneYet': 'Aucun profil enregistré. Créez-en un depuis la barre de navigation.',
   'profile.createCta': '✦ Créer un profil de naissance',
+  'profile.timeZone': 'Fuseau horaire de naissance',
+  'profile.timeZoneResolving': 'Recherche du fuseau horaire…',
+  'profile.reviewNotice': 'L\'heure de naissance de {name} est désormais lue dans le fuseau horaire de la ville natale, et non dans celui de cet appareil. L\'ascendant a changé : vérifiez les données de naissance.',
+  'profile.reviewCheck': 'Vérifier',
+  'profile.reviewDismiss': 'Fermer',
 
   // ─── Paramètres ───
   'settings.title': 'Paramètres',

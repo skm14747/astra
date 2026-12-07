@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:tz": "for tz in Asia/Kolkata Europe/London America/New_York; do TZ=$tz vitest run src/__tests__/zoned-time.test.ts || exit 1; done",
     "seo:audit": "node scripts/seo/link-audit.mjs",
     "seo:gsc": "python3 scripts/seo/gsc-by-locale.py",
     "seo:lastmod": "node scripts/seo/gen-lastmod.mjs"
@@ -21,6 +22,7 @@
     "@grahan/core": "^1.0.1",
     "@grahan/vedic": "^1.0.1",
     "@ishubhamx/panchangam-js": "^3.0.0",
+    "@photostructure/tz-lookup": "^11.8.0",
     "@prisri/jyotish": "^1.1.15",
     "astronomy-engine": "^2.1.19",
     "cmdk": "^1.1.1",

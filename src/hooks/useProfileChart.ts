@@ -3,14 +3,15 @@ import { useMemo } from 'react';
 import { useProfile } from '@/lib/profile/context';
 import { useSettings } from '@/lib/settings/context';
 import { generateKundli } from '@/lib/vedic/core';
+import { profileInstant } from '@/lib/profile/instant';
 import type { KundliChart, BirthData } from '@/lib/vedic/types';
 import type { BirthProfile } from '@/lib/profile/types';
 
+export { profileInstant };
+
 function profileToBirthData(profile: BirthProfile): BirthData {
-  const [y, m, d] = profile.dateOfBirth.split('-').map(Number);
-  const [hr, min] = profile.timeOfBirth.split(':').map(Number);
   return {
-    date: new Date(y, m - 1, d, hr || 0, min || 0),
+    date: profileInstant(profile),
     observer: { latitude: profile.latitude, longitude: profile.longitude },
     name: profile.name,
   };
@@ -29,7 +30,5 @@ export function useProfileChart(): { chart: KundliChart | null; profile: BirthPr
 }
 
 export function profileToDate(profile: BirthProfile): Date {
-  const [y, m, d] = profile.dateOfBirth.split('-').map(Number);
-  const [hr, min] = profile.timeOfBirth.split(':').map(Number);
-  return new Date(y, m - 1, d, hr || 0, min || 0);
+  return profileInstant(profile);
 }

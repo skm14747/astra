@@ -115,6 +115,11 @@ export const ko: Record<TranslationKey, string> = {
   'profile.city': '출생 도시',
   'profile.noneYet': '아직 저장된 프로필이 없습니다. 상단 메뉴에서 프로필을 만들어 주세요.',
   'profile.createCta': '✦ 출생 프로필 만들기',
+  'profile.timeZone': '출생지 시간대',
+  'profile.timeZoneResolving': '시간대 찾는 중…',
+  'profile.reviewNotice': '이제 {name}님의 출생 시간을 이 기기가 아닌 출생 도시의 시간대로 계산합니다. 이로 인해 상승궁(라그나)이 바뀌었으니 출생 정보를 확인해 주세요.',
+  'profile.reviewCheck': '정보 확인',
+  'profile.reviewDismiss': '닫기',
 
   // ─── Settings ───
   'settings.title': '설정',

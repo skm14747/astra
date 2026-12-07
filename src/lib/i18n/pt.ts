@@ -115,6 +115,11 @@ export const pt: Record<TranslationKey, string> = {
   'profile.city': 'Cidade de nascimento',
   'profile.noneYet': 'Nenhum perfil cadastrado até o momento. Adicione seu mapa pelo menu superior.',
   'profile.createCta': '✦ Criar Meu Mapa Astral',
+  'profile.timeZone': 'Fuso horário do nascimento',
+  'profile.timeZoneResolving': 'Buscando fuso horário…',
+  'profile.reviewNotice': 'Agora a hora de nascimento de {name} é lida no fuso horário da cidade natal, e não no deste aparelho. Isso mudou o ascendente; confira os dados de nascimento.',
+  'profile.reviewCheck': 'Conferir dados',
+  'profile.reviewDismiss': 'Dispensar',
 
   // ─── Configurações (Settings) ───
   'settings.title': 'Preferências e Configurações',

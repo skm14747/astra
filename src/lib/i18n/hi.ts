@@ -115,6 +115,11 @@ export const hi: Record<TranslationKey, string> = {
   'profile.city': 'जन्म का शहर',
   'profile.noneYet': 'अभी कोई कुंडली सहेजी नहीं गई है। ऊपर से नई प्रोफ़ाइल जोड़ें।',
   'profile.createCta': '✦ जन्म प्रोफ़ाइल तैयार करें',
+  'profile.timeZone': 'जन्म स्थान का समय क्षेत्र',
+  'profile.timeZoneResolving': 'समय क्षेत्र खोजा जा रहा है…',
+  'profile.reviewNotice': 'अब {name} का जन्म समय इस डिवाइस के बजाय जन्म शहर के समय क्षेत्र में पढ़ा जाता है। इससे लग्न बदल गया है, कृपया जन्म विवरण जाँच लें।',
+  'profile.reviewCheck': 'विवरण जाँचें',
+  'profile.reviewDismiss': 'ठीक है',
 
   // ─── प्राथमिकताएँ (Settings) ───
   'settings.title': 'सेटिंग्स और प्राथमिकताएँ',

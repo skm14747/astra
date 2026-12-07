@@ -10,6 +10,7 @@ import { ProfileProvider } from "@/lib/profile/context";
 import { SettingsProvider } from "@/lib/settings/context";
 import SiteFooter from "@/components/shared/SiteFooter";
 import { ConsentBanner } from "@/components/shared/ConsentBanner";
+import ProfileReviewNotice from "@/components/shared/ProfileReviewNotice";
 import AdSenseLoader from "@/components/ads/AdSenseLoader";
 import { SITE_LOCALES } from "@/lib/i18n/locales";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
@@ -142,6 +143,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <SettingsProvider>
             <Navbar />
             <main id="main-content" className="relative z-10 min-h-[calc(100vh-4rem)] pb-24 md:pb-8" tabIndex={-1}>
+              <ProfileReviewNotice />
               {children}
             </main>
             <SiteFooter />

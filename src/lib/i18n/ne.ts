@@ -115,6 +115,11 @@ export const ne: Record<TranslationKey, string> = {
   'profile.city': 'जन्म सहर',
   'profile.noneYet': 'अहिलेसम्म कुनै जन्म विवरण राखिएको छैन। माथिबाट नयाँ कुण्डली थप्नुहोस्।',
   'profile.createCta': '✦ जन्मकुण्डली तयार गर्नुहोस्',
+  'profile.timeZone': 'जन्म स्थानको समय क्षेत्र',
+  'profile.timeZoneResolving': 'समय क्षेत्र खोजिँदै…',
+  'profile.reviewNotice': 'अब {name} को जन्म समय यो उपकरणको सट्टा जन्म सहरको समय क्षेत्रमा पढिन्छ। यसले लग्न बदलिएको छ, कृपया जन्म विवरण जाँच गर्नुहोस्।',
+  'profile.reviewCheck': 'विवरण जाँच्नुहोस्',
+  'profile.reviewDismiss': 'ठिक छ',
 
   // ─── प्राथमिकताहरू (Settings) ───
   'settings.title': 'सेटिङहरू',

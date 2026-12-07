@@ -115,6 +115,11 @@ export const es: Record<TranslationKey, string> = {
   'profile.city': 'Ciudad de nacimiento',
   'profile.noneYet': 'Aún no hay cartas guardadas. Agrega tu perfil natal desde el menú superior.',
   'profile.createCta': '✦ Crear Mi Carta Natal',
+  'profile.timeZone': 'Zona horaria del nacimiento',
+  'profile.timeZoneResolving': 'Buscando zona horaria…',
+  'profile.reviewNotice': 'Ahora la hora de nacimiento de {name} se interpreta en la zona horaria de la ciudad natal, no en la de este dispositivo. Esto cambió el ascendente; revisa los datos de nacimiento.',
+  'profile.reviewCheck': 'Revisar datos',
+  'profile.reviewDismiss': 'Descartar',
 
   // ─── Configuración (Settings) ───
   'settings.title': 'Preferencias y Configuración',
