@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/sitemaps/sitemap/:id.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+      {
         source: '/vedic/gun-milan',
         destination: '/vedic/compatibility/',
         permanent: true,

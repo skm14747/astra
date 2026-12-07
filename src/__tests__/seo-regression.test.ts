@@ -16,8 +16,7 @@ const VEDIC_DIR = path.resolve(__dirname, '../app/[lang]/vedic');
 const JSONLD_PATH = path.resolve(__dirname, '../components/seo/JsonLd.tsx');
 const ROOT_LAYOUT_PATH = path.resolve(__dirname, '../app/[lang]/layout.tsx');
 const HOME_PAGE_PATH = path.resolve(__dirname, '../app/[lang]/(home)/page.tsx');
-const SITEMAP_PATH = path.resolve(__dirname, '../app/sitemaps/sitemap.ts');
-const SITEMAP_INDEX_PATH = path.resolve(__dirname, '../app/sitemap.xml/route.ts');
+const SITEMAP_PATH = path.resolve(__dirname, '../app/sitemap.ts');
 
 const LOCALES = ['en', 'hi', 'ne', 'pt', 'es', 'ja', 'fr', 'ko'] as const;
 
@@ -281,9 +280,8 @@ describe('Infrastructure basics', () => {
     expect(fs.existsSync(path.resolve(__dirname, '../app/robots.ts'))).toBe(true);
   });
 
-  it('per-locale sitemaps and sitemap index exist', () => {
+  it('single sitemap.ts exists', () => {
     expect(fs.existsSync(SITEMAP_PATH)).toBe(true);
-    expect(fs.existsSync(SITEMAP_INDEX_PATH)).toBe(true);
   });
 
   it('not-found.tsx exists', () => {
