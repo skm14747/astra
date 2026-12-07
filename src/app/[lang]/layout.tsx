@@ -120,6 +120,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WPZL23HX');`}
         </Script>
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="1rnqP8D1C8xChKoxFP0yIQ"
+          strategy="afterInteractive"
+        />
       </head>
       <body suppressHydrationWarning className={`${playfair.variable} ${inter.variable} ${notoDevanagari.variable} bg-astra-bg text-zinc-200 min-h-screen`}>
         {/* GTM noscript fallback */}
