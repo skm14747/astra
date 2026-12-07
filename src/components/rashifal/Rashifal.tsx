@@ -1,4 +1,5 @@
 import { cacheLife } from 'next/cache';
+import type { ProseLinker } from '@/lib/seo/prose-links';
 import LocaleLink from '@/components/shared/LocaleLink';
 import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import { RASHI_NAMES, TITHI_NAMES } from '@/lib/vedic/constants';
@@ -269,7 +270,11 @@ export function RashifalMethod({ lang }: { lang: RashifalLocale }) {
   );
 }
 
-export function RashifalFaq({ faqs, title }: { faqs: { question: string; answer: string }[]; title: string }) {
+export function RashifalFaq({ faqs, title, link = (t) => t }: {
+  faqs: { question: string; answer: string }[];
+  title: string;
+  link?: ProseLinker;
+}) {
   return (
     <div>
       <h2 className="font-display text-lg font-semibold text-zinc-200 mb-3">{title}</h2>
@@ -277,7 +282,7 @@ export function RashifalFaq({ faqs, title }: { faqs: { question: string; answer:
         {faqs.map((f) => (
           <div key={f.question}>
             <h3 className="text-sm font-semibold text-zinc-200">{f.question}</h3>
-            <p className="text-sm text-zinc-400 leading-relaxed mt-1">{f.answer}</p>
+            <p className="text-sm text-zinc-400 leading-relaxed mt-1">{link(f.answer)}</p>
           </div>
         ))}
       </div>

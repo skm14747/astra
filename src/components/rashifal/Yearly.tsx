@@ -1,4 +1,5 @@
 import LocaleLink from '@/components/shared/LocaleLink';
+import { createProseLinker } from '@/lib/seo/prose-links';
 import { RASHI_GLYPH } from '@/lib/vedic/glyphs';
 import { RASHI_NAMES } from '@/lib/vedic/constants';
 import { RASHI_SLUGS } from '@/lib/vedic/rashi-slugs';
@@ -134,6 +135,7 @@ export function YearlySignBody({ lang, rashi }: { lang: RashifalLocale; rashi: n
   const y = YEARLY_COPY[lang];
   const { sy, name, best, hard, sadeSatiAnswer, jupiterAnswer } = signFacts(t, rashi, lang);
   const faqs = y.signFaqs({ name, y: t.year, sadeSatiAnswer, jupiterAnswer, best, hard });
+  const link = createProseLinker(lang, `/rashifal/${t.year}/${RASHI_SLUGS[rashi]}/`, { skip: ['/vedic/sade-sati/'] });
 
   return (
     <div className="space-y-10">
@@ -143,7 +145,7 @@ export function YearlySignBody({ lang, rashi }: { lang: RashifalLocale; rashi: n
           <span className={`text-sm ${SCORE_COLORS[sy.overall]}`}>{stars(sy.overall)}</span>
         </div>
         <p className="text-sm text-zinc-300 leading-relaxed">
-          {y.summary({ name, y: t.year, overall: sy.overall, best, hard, sadeSati: sy.sadeSati, dhaiya: sy.dhaiya })}
+          {link(y.summary({ name, y: t.year, overall: sy.overall, best, hard, sadeSati: sy.sadeSati, dhaiya: sy.dhaiya }))}
         </p>
         <LocaleLink href={`/rashifal/${RASHI_SLUGS[rashi]}/`} className="inline-block text-sm text-amber-300 hover:text-amber-200 font-medium">
           {y.labels.daily(name)} →
@@ -188,7 +190,7 @@ export function YearlySignBody({ lang, rashi }: { lang: RashifalLocale; rashi: n
       <EclipseList t={t} lang={lang} rashi={rashi} />
 
       <div className="border-t border-white/[0.04] pt-8 space-y-10">
-        <RashifalFaq faqs={faqs} title={y.labels.faq} />
+        <RashifalFaq faqs={faqs} title={y.labels.faq} link={link} />
         <Method lang={lang} year={t.year} />
         <YearlySignLinks lang={lang} current={rashi} />
       </div>

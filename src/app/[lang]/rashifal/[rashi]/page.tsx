@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getRequestLocale } from '@/lib/i18n/request-locale';
 import { localeSeo } from '@/lib/seo/page-metadata';
 import { BreadcrumbJsonLd } from '@/components/seo/JsonLd';
+import { createProseLinker } from '@/lib/seo/prose-links';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import { OtherSigns, RashiAbout, RashiToday, RashifalFaq, RashifalMethod } from '@/components/rashifal/Rashifal';
 import { RASHIFAL_COPY, rashifalLocale } from '@/content/rashifal';
@@ -86,7 +87,7 @@ export default async function RashiPage({ params }: Props) {
         </LocaleLink>
         <div className="border-t border-white/[0.04] pt-8 space-y-10">
           <RashiAbout lang={lang} rashi={i} />
-          <RashifalFaq faqs={faqs} title={copy.labels.faq} />
+          <RashifalFaq faqs={faqs} title={copy.labels.faq} link={createProseLinker(lang, `/rashifal/${rashi}/`)} />
           <RashifalMethod lang={lang} />
           <OtherSigns lang={lang} current={i} />
         </div>

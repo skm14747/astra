@@ -7,6 +7,7 @@ import { learnCopy } from '@/content/learn';
 import { CLUSTERS, CLUSTER_BY_ID, clusterMembers, isIndexable, pillarLinks, urlFor } from '@/lib/seo/page-graph';
 import type { ClusterId } from '@/lib/seo/page-graph';
 import { localeSeo } from '@/lib/seo/page-metadata';
+import { createProseLinker } from '@/lib/seo/prose-links';
 
 export function generateStaticParams() {
   return CLUSTERS.map((c) => ({ cluster: c.id }));
@@ -48,6 +49,7 @@ export default async function LearnClusterPage({ params }: { params: Promise<{ c
   const t = serverT(locale);
   const { tools, articles } = clusterMembers(locale, cluster.id);
   const otherGuides = pillarLinks(locale).filter((l) => l.path !== cluster.hub);
+  const link = createProseLinker(locale, cluster.hub, { skip: [...tools, ...articles].map((l) => l.path) });
   const isVedic = cluster.id !== 'numerology';
   const trail = [
     { name: t('breadcrumb.home'), href: '/' },
@@ -79,7 +81,7 @@ export default async function LearnClusterPage({ params }: { params: Promise<{ c
         <h1 className="font-display text-3xl sm:text-4xl font-bold text-white">{copy.heading}</h1>
         <div className="mt-5 space-y-4">
           {copy.intro.map((p) => (
-            <p key={p.slice(0, 48)} className="text-base text-zinc-400 leading-relaxed">{p}</p>
+            <p key={p.slice(0, 48)} className="text-base text-zinc-400 leading-relaxed">{link(p)}</p>
           ))}
         </div>
       </header>
@@ -109,7 +111,7 @@ export default async function LearnClusterPage({ params }: { params: Promise<{ c
             <h2 className="font-display text-xl font-semibold text-zinc-100 mb-3">{s.heading}</h2>
             <div className="space-y-4">
               {s.paragraphs.map((p) => (
-                <p key={p.slice(0, 48)} className="text-sm sm:text-base text-zinc-400 leading-relaxed">{p}</p>
+                <p key={p.slice(0, 48)} className="text-sm sm:text-base text-zinc-400 leading-relaxed">{link(p)}</p>
               ))}
             </div>
           </section>
@@ -136,7 +138,7 @@ export default async function LearnClusterPage({ params }: { params: Promise<{ c
           {copy.faqs.map((f) => (
             <div key={f.question}>
               <dt className="text-sm font-medium text-zinc-200">{f.question}</dt>
-              <dd className="mt-1.5 text-sm text-zinc-400 leading-relaxed">{f.answer}</dd>
+              <dd className="mt-1.5 text-sm text-zinc-400 leading-relaxed">{link(f.answer)}</dd>
             </div>
           ))}
         </dl>
